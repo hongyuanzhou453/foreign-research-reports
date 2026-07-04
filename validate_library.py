@@ -9,7 +9,6 @@ output-vs-DB 元数据一致性。报告写入 output/health/，不修改 PDF �
 
 from __future__ import annotations
 
-import csv
 import argparse
 import json
 import sqlite3
@@ -17,11 +16,12 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.integrity import protected_summary_stats
+from lib.io_utils import count_pdfs as count_pdfs_under
+from lib.io_utils import read_csv_rows, write_csv, write_json
+from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, YEARS
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 HEALTH_DIR = OUTPUT_DIR / "health"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 RULE_CANDIDATES_INDEX = OUTPUT_DIR / "rule_candidates" / "rule_candidates_index.csv"
 RULE_REVIEW_QUEUE = OUTPUT_DIR / "rule_candidates" / "rule_candidate_review_queue.csv"
 APPROVED_RULE_CANDIDATES = OUTPUT_DIR / "rule_candidates" / "approved_rule_candidates.csv"
@@ -232,7 +232,6 @@ RAG_EXECUTION_CHECKLIST = RAG_EXECUTION_DIR / "rag_execution_checklist.csv"
 RAG_EXECUTION_INDEX = RAG_EXECUTION_DIR / "rag_execution_packet_index.csv"
 RAG_EXECUTION_REPORT = RAG_EXECUTION_DIR / "rag_execution_packet.md"
 RAG_EXECUTION_HTML = RAG_EXECUTION_DIR / "rag_execution_packet.html"
-YEARS = ("2025", "2026")
 META_FIELDS = [
     "filename",
     "year",
@@ -775,12 +774,7 @@ def main() -> None:
 def count_pdfs() -> Counter:
     counts = Counter()
     for year in YEARS:
-        root = BASE_DIR / f"{year}年"
-        for path in root.rglob("*"):
-            if path.name.startswith("._"):
-                continue
-            if path.is_file() and path.suffix.lower() == ".pdf":
-                counts[year] += 1
+        counts[year] = count_pdfs_under(BASE_DIR / f"{year}年")
     counts["total"] = sum(counts[year] for year in YEARS)
     return counts
 
@@ -811,24 +805,13 @@ def load_meta(*, write_output: bool = True) -> dict[str, dict]:
 
 
 def read_diagnostics_index() -> list[dict]:
-    path = OUTPUT_DIR / "diagnostics" / "diagnostics_index.csv"
-    if not path.exists():
-        return []
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        return list(csv.DictReader(f))
+    return read_csv_rows(OUTPUT_DIR / "diagnostics" / "diagnostics_index.csv")
 
 
 def read_rule_candidates_index() -> list[dict]:
     if not RULE_CANDIDATES_INDEX.exists():
         return []
     return read_csv_rows(RULE_CANDIDATES_INDEX)
-
-
-def read_csv_rows(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(newline="", encoding="utf-8-sig", errors="replace") as f:
-        return list(csv.DictReader(f))
 
 
 def read_json_payload(path: Path) -> dict:
@@ -2115,41 +2098,8 @@ def protected_summary_detail(refresh_summary: dict) -> str:
     )
 
 
-def protected_summary_stats(refresh_summary: dict) -> dict:
-    before = (refresh_summary.get("before") or {}).get("protected_files") or {}
-    after = (refresh_summary.get("after") or {}).get("protected_files") or {}
-    paths = sorted(set(before) | set(after))
-    stats = {"rows": len(paths), "same_rows": 0, "exists_rows": 0, "sha256_rows": 0}
-    for path in paths:
-        before_fp = before.get(path) or {}
-        after_fp = after.get(path) or {}
-        if before_fp == after_fp:
-            stats["same_rows"] += 1
-        if before_fp.get("exists") is True and after_fp.get("exists") is True:
-            stats["exists_rows"] += 1
-        if valid_sha256(before_fp.get("sha256")) and valid_sha256(after_fp.get("sha256")):
-            stats["sha256_rows"] += 1
-    return stats
-
-
-def valid_sha256(value: object) -> bool:
-    text = str(value or "")
-    return len(text) == 64 and all(char in "0123456789abcdef" for char in text.lower())
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
 def write_checks_csv(path: Path, checks: list[dict]) -> None:
     write_csv(path, checks, ["name", "status", "detail"])
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def write_markdown(path: Path, payload: dict) -> None:

@@ -11,17 +11,15 @@ PDF text, modify reports.db, generate chunks, or write summaries.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import sqlite3
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv_rows, to_int, write_csv, write_json
+from lib.paths import DB_PATH, OUTPUT_DIR, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 COVERAGE_DIR = OUTPUT_DIR / "rag_text_coverage"
 DEFAULT_MISSING = COVERAGE_DIR / "rag_text_missing.csv"
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "rag_extract_plan"
@@ -136,15 +134,10 @@ def main() -> None:
     )
 
 
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
-
-
 def read_csv(path: Path) -> list[dict]:
     if not path.exists():
         raise FileNotFoundError(f"input not found: {path}")
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
+    return read_csv_rows(path)
 
 
 def normalize_row(row: dict) -> dict:
@@ -850,34 +843,12 @@ def write_review_html(path: Path, readiness: dict, priority_rows: list[dict], co
     path.write_text(html.replace("__PAYLOAD__", payload_json), encoding="utf-8")
 
 
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
 def command_fields() -> list[str]:
     return ["year", "missing_text_rows", "extraction_ready_rows", "command_100", "command_500", "writes_db", "requires_confirmation", "note"]
 
 
 def industry_fields() -> list[str]:
     return ["industry_l1", "missing_text_rows", "extraction_ready_rows", "2026", "2025", "top_brokers"]
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

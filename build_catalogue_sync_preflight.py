@@ -12,26 +12,23 @@ PDFs, or modify rag_data/reports.db.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
-import os
 import sqlite3
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv_rows, scan_pdfs, to_int, write_csv, write_json
+from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, PDF_YEAR_DIRS, YEARS, relative_to_output, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 CATALOGUE_ROOT = BASE_DIR / "整理后"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 AUDIT_DIR = OUTPUT_DIR / "catalogue_audit"
 AUDIT_READINESS = AUDIT_DIR / "catalogue_audit_readiness.json"
 AUDIT_MISSING = AUDIT_DIR / "catalogue_missing_links.csv"
 AUDIT_CONFLICTS = AUDIT_DIR / "catalogue_conflicts.csv"
 AUDIT_CHECKS = AUDIT_DIR / "catalogue_audit_checks.csv"
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "catalogue_sync_preflight"
-YEARS = ("2025", "2026")
 
 READINESS_FILENAME = "catalogue_sync_preflight_readiness.json"
 COMMANDS_FILENAME = "catalogue_sync_commands.csv"
@@ -118,10 +115,6 @@ def main() -> None:
     )
 
 
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
-
-
 def read_json(path: Path) -> dict:
     if not path.exists():
         return {"error": f"missing: {path}"}
@@ -132,24 +125,8 @@ def read_json(path: Path) -> dict:
     return payload if isinstance(payload, dict) else {"error": f"not an object: {path}"}
 
 
-def read_csv_rows(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
 def count_pdfs() -> dict:
-    counts = {}
-    for year in YEARS:
-        root = BASE_DIR / f"{year}年"
-        count = 0
-        for path in root.rglob("*"):
-            if path.name.startswith("._"):
-                continue
-            if path.is_file() and path.suffix.lower() == ".pdf":
-                count += 1
-        counts[year] = count
+    counts = {year: len(scan_pdfs(PDF_YEAR_DIRS[year])) for year in YEARS}
     counts["total"] = sum(counts.values())
     return counts
 
@@ -598,36 +575,6 @@ def write_html(path: Path, readiness: dict, commands: list[dict], checklist: lis
 </html>
 """
     path.write_text(html.replace("__PAYLOAD__", payload_json), encoding="utf-8")
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({field: row.get(field, "") for field in fieldnames})
-
-
-def relative_to_output(path: Path) -> str:
-    try:
-        return path.relative_to(OUTPUT_DIR).as_posix()
-    except ValueError:
-        return str(path)
-
-
-def clean(value) -> str:
-    return "" if value is None else str(value).strip()
-
-
-def to_int(value) -> int:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

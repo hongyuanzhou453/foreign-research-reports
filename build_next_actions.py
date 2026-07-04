@@ -11,15 +11,15 @@ classification metadata, or modify rag_data/reports.db.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_json, to_int, write_csv, write_json
+from lib.paths import OUTPUT_DIR, relative_to_output, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "next_actions"
 
 READINESS_FILENAME = "next_actions_readiness.json"
@@ -562,39 +562,6 @@ def add_action(actions: list[dict], **kwargs) -> None:
     actions.append({field: kwargs.get(field, "") for field in ACTION_FIELDS})
 
 
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
-
-
-def relative_to_output(path: Path) -> str:
-    try:
-        return path.relative_to(OUTPUT_DIR).as_posix()
-    except ValueError:
-        return str(path)
-
-
-def read_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return payload if isinstance(payload, dict) else {}
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({field: row.get(field, "") for field in fieldnames})
-
-
 def catalogue_needs_sync(payload: dict) -> bool:
     return to_int(payload.get("missing_links")) > 0 or to_int(payload.get("conflict_links")) > 0
 
@@ -613,17 +580,6 @@ def catalogue_sync_action_status(preflight: dict, audit: dict) -> str:
     if preflight.get("ready") and to_int(preflight.get("guard_fail_rows")) == 0:
         return "waiting_confirmation"
     return "blocked"
-
-
-def clean(value) -> str:
-    return "" if value is None else str(value).strip()
-
-
-def to_int(value) -> int:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

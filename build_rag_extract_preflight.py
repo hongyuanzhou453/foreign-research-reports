@@ -20,10 +20,9 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, to_int, write_csv, write_json
+from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 PLAN_DIR = OUTPUT_DIR / "rag_extract_plan"
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "rag_extract_preflight"
 
@@ -147,10 +146,6 @@ def main() -> None:
         f"guard_fail={readiness['guard_fail_rows']} "
         f"issues={readiness['issue_rows']}"
     )
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
 
 
 def read_db_snapshot(db_path: Path) -> dict:
@@ -727,17 +722,6 @@ def command_for(year: str, limit: int) -> str:
     return f"python3 rag_system/pipeline.py --year {year} --step 2 --max-files {limit}"
 
 
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
 def summary_fields() -> list[str]:
     return [
         "batch_id",
@@ -772,17 +756,6 @@ def issue_fields() -> list[str]:
 
 def split_flags(value: object) -> list[str]:
     return [part.strip() for part in clean(value).split("|") if part.strip()]
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

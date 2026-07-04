@@ -11,15 +11,17 @@ PDF text, edit metadata, or write to the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv_rows, read_json, to_int, write_csv, write_json
+from lib.paths import OUTPUT_DIR, relative_to_output, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+# 本脚本历史上把 relative_to_output 叫作 rel（build_readiness 内大量使用）。
+rel = relative_to_output
+
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "redline_actions"
 
 READINESS_FILENAME = "redline_actions_readiness.json"
@@ -119,10 +121,6 @@ def main() -> None:
         f"guard_fail={readiness['guard_fail_rows']} "
         f"write_commands={readiness['write_command_rows']}"
     )
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
 
 
 def load_sources() -> dict:
@@ -326,52 +324,6 @@ def write_html(path: Path, readiness: dict, actions: list[dict], commands: list[
 </html>
 """
     path.write_text(html, encoding="utf-8")
-
-
-def read_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-
-
-def read_csv_rows(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({field: row.get(field, "") for field in fieldnames})
-
-
-def rel(path: Path) -> str:
-    try:
-        return path.relative_to(OUTPUT_DIR).as_posix()
-    except ValueError:
-        return path.as_posix()
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

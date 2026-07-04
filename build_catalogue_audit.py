@@ -12,7 +12,6 @@ symlinks, move PDFs, delete AppleDouble files, or modify rag_data/reports.db.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import os
 from collections import Counter
@@ -21,12 +20,12 @@ from pathlib import Path
 
 from organize_files import get_company_dir_name, sanitize_dirname
 
+from lib.io_utils import load_meta_jsonl, to_int, write_csv, write_json
+from lib.paths import BASE_DIR, META_JSONL, OUTPUT_DIR, YEARS, relative_to_output, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 DEFAULT_CATALOGUE_ROOT = BASE_DIR / "整理后"
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "catalogue_audit"
-YEARS = ("2025", "2026")
 
 READINESS_FILENAME = "catalogue_audit_readiness.json"
 EXPECTED_FILENAME = "catalogue_expected_links.csv"
@@ -118,19 +117,12 @@ def main() -> None:
 def load_reports() -> list[dict]:
     reports = []
     for year in YEARS:
-        path = OUTPUT_DIR / f"{year}_report_meta.jsonl"
-        if not path.exists():
-            continue
-        with path.open(encoding="utf-8", errors="replace") as handle:
-            for line in handle:
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                row["year"] = year
-                filename = str(row.get("filename", ""))
-                if filename.startswith("._"):
-                    continue
-                reports.append(row)
+        for row in load_meta_jsonl(META_JSONL[year]):
+            row["year"] = year
+            filename = str(row.get("filename", ""))
+            if filename.startswith("._"):
+                continue
+            reports.append(row)
     return reports
 
 
@@ -557,36 +549,6 @@ def summary_fields() -> list[str]:
         "conflict_links",
         "source_missing_rows",
     ]
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
-
-
-def relative_to_output(path: Path) -> str:
-    try:
-        return path.relative_to(OUTPUT_DIR).as_posix()
-    except ValueError:
-        return str(path)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({field: row.get(field, "") for field in fieldnames})
-
-
-def to_int(value) -> int:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

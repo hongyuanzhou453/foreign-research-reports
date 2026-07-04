@@ -12,18 +12,29 @@ It does not modify PDFs, formal JSONL, classification rules, or the RAG DB.
 from __future__ import annotations
 
 import argparse
-import csv
-import json
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import write_csv, write_json
+from lib.paths import OUTPUT_DIR
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 MANIFEST_DIR = OUTPUT_DIR / "manifest"
 MANIFEST_JSON = MANIFEST_DIR / "artifact_manifest.json"
 MANIFEST_CSV = MANIFEST_DIR / "artifact_manifest.csv"
 MANIFEST_MD = MANIFEST_DIR / "artifact_manifest.md"
+
+MANIFEST_CSV_FIELDS = [
+    "category",
+    "title",
+    "relative_path",
+    "exists",
+    "bytes",
+    "modified_at",
+    "action",
+    "producer",
+    "purpose",
+]
 
 ARTIFACT_DEFS = [
     ("dashboard", "research_dashboard.html", "本地 Dashboard", "全库浏览、筛选、健康、审阅入口", "build_dashboard.py", "open"),
@@ -275,7 +286,7 @@ def main() -> None:
 
     MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
     write_json(MANIFEST_JSON, payload)
-    write_csv(MANIFEST_CSV, rows)
+    write_csv(MANIFEST_CSV, rows, MANIFEST_CSV_FIELDS)
     write_markdown(MANIFEST_MD, payload)
     print(f"wrote {MANIFEST_DIR}")
     print(
@@ -318,28 +329,6 @@ def category_counts(rows: list[dict]) -> dict:
         else:
             item["missing"] += 1
     return counts
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict]) -> None:
-    fieldnames = [
-        "category",
-        "title",
-        "relative_path",
-        "exists",
-        "bytes",
-        "modified_at",
-        "action",
-        "producer",
-        "purpose",
-    ]
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def write_markdown(path: Path, payload: dict) -> None:

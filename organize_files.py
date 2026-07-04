@@ -12,10 +12,12 @@
 
 import os
 import re
-import json
 import argparse
 from pathlib import Path
 from collections import defaultdict, Counter
+
+from lib.io_utils import load_meta_jsonl
+from lib.paths import BASE_DIR
 
 
 # ============================================================
@@ -112,12 +114,7 @@ def organize_year(jsonl_path: str, output_root: str, year: str, dry_run: bool = 
         return
 
     # 读取元数据
-    reports = []
-    with open(jsonl_path, 'r', encoding='utf-8') as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                reports.append(json.loads(line))
+    reports = load_meta_jsonl(Path(jsonl_path))
 
     print(f"📄 读取到 {len(reports):,} 条记录")
 
@@ -325,7 +322,7 @@ def main():
     args = parser.parse_args()
 
     # 设置路径
-    base_dir = Path(__file__).parent
+    base_dir = BASE_DIR
     output_root = args.output or str(base_dir / "整理后")
 
     print(f"🎯 目标目录: {output_root}")

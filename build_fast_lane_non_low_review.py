@@ -12,15 +12,15 @@ edit rules, touch PDFs, or write the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv, read_json, to_int, write_csv, write_json
+from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 RISK_GATED_DIR = OUTPUT_DIR / "fast_lane_risk_gated_preview"
 MEDIUM_DECISIONS_CSV = RISK_GATED_DIR / "medium_risk_spot_check_decisions.csv"
 HIGH_DECISIONS_CSV = RISK_GATED_DIR / "high_risk_review_first_decisions.csv"
@@ -155,37 +155,6 @@ def main() -> None:
         f"high={readiness['high_rows']} "
         f"guard_fail={readiness['guard_fail_rows']}"
     )
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else BASE_DIR / path
-
-
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def read_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"error": str(exc)}
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def group_samples(rows: list[dict]) -> dict[str, list[dict]]:
@@ -404,17 +373,6 @@ def write_html(path: Path, readiness: dict, guard_rows: list[dict], rows: list[d
     }
     html = HTML_TEMPLATE.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     path.write_text(html, encoding="utf-8")
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(float(str(value).replace(",", "").strip() or 0))
-    except ValueError:
-        return 0
 
 
 HTML_TEMPLATE = """<!doctype html>

@@ -19,9 +19,9 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import load_meta_jsonl, write_csv
+from lib.paths import BASE_DIR, OUTPUT_DIR
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 OUTPUT_HTML = OUTPUT_DIR / "research_dashboard.html"
 DIAGNOSTICS_DIR = OUTPUT_DIR / "diagnostics"
 HEALTH_JSON_PATH = OUTPUT_DIR / "health" / "library_health.json"
@@ -301,74 +301,69 @@ def load_reports() -> tuple[list[dict], dict]:
         if not jsonl_path.exists():
             raise FileNotFoundError(f"Missing metadata file: {jsonl_path}")
 
-        with jsonl_path.open("r", encoding="utf-8") as handle:
-            for line in handle:
-                line = line.strip()
-                if not line:
-                    continue
-                raw = json.loads(line)
-                date = clean_text(raw.get("date"))
-                l1 = clean_text(raw.get("industry_l1")) or "其他"
-                l2 = clean_text(raw.get("industry_l2")) or "综合"
-                company = clean_text(raw.get("company_name"))
-                ticker = clean_text(raw.get("stock_code"))
-                topic = clean_text(raw.get("topic"))
-                filepath = clean_text(raw.get("filepath"))
-                filename = clean_text(raw.get("filename"))
-                source_exists = bool(filepath) and Path(filepath).exists()
-                rag = rag_by_path.get(filepath, {})
-                issues: list[str] = []
+        for raw in load_meta_jsonl(jsonl_path):
+            date = clean_text(raw.get("date"))
+            l1 = clean_text(raw.get("industry_l1")) or "其他"
+            l2 = clean_text(raw.get("industry_l2")) or "综合"
+            company = clean_text(raw.get("company_name"))
+            ticker = clean_text(raw.get("stock_code"))
+            topic = clean_text(raw.get("topic"))
+            filepath = clean_text(raw.get("filepath"))
+            filename = clean_text(raw.get("filename"))
+            source_exists = bool(filepath) and Path(filepath).exists()
+            rag = rag_by_path.get(filepath, {})
+            issues: list[str] = []
 
-                if l1 == "其他":
-                    issues.append("unclassified")
-                if not date:
-                    issues.append("missing_date")
-                elif not date.startswith(year):
-                    issues.append("date_out_of_year")
-                if is_short_title(topic):
-                    issues.append("short_title")
-                if is_suspicious_company(company):
-                    issues.append("company_noise")
-                if ticker and not company:
-                    issues.append("ticker_without_company")
-                if not source_exists:
-                    issues.append("missing_file")
+            if l1 == "其他":
+                issues.append("unclassified")
+            if not date:
+                issues.append("missing_date")
+            elif not date.startswith(year):
+                issues.append("date_out_of_year")
+            if is_short_title(topic):
+                issues.append("short_title")
+            if is_suspicious_company(company):
+                issues.append("company_noise")
+            if ticker and not company:
+                issues.append("ticker_without_company")
+            if not source_exists:
+                issues.append("missing_file")
 
-                reports.append(
-                    {
-                        "id": next_id,
-                        "year": year,
-                        "date": date,
-                        "month": date[:7] if len(date) >= 7 else "未知",
-                        "broker": clean_text(raw.get("broker")) or "未知券商",
-                        "brokerRaw": clean_text(raw.get("broker_raw")),
-                        "l1": l1,
-                        "l2": l2,
-                        "company": company,
-                        "ticker": ticker,
-                        "rating": clean_text(raw.get("rating")),
-                        "action": clean_text(raw.get("rating_action")),
-                        "topic": topic,
-                        "filename": filename,
-                        "path": filepath,
-                        "sourceExists": source_exists,
-                        "isIndustry": bool(raw.get("is_industry_report")),
-                        "inRag": bool(rag.get("inRag", False)),
-                        "hasText": bool(rag.get("hasText", False)),
-                        "hasSummary": bool(rag.get("hasSummary", False)),
-                        "summary": clean_text(rag.get("summary")),
-                        "pageCount": int(rag.get("pageCount", 0)),
-                        "textLength": int(rag.get("textLength", 0)),
-                        "chunkCount": int(rag.get("chunkCount", 0)),
-                        "isImagePdf": bool(rag.get("isImagePdf", False)),
-                        "processedAt": clean_text(rag.get("processedAt")),
-                        "summaryAt": clean_text(rag.get("summaryAt")),
-                        "tickerAliasCount": 0,
-                        "tickerAliases": "",
-                        "issues": issues,
-                    }
-                )
-                next_id += 1
+            reports.append(
+                {
+                    "id": next_id,
+                    "year": year,
+                    "date": date,
+                    "month": date[:7] if len(date) >= 7 else "未知",
+                    "broker": clean_text(raw.get("broker")) or "未知券商",
+                    "brokerRaw": clean_text(raw.get("broker_raw")),
+                    "l1": l1,
+                    "l2": l2,
+                    "company": company,
+                    "ticker": ticker,
+                    "rating": clean_text(raw.get("rating")),
+                    "action": clean_text(raw.get("rating_action")),
+                    "topic": topic,
+                    "filename": filename,
+                    "path": filepath,
+                    "sourceExists": source_exists,
+                    "isIndustry": bool(raw.get("is_industry_report")),
+                    "inRag": bool(rag.get("inRag", False)),
+                    "hasText": bool(rag.get("hasText", False)),
+                    "hasSummary": bool(rag.get("hasSummary", False)),
+                    "summary": clean_text(rag.get("summary")),
+                    "pageCount": int(rag.get("pageCount", 0)),
+                    "textLength": int(rag.get("textLength", 0)),
+                    "chunkCount": int(rag.get("chunkCount", 0)),
+                    "isImagePdf": bool(rag.get("isImagePdf", False)),
+                    "processedAt": clean_text(rag.get("processedAt")),
+                    "summaryAt": clean_text(rag.get("summaryAt")),
+                    "tickerAliasCount": 0,
+                    "tickerAliases": "",
+                    "issues": issues,
+                }
+            )
+            next_id += 1
 
     annotate_ticker_aliases(reports)
     return reports, rag_meta
@@ -1799,13 +1794,6 @@ def report_diagnostic_row(report: dict, issue: str) -> dict:
     }
 
 
-def write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
 def build_ticker_alias_rows(reports: list[dict]) -> tuple[list[dict], list[dict]]:
     grouped: dict[str, dict] = {}
     for report in reports:
@@ -1872,7 +1860,7 @@ def build_diagnostics(reports: list[dict], write_files: bool = True) -> dict:
         rows = [report_diagnostic_row(report, issue) for report in reports if issue in report["issues"]]
         path = DIAGNOSTICS_DIR / definition["filename"]
         if write_files:
-            write_csv(path, REPORT_DIAGNOSTIC_FIELDS, rows)
+            write_csv(path, rows, REPORT_DIAGNOSTIC_FIELDS)
         diagnostics[issue] = {
             "label": definition["label"],
             "description": definition["description"],
@@ -1888,6 +1876,7 @@ def build_diagnostics(reports: list[dict], write_files: bool = True) -> dict:
     if write_files:
         write_csv(
             alias_path,
+            alias_rows,
             [
                 "ticker",
                 "report_count",
@@ -1901,12 +1890,11 @@ def build_diagnostics(reports: list[dict], write_files: bool = True) -> dict:
                 "sample_topics",
                 "sample_paths",
             ],
-            alias_rows,
         )
         write_csv(
             alias_detail_path,
-            REPORT_DIAGNOSTIC_FIELDS + ["ticker_alias_count", "ticker_aliases"],
             alias_detail_rows,
+            REPORT_DIAGNOSTIC_FIELDS + ["ticker_alias_count", "ticker_aliases"],
         )
 
     diagnostics["ticker_alias"] = {
@@ -1934,8 +1922,8 @@ def build_diagnostics(reports: list[dict], write_files: bool = True) -> dict:
     if write_files:
         write_csv(
             DIAGNOSTICS_DIR / "diagnostics_index.csv",
-            ["issue", "label", "count", "report_count", "file", "detail_file", "description"],
             index_rows,
+            ["issue", "label", "count", "report_count", "file", "detail_file", "description"],
         )
 
     diagnostics["_index"] = {

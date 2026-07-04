@@ -9,6 +9,7 @@ This workspace is a local library for external broker research reports. The prio
 - `2025年/`, `2026年/`: raw source report directories. Do not move, rename, delete, or rewrite files here unless the user explicitly confirms that batch operation.
 - `output/`: generated classification metadata and Markdown indexes from `classify_reports.py`.
 - `整理后/`: generated classified catalogue. Prefer symbolic links to raw PDFs instead of copying or moving originals.
+- `lib/`: shared library (`paths.py` path constants, `io_utils.py` IO/type helpers, `integrity.py` fingerprint checks). All root scripts import from here — never copy helper functions into a script again.
 - `rag_system/`: code for PDF text extraction, SQLite import, search, and summarization.
 - `rag_data/`: generated SQLite database and summaries. Do not change schema, migrate data, or remove records without explicit confirmation.
 - Ignore macOS metadata and runtime artifacts: `._*`, `.DS_Store`, `__pycache__/`, `.accelerate/`, `.workbuddy/`.

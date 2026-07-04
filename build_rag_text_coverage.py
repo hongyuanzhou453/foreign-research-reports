@@ -11,17 +11,14 @@ modify reports.db, write chunks, generate summaries, or touch source PDFs.
 from __future__ import annotations
 
 import argparse
-import csv
-import json
 import sqlite3
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, to_int, write_csv, write_json
+from lib.paths import DB_PATH, OUTPUT_DIR, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 COVERAGE_DIR = OUTPUT_DIR / "rag_text_coverage"
 
 READINESS_FILENAME = "rag_text_coverage_readiness.json"
@@ -147,10 +144,6 @@ def main() -> None:
         f"image_pdf={readiness['image_pdf']:,} "
         f"priority={readiness['priority_queue_rows']:,}"
     )
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
 
 
 def load_reports(db_path: Path) -> list[dict]:
@@ -425,30 +418,8 @@ def write_report(path: Path, readiness: dict, index_rows: list[dict]) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
 def pct(numerator: int, denominator: int) -> str:
     return f"{(numerator / denominator * 100):.2f}" if denominator else "0.00"
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

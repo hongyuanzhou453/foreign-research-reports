@@ -12,7 +12,6 @@ decisions, edit classification rules, touch PDFs, or write the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from collections import Counter
 from datetime import datetime
@@ -20,9 +19,10 @@ from pathlib import Path
 
 import import_review_decisions as review_import
 
+from lib.io_utils import clean, read_csv, read_json, write_csv, write_json
+from lib.paths import BASE_DIR, OUTPUT_DIR, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 QUEUE_CSV = OUTPUT_DIR / "rule_candidates" / "rule_candidate_review_queue.csv"
 LOW_DECISIONS_CSV = OUTPUT_DIR / "fast_lane_risk_gated_preview" / "low_risk_decisions_preview.csv"
 RISK_GATED_READINESS = OUTPUT_DIR / "fast_lane_risk_gated_preview" / "risk_gated_readiness.json"
@@ -108,37 +108,6 @@ def main() -> None:
         f"changed={readiness['changed_rows']} "
         f"guards_fail={readiness['guard_fail_rows']}"
     )
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else BASE_DIR / path
-
-
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def read_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"error": str(exc)}
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def build_guard_rows(
@@ -329,10 +298,6 @@ def write_html(path: Path, readiness: dict, guard_rows: list[dict], ready_rows: 
     }
     html = HTML_TEMPLATE.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     path.write_text(html, encoding="utf-8")
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
 
 
 HTML_TEMPLATE = """<!doctype html>

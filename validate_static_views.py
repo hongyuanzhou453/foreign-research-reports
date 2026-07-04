@@ -12,7 +12,6 @@ modify PDFs, metadata JSONL, or rag_data/reports.db.
 from __future__ import annotations
 
 import argparse
-import csv
 import html
 import json
 import re
@@ -21,9 +20,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from lib.integrity import protected_summary_stats
+from lib.io_utils import read_json, to_int, write_csv, write_json
+from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 VALIDATION_DIR = OUTPUT_DIR / "static_view_validation"
 READINESS_JSON = VALIDATION_DIR / "static_view_validation_readiness.json"
 CHECKS_CSV = VALIDATION_DIR / "static_view_validation_checks.csv"
@@ -51,7 +51,6 @@ CATALOGUE_AUDIT_READINESS = OUTPUT_DIR / "catalogue_audit" / "catalogue_audit_re
 CATALOGUE_AUDIT_HTML = OUTPUT_DIR / "catalogue_audit" / "catalogue_audit.html"
 CATALOGUE_SYNC_READINESS = OUTPUT_DIR / "catalogue_sync_preflight" / "catalogue_sync_preflight_readiness.json"
 CATALOGUE_SYNC_HTML = OUTPUT_DIR / "catalogue_sync_preflight" / "catalogue_sync_preflight.html"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 
 CHECK_FIELDS = ["name", "status", "detail", "source"]
 INDEX_FIELDS = ["file", "rows", "description"]
@@ -1090,16 +1089,6 @@ def extract_json_script(text: str, script_id: str) -> dict:
     return payload if isinstance(payload, dict) else {}
 
 
-def read_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return payload if isinstance(payload, dict) else {}
-
-
 def read_text(path: Path) -> str:
     if not path.exists():
         return ""
@@ -1138,49 +1127,8 @@ def write_report(path: Path, readiness: dict, checks: list[dict], index_rows: li
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({field: row.get(field, "") for field in fieldnames})
-
-
 def add_check(checks: list[dict], name: str, status: str, detail: str, source: str) -> None:
     checks.append({"name": name, "status": status, "detail": detail, "source": source})
-
-
-def protected_summary_stats(refresh_summary: dict) -> dict:
-    before = (refresh_summary.get("before") or {}).get("protected_files") or {}
-    after = (refresh_summary.get("after") or {}).get("protected_files") or {}
-    paths = sorted(set(before) | set(after))
-    stats = {"rows": len(paths), "same_rows": 0, "exists_rows": 0, "sha256_rows": 0}
-    for path in paths:
-        before_fp = before.get(path) or {}
-        after_fp = after.get(path) or {}
-        if before_fp == after_fp:
-            stats["same_rows"] += 1
-        if before_fp.get("exists") is True and after_fp.get("exists") is True:
-            stats["exists_rows"] += 1
-        if valid_sha256(before_fp.get("sha256")) and valid_sha256(after_fp.get("sha256")):
-            stats["sha256_rows"] += 1
-    return stats
-
-
-def valid_sha256(value: object) -> bool:
-    text = str(value or "")
-    return len(text) == 64 and all(char in "0123456789abcdef" for char in text.lower())
-
-
-def to_int(value) -> int:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

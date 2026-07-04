@@ -12,7 +12,6 @@ touch PDFs, formal JSONL, or the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
 import html
 import json
 import re
@@ -20,9 +19,10 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv, read_json, to_int, write_csv, write_json
+from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 PREVIEW_DIR = OUTPUT_DIR / "fast_lane_approval_preview"
 AUDIT_DIR = OUTPUT_DIR / "fast_lane_risk_audit"
 DECISIONS_CSV = PREVIEW_DIR / "fast_lane_approved_decisions_preview.csv"
@@ -131,37 +131,6 @@ def main() -> None:
         f"low={readiness['low_risk_rows']} "
         f"review_first={readiness['review_first_rows']}"
     )
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else BASE_DIR / path
-
-
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def read_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return {"error": str(exc)}
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def group_samples(rows: list[dict]) -> dict[str, list[dict]]:
@@ -387,10 +356,6 @@ def write_html(path: Path, readiness: dict, audit_rows: list[dict], summary_rows
     path.write_text(html_text, encoding="utf-8")
 
 
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
 def normalize_canonical(value: object) -> str:
     return clean(value).lower().replace("，", ",").replace(".", "").strip()
 
@@ -402,13 +367,6 @@ def candidate_root(value: str) -> str:
 
 def contains_cjk_company_suffix(value: str) -> bool:
     return bool(re.search(r"公司|集团|控股|科技|生物|汽车|电子|银行|保险|证券|材料|制药", value))
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(float(str(value).replace(",", "").strip() or 0))
-    except ValueError:
-        return 0
 
 
 def dedupe(items: list[str]) -> list[str]:

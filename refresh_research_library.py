@@ -13,22 +13,19 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import count_pdfs, write_json
+from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, YEARS
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 REFRESH_DIR = OUTPUT_DIR / "refresh"
 SUMMARY_JSON = REFRESH_DIR / "last_refresh.json"
 SUMMARY_MD = REFRESH_DIR / "last_refresh.md"
 POST_SUMMARY_JSON = REFRESH_DIR / "post_summary_commands.json"
 POST_SUMMARY_MD = REFRESH_DIR / "post_summary_commands.md"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
-YEARS = ("2025", "2026")
 PROTECTED_FILES = [
     BASE_DIR / "config.py",
     BASE_DIR / "classify_reports.py",
@@ -38,6 +35,10 @@ PROTECTED_FILES = [
 ]
 
 PYTHON_FILES = [
+    "lib/__init__.py",
+    "lib/paths.py",
+    "lib/io_utils.py",
+    "lib/integrity.py",
     "build_artifact_manifest.py",
     "build_catalogue_audit.py",
     "build_catalogue_sync_preflight.py",
@@ -316,16 +317,7 @@ def protected_file_stats() -> dict:
 
 
 def pdf_counts() -> dict:
-    counts = {}
-    for year in YEARS:
-        root = BASE_DIR / f"{year}年"
-        count = 0
-        for path in root.rglob("*"):
-            if path.name.startswith("._"):
-                continue
-            if path.is_file() and path.suffix.lower() == ".pdf":
-                count += 1
-        counts[year] = count
+    counts = {year: count_pdfs(BASE_DIR / f"{year}年") for year in YEARS}
     counts["total"] = sum(counts.values())
     return counts
 
@@ -447,7 +439,7 @@ def write_post_summary(started_at: str, refresh_summary: dict, results: list[dic
             "rag_data/reports.db",
         ],
     }
-    POST_SUMMARY_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json(POST_SUMMARY_JSON, payload)
     lines = [
         "# Post-Summary Commands",
         "",
@@ -466,7 +458,7 @@ def write_post_summary(started_at: str, refresh_summary: dict, results: list[dic
 
 def write_summary(summary: dict) -> None:
     REFRESH_DIR.mkdir(parents=True, exist_ok=True)
-    SUMMARY_JSON.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_json(SUMMARY_JSON, summary)
     lines = [
         "# Research Library Refresh",
         "",

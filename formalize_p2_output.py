@@ -12,7 +12,6 @@ output/.
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import shutil
@@ -21,15 +20,13 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import write_csv
+from lib.paths import DB_PATH, OUTPUT_DIR, YEARS
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 DEFAULT_SOURCE_DIR = OUTPUT_DIR / "p2_tmp"
 DEFAULT_TARGET_DIR = OUTPUT_DIR
 DEFAULT_PLAN_DIR = OUTPUT_DIR / "p2_formalize"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 
-YEARS = ("2025", "2026")
 FILES = [
     "2025_report_meta.jsonl",
     "2026_report_meta.jsonl",
@@ -564,13 +561,6 @@ def apply_formalization(
         **verification,
         "no_write_targets": ["2025年/", "2026年/", "rag_data/reports.db"],
     }
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 if __name__ == "__main__":

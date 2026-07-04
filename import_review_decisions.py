@@ -14,14 +14,13 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv, write_json
+from lib.paths import OUTPUT_DIR
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 DEFAULT_QUEUE = OUTPUT_DIR / "rule_candidates" / "rule_candidate_review_queue.csv"
 DEFAULT_DECISIONS = OUTPUT_DIR / "review_packets" / "review_decisions_template.csv"
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "review_decision_import"
@@ -93,13 +92,6 @@ def main() -> None:
         print("dry-run: no files written")
 
 
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
 def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
     if not fieldnames:
         fieldnames = sorted({field for row in rows for field in row})
@@ -107,10 +99,6 @@ def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
         writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def build_import_plan(
@@ -375,10 +363,6 @@ def plan_fields() -> list[str]:
         "reviewed_at",
         "review_notes",
     ]
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
 
 
 if __name__ == "__main__":

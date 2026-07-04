@@ -12,16 +12,15 @@ modify the review queue, classification rules, formal JSONL, PDFs, or RAG DB.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import os
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv, to_int, write_csv, write_json
+from lib.paths import OUTPUT_DIR
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 RULE_QUEUE = OUTPUT_DIR / "rule_candidates" / "rule_candidate_review_queue.csv"
 PACKET_DIR = OUTPUT_DIR / "review_packets"
 REVIEW_EVIDENCE_DIR = OUTPUT_DIR / "review_evidence"
@@ -167,24 +166,6 @@ def main() -> None:
         f"prefill_hints={evidence['prefillHintRows']:,} "
         f"approval_preview={approval_preview['decisionRows']:,}"
     )
-
-
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def read_json(path: Path) -> dict:
@@ -793,17 +774,6 @@ def index_fields() -> list[str]:
 def summarize_counter(values) -> str:
     counter = Counter(value for value in values if value)
     return " | ".join(f"{value}({count})" for value, count in counter.most_common())
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 WORKBENCH_TEMPLATE = """<!doctype html>

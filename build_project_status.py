@@ -12,15 +12,15 @@ symlinks, metadata JSONL, or rag_data/reports.db.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv_rows, read_json, to_int, write_csv, write_json
+from lib.paths import DB_PATH, OUTPUT_DIR, relative_to_output, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
+
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "project_status"
 
 READINESS_FILENAME = "project_status_readiness.json"
@@ -50,7 +50,6 @@ LOW_RISK_APPLY_JSON = OUTPUT_DIR / "fast_lane_low_risk_apply_preflight" / "low_r
 NON_LOW_REVIEW_JSON = OUTPUT_DIR / "fast_lane_non_low_review" / "non_low_review_readiness.json"
 DIAGNOSTICS_INDEX = OUTPUT_DIR / "diagnostics" / "diagnostics_index.csv"
 RULE_REVIEW_SUMMARY = OUTPUT_DIR / "rule_candidates" / "rule_review_summary.csv"
-DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 
 SCORECARD_FIELDS = ["area", "status", "metric", "value", "detail", "primary_file"]
 ROADMAP_FIELDS = [
@@ -115,10 +114,6 @@ def main() -> None:
         f"confirmations={readiness['confirmation_rows']} "
         f"fail={readiness['fail_rows']}"
     )
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
 
 
 def load_sources() -> dict:
@@ -397,53 +392,6 @@ def refresh_safe(refresh: dict) -> bool:
         and refresh.get("metadata_count_changed") is False
         and refresh.get("protected_file_changed", False) is False
     )
-
-
-def read_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return payload if isinstance(payload, dict) else {}
-
-
-def read_csv_rows(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({field: row.get(field, "") for field in fieldnames})
-
-
-def relative_to_output(path: Path) -> str:
-    try:
-        return path.relative_to(OUTPUT_DIR).as_posix()
-    except ValueError:
-        return str(path)
-
-
-def clean(value) -> str:
-    return "" if value is None else str(value).strip()
-
-
-def to_int(value) -> int:
-    try:
-        return int(value)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

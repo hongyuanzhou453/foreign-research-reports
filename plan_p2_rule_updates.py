@@ -12,14 +12,12 @@ classify_reports.py, formal JSONL metadata, PDFs, or the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
-import json
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv, to_int, write_csv, write_json
+from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 RULE_CANDIDATES_DIR = OUTPUT_DIR / "rule_candidates"
 APPROVED_CANDIDATES = RULE_CANDIDATES_DIR / "approved_rule_candidates.csv"
 REVIEW_SUMMARY = RULE_CANDIDATES_DIR / "rule_review_summary.csv"
@@ -127,28 +125,6 @@ def main() -> None:
         f"actions={readiness['action_rows']} "
         f"needs_details={readiness['actions_needing_details']}"
     )
-
-
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def resolve_workspace_path(path: Path) -> Path:
-    return path if path.is_absolute() else (BASE_DIR / path).resolve()
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def build_actions(approved_rows: list[dict]) -> list[dict]:
@@ -343,17 +319,6 @@ def action_fields() -> list[str]:
         "sample_topics",
         "sample_paths",
     ]
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

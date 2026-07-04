@@ -12,17 +12,15 @@ rewrite formal JSONL, or modify the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
-import json
 import re
 from collections import Counter
 from datetime import datetime
 from itertools import zip_longest
 from pathlib import Path
 
+from lib.io_utils import clean, read_csv, to_int, write_csv, write_json
+from lib.paths import OUTPUT_DIR
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "output"
 RULE_CANDIDATES_DIR = OUTPUT_DIR / "rule_candidates"
 REVIEW_QUEUE = RULE_CANDIDATES_DIR / "rule_candidate_review_queue.csv"
 EVIDENCE_DIR = OUTPUT_DIR / "review_evidence"
@@ -338,24 +336,6 @@ def main() -> None:
         f"fast_lane={len(fast_lane_rows):,} "
         f"fast_lane_draft={len(fast_lane_draft_rows):,}"
     )
-
-
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def write_json(path: Path, payload: dict) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def load_source_rows() -> dict[tuple[str, str], dict]:
@@ -939,17 +919,6 @@ def split_multi(value: object) -> list[str]:
     if not text:
         return []
     return [part.strip() for part in text.split(" || ") if part.strip()]
-
-
-def clean(value: object) -> str:
-    return str(value or "").strip()
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 if __name__ == "__main__":

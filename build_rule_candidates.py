@@ -17,8 +17,9 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.io_utils import read_csv, to_int
+from lib.paths import BASE_DIR
 
-BASE_DIR = Path(__file__).resolve().parent
 DIAGNOSTICS_DIR = BASE_DIR / "output" / "diagnostics"
 OUTPUT_DIR = BASE_DIR / "output" / "rule_candidates"
 
@@ -168,13 +169,6 @@ def main() -> None:
     print(f"wrote {OUTPUT_DIR}")
     for filename, rows in outputs.items():
         print(f"{filename}: rows={len(rows):,}")
-
-
-def read_csv(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
@@ -750,13 +744,6 @@ def sample_values(rows: list[dict], field: str, limit: int = 5) -> str:
         if len(values) >= limit:
             break
     return " || ".join(values)
-
-
-def to_int(value: object) -> int:
-    try:
-        return int(value or 0)
-    except (TypeError, ValueError):
-        return 0
 
 
 def preview_row(row: dict) -> str:
