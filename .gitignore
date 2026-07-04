@@ -1,0 +1,18 @@
+# 原始研报 PDF（54GB，不入库）
+2025年/
+2026年/
+
+# 衍生产物（可再生）
+output/
+rag_data/
+整理后/
+整理后_修订版/
+
+# macOS / 运行时垃圾
+._*
+.DS_Store
+__pycache__/
+*.pyc
+.accelerate/
+.workbuddy/
+.playwright-cli/
