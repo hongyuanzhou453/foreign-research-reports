@@ -12,8 +12,8 @@ import argparse
 from pathlib import Path
 from datetime import datetime
 
-# 添加父目录到路径
-sys.path.insert(0, str(Path(__file__).parent))
+# 添加项目根目录到路径（与 app.py / run_summaries.py 一致）
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from rag_system.config import META_FILES, PDF_DIRS, DATA_DIR, SUMMARY_DIR, CHUNK_SIZE, CHUNK_OVERLAP
 from rag_system.database import (

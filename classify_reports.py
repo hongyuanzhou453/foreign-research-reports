@@ -73,8 +73,8 @@ def scan_pdf_files(root_dir: str) -> list[str]:
 
 def extract_date_from_filename(stem: str) -> str:
     """从文件名中提取日期，返回 YYYY-MM-DD 格式或空字符串"""
-    # 模式1: 尾部 YYMMDD (6位数字，20/21开头)
-    m = re.search(r'[-_](2[0-6])(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$', stem)
+    # 模式1: 尾部 YYMMDD（YY 窗口 20-29，2030 年前有效）
+    m = re.search(r'[-_](2\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$', stem)
     if m:
         yy, mm, dd = m.group(1), m.group(2), m.group(3)
         return f"20{yy}-{mm}-{dd}"
@@ -90,7 +90,7 @@ def extract_date_from_filename(stem: str) -> str:
         return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
 
     # 模式4: 头部 YYMMDD-
-    m = re.match(r'^(2[0-6])(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-_\s]', stem)
+    m = re.match(r'^(2\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[-_\s]', stem)
     if m:
         return f"20{m.group(1)}-{m.group(2)}-{m.group(3)}"
 
@@ -462,9 +462,12 @@ def _contains_ascii_phrase(needle: str, haystack: str) -> bool:
 
 
 def _keyword_matches(keyword: str, text: str) -> bool:
-    """行业关键词匹配：沿用宽松子串匹配，保证覆盖率稳定。"""
+    """行业关键词匹配：短 ASCII 关键词（AI/EV/PC/5G/FX 等）必须整词命中，
+    否则 'ev' 会命中 'Revenue'、'ai' 会命中 'Daily'；长关键词沿用宽松子串匹配。"""
     if not keyword or not text:
         return False
+    if len(keyword) <= 3 and keyword.isascii():
+        return _contains_ascii_phrase(keyword, text)
     return keyword.lower() in text.lower()
 
 
@@ -550,7 +553,7 @@ def parse_filename(filepath: str) -> ReportMeta:
     broker_stem = stem
     prefix_stock_code = ""
     # 去掉头部 YYYYMMDD- / YYMMDD- / YYYY-MM-DD-
-    m = re.match(r'^(?:20\d{2}[-_]?\d{2}[-_]?\d{2}|2[0-6]\d{4})[-_]', broker_stem)
+    m = re.match(r'^(?:20\d{2}[-_]?\d{2}[-_]?\d{2}|2\d{5})[-_]', broker_stem)
     if m:
         broker_stem = broker_stem[m.end():]
 
@@ -594,7 +597,7 @@ def parse_filename(filepath: str) -> ReportMeta:
         # 去掉主题中的日期后缀
         date_patterns = [
             r'[-_]?20\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$',
-            r'(?<!\d)[-_]?2[0-6](0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$',
+            r'(?<!\d)[-_]?2\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$',
         ]
         for pat in date_patterns:
             m = re.search(pat, topic)
