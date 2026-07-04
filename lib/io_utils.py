@@ -1,0 +1,105 @@
+# -*- coding: utf-8 -*-
+"""全项目共享 IO/类型转换工具。
+
+此前这些函数在 25+ 个脚本里各自复制并产生了行为分叉
+（to_int 有 4 个变体、write_csv 有 9 个），本模块是唯一权威实现：
+- to_int: 健壮版，可解析千分位与浮点字符串（"1,234" / "3.0"）
+- clean: None 判断版，0/False 保留字面（str(value or "") 会把 0 吞成空串）
+- write_json: 统一带结尾换行
+- CSV 一律 utf-8-sig（与既有产物及 Excel 兼容）
+"""
+
+import csv
+import json
+from pathlib import Path
+
+
+# ---------- JSON ----------
+
+def read_json(path: Path) -> dict:
+    """读 JSON dict；文件缺失/损坏/非 dict 一律返回 {}。"""
+    if not path.exists():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+# ---------- CSV ----------
+
+def read_csv_rows(path: Path) -> list[dict]:
+    """读 CSV 为 dict 列表；文件缺失返回 []。utf-8-sig 兼容 BOM。"""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+# 历史别名：约 19 个脚本叫它 read_csv
+read_csv = read_csv_rows
+
+
+def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
+    """缺失字段补空串，多余字段忽略——对字段不齐的行不抛异常。"""
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({field: row.get(field, "") for field in fieldnames})
+
+
+# ---------- 值清洗 ----------
+
+def clean(value) -> str:
+    return "" if value is None else str(value).strip()
+
+
+def to_int(value) -> int:
+    try:
+        return int(float(str(value).replace(",", "").strip() or 0))
+    except (ValueError, TypeError):
+        return 0
+
+
+# ---------- 领域数据 ----------
+
+def load_meta_jsonl(path: Path) -> list[dict]:
+    """逐行读取分类元数据 JSONL；损坏行跳过。"""
+    rows: list[dict] = []
+    if not path.exists():
+        return rows
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return rows
+
+
+def scan_pdfs(root: Path) -> list[Path]:
+    """递归列出目录下全部 PDF，排除 macOS AppleDouble（._*）。"""
+    if not root.exists():
+        return []
+    return sorted(
+        p for p in root.rglob("*")
+        if p.is_file()
+        and p.suffix.lower() == ".pdf"
+        and not p.name.startswith("._")
+    )
+
+
+def count_pdfs(root: Path) -> int:
+    return len(scan_pdfs(root))
