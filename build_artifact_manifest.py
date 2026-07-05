@@ -83,6 +83,7 @@ ARTIFACT_DEFS = [
     ("architecture", "architecture_audit/architecture_phase_readiness.csv", "架构阶段准备度", "Phase 1/2/3 各项指标和下一步", "build_architecture_audit.py", "data"),
     ("architecture", "architecture_audit/architecture_script_inventory.csv", "根脚本清单", "根目录脚本行数、函数、lib 导入和本地 helper", "build_architecture_audit.py", "data"),
     ("architecture", "architecture_audit/architecture_config_inventory.csv", "config 常量清单", "config.py 大型常量和建议目标配置文件", "build_architecture_audit.py", "data"),
+    ("architecture", "architecture_audit/architecture_config_targets.csv", "config 外置目标分组", "按目标 YAML 文件聚合候选常量、loader 和验证策略", "build_architecture_audit.py", "data"),
     ("architecture", "architecture_audit/architecture_refresh_commands.csv", "刷新命令清单", "refresh dry-run/write/post/final 命令图", "build_architecture_audit.py", "data"),
     ("architecture", "architecture_audit/architecture_recommendations.csv", "架构建议清单", "Phase 2/3 优先级建议", "build_architecture_audit.py", "data"),
     ("architecture", "architecture_audit/architecture_audit_index.csv", "架构审计索引", "architecture audit 产物索引", "build_architecture_audit.py", "data"),

@@ -146,6 +146,7 @@ ARCHITECTURE_AUDIT_READINESS = ARCHITECTURE_AUDIT_DIR / "architecture_audit_read
 ARCHITECTURE_AUDIT_PHASES = ARCHITECTURE_AUDIT_DIR / "architecture_phase_readiness.csv"
 ARCHITECTURE_AUDIT_SCRIPTS = ARCHITECTURE_AUDIT_DIR / "architecture_script_inventory.csv"
 ARCHITECTURE_AUDIT_CONFIG = ARCHITECTURE_AUDIT_DIR / "architecture_config_inventory.csv"
+ARCHITECTURE_AUDIT_CONFIG_TARGETS = ARCHITECTURE_AUDIT_DIR / "architecture_config_targets.csv"
 ARCHITECTURE_AUDIT_REFRESH = ARCHITECTURE_AUDIT_DIR / "architecture_refresh_commands.csv"
 ARCHITECTURE_AUDIT_RECOMMENDATIONS = ARCHITECTURE_AUDIT_DIR / "architecture_recommendations.csv"
 ARCHITECTURE_AUDIT_INDEX = ARCHITECTURE_AUDIT_DIR / "architecture_audit_index.csv"
@@ -343,6 +344,7 @@ def main() -> None:
     architecture_audit_phases = read_csv_rows(ARCHITECTURE_AUDIT_PHASES)
     architecture_audit_scripts = read_csv_rows(ARCHITECTURE_AUDIT_SCRIPTS)
     architecture_audit_config = read_csv_rows(ARCHITECTURE_AUDIT_CONFIG)
+    architecture_audit_config_targets = read_csv_rows(ARCHITECTURE_AUDIT_CONFIG_TARGETS)
     architecture_audit_refresh = read_csv_rows(ARCHITECTURE_AUDIT_REFRESH)
     architecture_audit_recommendations = read_csv_rows(ARCHITECTURE_AUDIT_RECOMMENDATIONS)
     confirmation_impact = read_json_payload(CONFIRMATION_IMPACT_READINESS)
@@ -424,6 +426,7 @@ def main() -> None:
         architecture_audit_phases,
         architecture_audit_scripts,
         architecture_audit_config,
+        architecture_audit_config_targets,
         architecture_audit_refresh,
         architecture_audit_recommendations,
         confirmation_impact,
@@ -666,11 +669,13 @@ def main() -> None:
             "phase_rows": len(architecture_audit_phases),
             "script_rows": len(architecture_audit_scripts),
             "config_rows": len(architecture_audit_config),
+            "config_target_rows": len(architecture_audit_config_targets),
             "refresh_rows": len(architecture_audit_refresh),
             "recommendation_rows": len(architecture_audit_recommendations),
             "phases_exists": ARCHITECTURE_AUDIT_PHASES.exists(),
             "scripts_exists": ARCHITECTURE_AUDIT_SCRIPTS.exists(),
             "config_exists": ARCHITECTURE_AUDIT_CONFIG.exists(),
+            "config_targets_exists": ARCHITECTURE_AUDIT_CONFIG_TARGETS.exists(),
             "refresh_exists": ARCHITECTURE_AUDIT_REFRESH.exists(),
             "recommendations_exists": ARCHITECTURE_AUDIT_RECOMMENDATIONS.exists(),
             "index_exists": ARCHITECTURE_AUDIT_INDEX.exists(),
@@ -1209,6 +1214,7 @@ def build_checks(
     architecture_audit_phases: list[dict],
     architecture_audit_scripts: list[dict],
     architecture_audit_config: list[dict],
+    architecture_audit_config_targets: list[dict],
     architecture_audit_refresh: list[dict],
     architecture_audit_recommendations: list[dict],
     confirmation_impact: dict,
@@ -1913,6 +1919,7 @@ def build_checks(
         and ARCHITECTURE_AUDIT_PHASES.exists()
         and ARCHITECTURE_AUDIT_SCRIPTS.exists()
         and ARCHITECTURE_AUDIT_CONFIG.exists()
+        and ARCHITECTURE_AUDIT_CONFIG_TARGETS.exists()
         and ARCHITECTURE_AUDIT_REFRESH.exists()
         and ARCHITECTURE_AUDIT_RECOMMENDATIONS.exists()
         and ARCHITECTURE_AUDIT_INDEX.exists()
@@ -1923,6 +1930,7 @@ def build_checks(
         and len(architecture_audit_phases) == architecture_audit.get("phase_rows")
         and len(architecture_audit_scripts) == architecture_audit.get("root_script_rows")
         and len(architecture_audit_config) == architecture_audit.get("config_rows")
+        and len(architecture_audit_config_targets) == architecture_audit.get("config_target_rows")
         and len(architecture_audit_refresh) == architecture_audit.get("refresh_command_rows")
         and len(architecture_audit_recommendations) == architecture_audit.get("recommendation_rows")
         else "warn",
@@ -1931,6 +1939,7 @@ def build_checks(
         f"phases={len(architecture_audit_phases)}/{architecture_audit.get('phase_rows', 0)} "
         f"scripts={len(architecture_audit_scripts)}/{architecture_audit.get('root_script_rows', 0)} "
         f"config={len(architecture_audit_config)}/{architecture_audit.get('config_rows', 0)} "
+        f"config_targets={len(architecture_audit_config_targets)}/{architecture_audit.get('config_target_rows', 0)} "
         f"refresh={len(architecture_audit_refresh)}/{architecture_audit.get('refresh_command_rows', 0)} "
         f"recommendations={len(architecture_audit_recommendations)}/{architecture_audit.get('recommendation_rows', 0)} "
         f"fail={architecture_audit.get('fail_rows', 'missing')}",

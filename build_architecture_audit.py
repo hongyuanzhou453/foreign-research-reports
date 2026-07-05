@@ -29,6 +29,7 @@ READINESS_FILENAME = "architecture_audit_readiness.json"
 PHASES_FILENAME = "architecture_phase_readiness.csv"
 SCRIPTS_FILENAME = "architecture_script_inventory.csv"
 CONFIG_FILENAME = "architecture_config_inventory.csv"
+CONFIG_TARGETS_FILENAME = "architecture_config_targets.csv"
 REFRESH_FILENAME = "architecture_refresh_commands.csv"
 RECOMMENDATIONS_FILENAME = "architecture_recommendations.csv"
 INDEX_FILENAME = "architecture_audit_index.csv"
@@ -41,6 +42,17 @@ REFRESH_JSON = OUTPUT_DIR / "refresh" / "last_refresh.json"
 PHASE_FIELDS = ["phase", "area", "status", "metric", "value", "detail", "next_step"]
 SCRIPT_FIELDS = ["file", "kind", "lines", "top_level_functions", "imports_lib", "has_main_guard", "local_helper_defs"]
 CONFIG_FIELDS = ["name", "kind", "size", "line", "externalization_candidate", "target_file", "note"]
+CONFIG_TARGET_FIELDS = [
+    "migration_order",
+    "target_file",
+    "candidate_count",
+    "total_entries",
+    "constants",
+    "suggested_loader",
+    "validation_strategy",
+    "risk_level",
+    "first_step",
+]
 REFRESH_FIELDS = ["group", "order", "label", "command"]
 RECOMMENDATION_FIELDS = ["priority", "area", "title", "why", "recommended_next_step", "writes_target", "requires_confirmation"]
 INDEX_FIELDS = ["file", "rows", "description"]
@@ -78,11 +90,12 @@ def main() -> None:
     refresh = read_json(REFRESH_JSON)
     scripts = inspect_scripts()
     config_rows = inspect_config()
+    config_targets = build_config_targets(config_rows)
     refresh_rows = inspect_refresh_commands()
     phases = build_phases(health, refresh, scripts, config_rows, refresh_rows)
-    recommendations = build_recommendations(phases, scripts, config_rows, refresh_rows)
-    readiness = build_readiness(output_dir, health, refresh, scripts, config_rows, refresh_rows, phases, recommendations)
-    index_rows = build_index(phases, scripts, config_rows, refresh_rows, recommendations)
+    recommendations = build_recommendations(phases, scripts, config_rows, config_targets, refresh_rows)
+    readiness = build_readiness(output_dir, health, refresh, scripts, config_rows, config_targets, refresh_rows, phases, recommendations)
+    index_rows = build_index(phases, scripts, config_rows, config_targets, refresh_rows, recommendations)
 
     if args.dry_run:
         print("dry-run: no files written")
@@ -104,11 +117,12 @@ def main() -> None:
     write_csv(output_dir / PHASES_FILENAME, phases, PHASE_FIELDS)
     write_csv(output_dir / SCRIPTS_FILENAME, scripts, SCRIPT_FIELDS)
     write_csv(output_dir / CONFIG_FILENAME, config_rows, CONFIG_FIELDS)
+    write_csv(output_dir / CONFIG_TARGETS_FILENAME, config_targets, CONFIG_TARGET_FIELDS)
     write_csv(output_dir / REFRESH_FILENAME, refresh_rows, REFRESH_FIELDS)
     write_csv(output_dir / RECOMMENDATIONS_FILENAME, recommendations, RECOMMENDATION_FIELDS)
     write_csv(output_dir / INDEX_FILENAME, index_rows, INDEX_FIELDS)
-    write_report(output_dir / REPORT_FILENAME, readiness, phases, recommendations, index_rows)
-    write_html(output_dir / HTML_FILENAME, readiness, phases, recommendations, scripts)
+    write_report(output_dir / REPORT_FILENAME, readiness, phases, config_targets, recommendations, index_rows)
+    write_html(output_dir / HTML_FILENAME, readiness, phases, config_targets, recommendations, scripts)
 
     print(f"wrote {output_dir}")
     print(
@@ -229,6 +243,70 @@ def config_target_file(name: str) -> str:
     return "config/settings.yaml"
 
 
+def build_config_targets(config_rows: list[dict]) -> list[dict]:
+    candidates = [row for row in config_rows if row["externalization_candidate"] == "yes"]
+    by_target: dict[str, list[dict]] = {}
+    for row in candidates:
+        by_target.setdefault(row["target_file"], []).append(row)
+    order = {
+        "config/brokers.yaml": 1,
+        "config/classification_rules.yaml": 2,
+        "config/entities.yaml": 3,
+        "config/settings.yaml": 4,
+    }
+    rows: list[dict] = []
+    for target, target_rows in sorted(by_target.items(), key=lambda item: order.get(item[0], 99)):
+        constants = sorted(row["name"] for row in target_rows)
+        total_entries = sum(to_int(row.get("size")) for row in target_rows)
+        rows.append(
+            {
+                "migration_order": order.get(target, 99),
+                "target_file": target,
+                "candidate_count": len(target_rows),
+                "total_entries": total_entries,
+                "constants": "|".join(constants),
+                "suggested_loader": suggested_config_loader(target),
+                "validation_strategy": validation_strategy(target),
+                "risk_level": config_target_risk(target, total_entries),
+                "first_step": first_config_step(target),
+            }
+        )
+    return rows
+
+
+def suggested_config_loader(target: str) -> str:
+    stem = Path(target).stem
+    return f"lib/config_loader.py::{stem}_config()"
+
+
+def validation_strategy(target: str) -> str:
+    if target == "config/brokers.yaml":
+        return "assert BROKER_ALIASES and derived BROKER_PATTERNS_SORTED remain byte-equivalent"
+    if target == "config/classification_rules.yaml":
+        return "classify golden titles before/after and assert no formal JSONL drift"
+    if target == "config/entities.yaml":
+        return "assert ticker/company alias lookup equality and sample diagnostics counts"
+    return "assert imported constants equal config.py snapshots"
+
+
+def config_target_risk(target: str, total_entries: int) -> str:
+    if target == "config/entities.yaml" or total_entries >= 1000:
+        return "high"
+    if target == "config/classification_rules.yaml":
+        return "medium"
+    return "low"
+
+
+def first_config_step(target: str) -> str:
+    if target == "config/brokers.yaml":
+        return "start here; lowest blast radius and validates YAML loader pattern"
+    if target == "config/classification_rules.yaml":
+        return "move only after broker loader has equality tests"
+    if target == "config/entities.yaml":
+        return "split last; largest surface and highest diagnostic impact"
+    return "move after typed loader and equality snapshot exist"
+
+
 def inspect_refresh_commands() -> list[dict]:
     rows: list[dict] = []
     try:
@@ -324,6 +402,7 @@ def build_recommendations(
     phases: list[dict],
     scripts: list[dict],
     config_rows: list[dict],
+    config_targets: list[dict],
     refresh_rows: list[dict],
 ) -> list[dict]:
     config_candidates = [row for row in config_rows if row["externalization_candidate"] == "yes"]
@@ -334,8 +413,8 @@ def build_recommendations(
             "priority": 1,
             "area": "configuration",
             "title": "Freeze config data contract before moving constants",
-            "why": f"{len(config_candidates)} config constants are externalization candidates.",
-            "recommended_next_step": "Create config schema/readers and golden equality tests before moving config.py data.",
+            "why": f"{len(config_candidates)} config constants across {len(config_targets)} target files are externalization candidates.",
+            "recommended_next_step": "Start with config/brokers.yaml, add typed loader and equality tests, then move higher-risk entities last.",
             "writes_target": "code only; no formal metadata",
             "requires_confirmation": "no",
         },
@@ -367,6 +446,7 @@ def build_readiness(
     refresh: dict,
     scripts: list[dict],
     config_rows: list[dict],
+    config_targets: list[dict],
     refresh_rows: list[dict],
     phases: list[dict],
     recommendations: list[dict],
@@ -381,6 +461,8 @@ def build_readiness(
         "root_script_rows": len(scripts),
         "config_rows": len(config_rows),
         "config_externalization_candidates": sum(row["externalization_candidate"] == "yes" for row in config_rows),
+        "config_target_rows": len(config_targets),
+        "config_target_files": [row["target_file"] for row in config_targets],
         "refresh_command_rows": len(refresh_rows),
         "recommendation_rows": len(recommendations),
         "ok_rows": statuses.get("ok", 0),
@@ -393,6 +475,7 @@ def build_readiness(
         "phases_file": f"{relative_output_dir}/{PHASES_FILENAME}",
         "scripts_file": f"{relative_output_dir}/{SCRIPTS_FILENAME}",
         "config_file": f"{relative_output_dir}/{CONFIG_FILENAME}",
+        "config_targets_file": f"{relative_output_dir}/{CONFIG_TARGETS_FILENAME}",
         "refresh_file": f"{relative_output_dir}/{REFRESH_FILENAME}",
         "recommendations_file": f"{relative_output_dir}/{RECOMMENDATIONS_FILENAME}",
         "index_file": f"{relative_output_dir}/{INDEX_FILENAME}",
@@ -413,6 +496,7 @@ def build_index(
     phases: list[dict],
     scripts: list[dict],
     config_rows: list[dict],
+    config_targets: list[dict],
     refresh_rows: list[dict],
     recommendations: list[dict],
 ) -> list[dict]:
@@ -421,6 +505,7 @@ def build_index(
         {"file": PHASES_FILENAME, "rows": len(phases), "description": "Phase 1/2/3 architecture readiness rows."},
         {"file": SCRIPTS_FILENAME, "rows": len(scripts), "description": "Root script inventory."},
         {"file": CONFIG_FILENAME, "rows": len(config_rows), "description": "config.py constant inventory."},
+        {"file": CONFIG_TARGETS_FILENAME, "rows": len(config_targets), "description": "Grouped config externalization target plan."},
         {"file": REFRESH_FILENAME, "rows": len(refresh_rows), "description": "refresh_research_library command inventory."},
         {"file": RECOMMENDATIONS_FILENAME, "rows": len(recommendations), "description": "Prioritized architecture recommendations."},
         {"file": REPORT_FILENAME, "rows": 1, "description": "Human-readable architecture audit report."},
@@ -434,6 +519,7 @@ def write_report(
     path: Path,
     readiness: dict,
     phases: list[dict],
+    config_targets: list[dict],
     recommendations: list[dict],
     index_rows: list[dict],
 ) -> None:
@@ -444,6 +530,7 @@ def write_report(
         f"- status: {readiness['status']}",
         f"- root_scripts: {readiness['root_script_rows']:,}",
         f"- config_externalization_candidates: {readiness['config_externalization_candidates']:,}",
+        f"- config_target_files: {readiness['config_target_rows']:,}",
         f"- refresh_command_rows: {readiness['refresh_command_rows']:,}",
         "",
         "## Phase Readiness",
@@ -454,6 +541,19 @@ def write_report(
     for row in phases:
         lines.append(
             f"| {row['phase']} | {row['area']} | `{row['status']}` | `{row['metric']}` | {row['value']} | {row['detail']} | {row['next_step']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Config Targets",
+            "",
+            "| Order | Target | Constants | Entries | Risk | First step |",
+            "|---:|---|---|---:|---|---|",
+        ]
+    )
+    for row in config_targets:
+        lines.append(
+            f"| {row['migration_order']} | `{row['target_file']}` | {row['candidate_count']} | {row['total_entries']} | `{row['risk_level']}` | {row['first_step']} |"
         )
     lines.extend(["", "## Recommendations", "", "| P | Area | Title | Why | Next step |", "|---:|---|---|---|---|"])
     for row in recommendations:
@@ -470,11 +570,18 @@ def write_html(
     path: Path,
     readiness: dict,
     phases: list[dict],
+    config_targets: list[dict],
     recommendations: list[dict],
     scripts: list[dict],
 ) -> None:
     payload_json = json.dumps(
-        {"readiness": readiness, "phases": phases, "recommendations": recommendations, "scripts": scripts},
+        {
+            "readiness": readiness,
+            "phases": phases,
+            "configTargets": config_targets,
+            "recommendations": recommendations,
+            "scripts": scripts,
+        },
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("</", "<\\/")
@@ -529,6 +636,10 @@ def write_html(
       <div class="table-wrap"><table id="recommendations" class="wide"></table></div>
     </section>
     <section class="panel">
+      <div class="panel-head"><h2>Config Targets</h2><span class="meta" id="configScope"></span></div>
+      <div class="table-wrap"><table id="configTargets" class="wide"></table></div>
+    </section>
+    <section class="panel">
       <div class="panel-head"><h2>Largest Scripts</h2><span class="meta" id="scriptScope"></span></div>
       <div class="table-wrap"><table id="scripts" class="wide"></table></div>
     </section>
@@ -545,17 +656,20 @@ def write_html(
     document.getElementById("stats").innerHTML = [
       ["Root scripts", r.root_script_rows],
       ["Config candidates", r.config_externalization_candidates],
+      ["Config targets", r.config_target_rows],
       ["Refresh commands", r.refresh_command_rows],
-      ["Recommendations", r.recommendation_rows],
     ].map(([label, value]) => `<div class="stat"><span>${esc(label)}</span><strong>${fmt(value)}</strong></div>`).join("");
     const phases = DATA.phases || [];
+    const configTargets = DATA.configTargets || [];
     const recs = DATA.recommendations || [];
     const scripts = [...(DATA.scripts || [])].sort((a,b) => Number(b.lines || 0) - Number(a.lines || 0)).slice(0, 12);
     document.getElementById("phaseScope").textContent = `${fmt(phases.length)} rows`;
+    document.getElementById("configScope").textContent = `${fmt(configTargets.length)} rows`;
     document.getElementById("recScope").textContent = `${fmt(recs.length)} rows`;
     document.getElementById("scriptScope").textContent = `${fmt(scripts.length)} shown`;
     document.getElementById("phases").innerHTML = `<thead><tr><th>Phase</th><th>Area</th><th>Status</th><th>Metric</th><th>Value</th><th>Next step</th></tr></thead><tbody>${phases.map((row) => `<tr><td>${esc(row.phase)}</td><td>${esc(row.area)}</td><td>${badge(row.status)}</td><td><code>${esc(row.metric)}</code></td><td>${fmt(row.value)}</td><td>${esc(row.next_step)}</td></tr>`).join("")}</tbody>`;
     document.getElementById("recommendations").innerHTML = `<thead><tr><th>P</th><th>Area</th><th>Title</th><th>Why</th><th>Next step</th></tr></thead><tbody>${recs.map((row) => `<tr><td>${esc(row.priority)}</td><td>${esc(row.area)}</td><td><strong>${esc(row.title)}</strong></td><td>${esc(row.why)}</td><td>${esc(row.recommended_next_step)}</td></tr>`).join("")}</tbody>`;
+    document.getElementById("configTargets").innerHTML = `<thead><tr><th>Order</th><th>Target</th><th>Constants</th><th>Entries</th><th>Risk</th><th>Validation</th></tr></thead><tbody>${configTargets.map((row) => `<tr><td>${esc(row.migration_order)}</td><td><code>${esc(row.target_file)}</code></td><td>${fmt(row.candidate_count)}<div class="meta">${esc(row.constants)}</div></td><td>${fmt(row.total_entries)}</td><td>${badge(row.risk_level)}</td><td>${esc(row.validation_strategy)}</td></tr>`).join("")}</tbody>`;
     document.getElementById("scripts").innerHTML = `<thead><tr><th>File</th><th>Kind</th><th>Lines</th><th>Functions</th><th>Lib</th><th>Local helpers</th></tr></thead><tbody>${scripts.map((row) => `<tr><td><code>${esc(row.file)}</code></td><td>${esc(row.kind)}</td><td>${fmt(row.lines)}</td><td>${fmt(row.top_level_functions)}</td><td>${esc(row.imports_lib)}</td><td>${esc(row.local_helper_defs)}</td></tr>`).join("")}</tbody>`;
   </script>
 </body>
