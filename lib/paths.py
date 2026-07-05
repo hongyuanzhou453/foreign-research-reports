@@ -5,6 +5,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = BASE_DIR / "output"
+CONFIG_DIR = BASE_DIR / "config"
 RAG_DATA_DIR = BASE_DIR / "rag_data"
 DB_PATH = RAG_DATA_DIR / "reports.db"
 CATALOGUE_DIR = BASE_DIR / "整理后"

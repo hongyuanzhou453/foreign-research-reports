@@ -28,6 +28,7 @@ POST_SUMMARY_JSON = REFRESH_DIR / "post_summary_commands.json"
 POST_SUMMARY_MD = REFRESH_DIR / "post_summary_commands.md"
 PROTECTED_FILES = [
     BASE_DIR / "config.py",
+    BASE_DIR / "config" / "brokers.yaml",
     BASE_DIR / "classify_reports.py",
     OUTPUT_DIR / "2025_report_meta.jsonl",
     OUTPUT_DIR / "2026_report_meta.jsonl",
@@ -39,6 +40,7 @@ PYTHON_FILES = [
     "lib/paths.py",
     "lib/io_utils.py",
     "lib/integrity.py",
+    "lib/config_loader.py",
     "build_artifact_manifest.py",
     "build_architecture_audit.py",
     "build_catalogue_audit.py",

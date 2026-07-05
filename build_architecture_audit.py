@@ -204,18 +204,36 @@ def inspect_config() -> list[dict]:
         value_kind, size = literal_shape(node.value)
         for name in names:
             candidate = value_kind in {"dict", "list", "set", "tuple"} and size >= 3
+            externalized_target = externalized_config_target(name, node.value)
             rows.append(
                 {
                     "name": name,
                     "kind": value_kind,
                     "size": size,
                     "line": node.lineno,
-                    "externalization_candidate": "yes" if candidate else "no",
-                    "target_file": config_target_file(name) if candidate else "",
-                    "note": "candidate for YAML/config split" if candidate else "keep in Python unless churn grows",
+                    "externalization_candidate": "done" if externalized_target else ("yes" if candidate else "no"),
+                    "target_file": externalized_target or (config_target_file(name) if candidate else ""),
+                    "note": (
+                        "externalized via lib.config_loader"
+                        if externalized_target
+                        else ("candidate for YAML/config split" if candidate else "keep in Python unless churn grows")
+                    ),
                 }
             )
     return rows
+
+
+def externalized_config_target(name: str, node: ast.AST) -> str:
+    if name == "BROKER_ALIASES" and is_loader_attribute(node, "brokers_config", "broker_aliases"):
+        return "config/brokers.yaml"
+    return ""
+
+
+def is_loader_attribute(node: ast.AST, loader_name: str, attribute_name: str) -> bool:
+    if not isinstance(node, ast.Attribute) or node.attr != attribute_name:
+        return False
+    value = node.value
+    return isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == loader_name
 
 
 def literal_shape(node: ast.AST) -> tuple[str, int]:
@@ -341,6 +359,7 @@ def build_phases(
 ) -> list[dict]:
     lib = health.get("lib_adoption") or {}
     config_candidates = [row for row in config_rows if row["externalization_candidate"] == "yes"]
+    externalized_configs = [row for row in config_rows if row["externalization_candidate"] == "done"]
     builder_rows = [row for row in scripts if row["kind"] == "builder"]
     refresh_write = [row for row in refresh_rows if row["group"] == "write"]
     refresh_total = [row for row in refresh_rows if row["group"] != "error"]
@@ -364,8 +383,11 @@ def build_phases(
             "status": "ready_for_plan" if config_candidates else "ok",
             "metric": "config_candidates",
             "value": len(config_candidates),
-            "detail": "Large mapping/list constants that should move behind typed loaders before broad rule edits.",
-            "next_step": "Draft config/*.yaml contract and loader compatibility tests before moving data.",
+            "detail": (
+                f"Large mapping/list constants still pending typed loaders; "
+                f"externalized={len(externalized_configs)}."
+            ),
+            "next_step": "Move the next lowest-risk target with equality tests before broad rule edits.",
         },
         {
             "phase": "Phase 2",
@@ -406,6 +428,13 @@ def build_recommendations(
     refresh_rows: list[dict],
 ) -> list[dict]:
     config_candidates = [row for row in config_rows if row["externalization_candidate"] == "yes"]
+    externalized_configs = [row for row in config_rows if row["externalization_candidate"] == "done"]
+    next_config_target = config_targets[0]["target_file"] if config_targets else "none"
+    next_config_step = (
+        f"Move {next_config_target} next with typed loader and equality tests."
+        if config_targets
+        else "No large config constants remain queued for externalization."
+    )
     write_commands = [row for row in refresh_rows if row["group"] == "write"]
     builders = [row for row in scripts if row["kind"] == "builder"]
     rows = [
@@ -413,8 +442,11 @@ def build_recommendations(
             "priority": 1,
             "area": "configuration",
             "title": "Freeze config data contract before moving constants",
-            "why": f"{len(config_candidates)} config constants across {len(config_targets)} target files are externalization candidates.",
-            "recommended_next_step": "Start with config/brokers.yaml, add typed loader and equality tests, then move higher-risk entities last.",
+            "why": (
+                f"{len(config_candidates)} config constants across {len(config_targets)} target files are pending; "
+                f"{len(externalized_configs)} constants already externalized."
+            ),
+            "recommended_next_step": next_config_step,
             "writes_target": "code only; no formal metadata",
             "requires_confirmation": "no",
         },
@@ -461,6 +493,7 @@ def build_readiness(
         "root_script_rows": len(scripts),
         "config_rows": len(config_rows),
         "config_externalization_candidates": sum(row["externalization_candidate"] == "yes" for row in config_rows),
+        "config_externalized_rows": sum(row["externalization_candidate"] == "done" for row in config_rows),
         "config_target_rows": len(config_targets),
         "config_target_files": [row["target_file"] for row in config_targets],
         "refresh_command_rows": len(refresh_rows),
@@ -530,6 +563,7 @@ def write_report(
         f"- status: {readiness['status']}",
         f"- root_scripts: {readiness['root_script_rows']:,}",
         f"- config_externalization_candidates: {readiness['config_externalization_candidates']:,}",
+        f"- config_externalized_rows: {readiness['config_externalized_rows']:,}",
         f"- config_target_files: {readiness['config_target_rows']:,}",
         f"- refresh_command_rows: {readiness['refresh_command_rows']:,}",
         "",
@@ -656,6 +690,7 @@ def write_html(
     document.getElementById("stats").innerHTML = [
       ["Root scripts", r.root_script_rows],
       ["Config candidates", r.config_externalization_candidates],
+      ["Externalized config", r.config_externalized_rows],
       ["Config targets", r.config_target_rows],
       ["Refresh commands", r.refresh_command_rows],
     ].map(([label, value]) => `<div class="stat"><span>${esc(label)}</span><strong>${fmt(value)}</strong></div>`).join("");

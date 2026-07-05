@@ -289,6 +289,7 @@ LIB_REQUIRED_FILES = [
     BASE_DIR / "lib" / "paths.py",
     BASE_DIR / "lib" / "io_utils.py",
     BASE_DIR / "lib" / "integrity.py",
+    BASE_DIR / "lib" / "config_loader.py",
 ]
 
 

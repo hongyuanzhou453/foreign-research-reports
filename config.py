@@ -5,127 +5,14 @@
 包含：券商归一化映射、行业分类体系、公司映射、评级关键词
 """
 
+from lib.config_loader import brokers_config
+
 # ============================================================
 # 一、券商归一化映射
 # ============================================================
 # key: 文件名中出现的券商变体（原始形式）
 # value: 归一化后的券商名
-BROKER_ALIASES = {
-    # 高盛
-    "高盛": "高盛", "Goldman Sachs": "高盛", "Goldman": "高盛",
-    "高盛集团": "高盛", "GS": "高盛",
-    # 瑞银
-    "瑞银": "瑞银", "UBS": "瑞银", "瑞银证券": "瑞银",
-    "瑞银集团": "瑞银",
-    # 摩根大通
-    "摩根大通": "摩根大通", "J.P. Morgan": "摩根大通",
-    "JPM": "摩根大通", "JPMorgan": "摩根大通",
-    # 摩根士丹利
-    "大摩": "摩根士丹利", "摩根士丹利": "摩根士丹利",
-    "Morgan Stanley": "摩根士丹利", "MS": "摩根士丹利",
-    # 伯恩斯坦
-    "伯恩斯坦": "伯恩斯坦", "Bernstein": "伯恩斯坦",
-    "SANFORD C. BERNSTEIN": "伯恩斯坦", "ABR": "伯恩斯坦",
-    # 野村
-    "野村": "野村", "Nomura": "野村", "野村证券": "野村",
-    # 花旗
-    "花旗": "花旗", "CITI": "花旗", "花旗集团": "花旗",
-    "花旗银行": "花旗", "Citigroup": "花旗", "Citi": "花旗",
-    # 德银
-    "德银": "德银", "德意志银行": "德银",
-    "Deutsche Bank": "德银",
-    # 美银
-    "美银": "美银", "美银证券": "美银", "BofA": "美银",
-    "美国银行证券": "美银", "Bank of America": "美银",
-    "BofA Securities": "美银",
-    # 汇丰
-    "汇丰": "汇丰", "HSBC": "汇丰", "汇丰银行": "汇丰",
-    # 巴克莱
-    "巴克莱": "巴克莱", "Barclays": "巴克莱",
-    "巴克莱银行": "巴克莱",
-    # 杰富瑞
-    "杰富瑞": "杰富瑞", "Jefferies": "杰富瑞",
-    # 富国银行
-    "富国银行": "富国银行", "Wells Fargo": "富国银行",
-    # 晨星
-    "晨星": "晨星", "MorningStar": "晨星", "Morningstar": "晨星",
-    # 法巴
-    "法巴": "法巴", "BNP Paribas": "法巴",
-    # BMO
-    "BMO": "BMO", "BMO Capital Markets": "BMO",
-    # Wolfe Research
-    "Wolfe": "Wolfe Research", "Wolfe Research": "Wolfe Research",
-    # Macquarie
-    "麦格理": "麦格理", "Macquarie": "麦格理",
-    # RBC
-    "RBC": "RBC", "RBC Capital": "RBC",
-    # 瑞信
-    "瑞信": "瑞信", "Credit Suisse": "瑞信",
-    # 奥本海默
-    "奥本海默": "奥本海默", "Oppenheimer": "奥本海默",
-    # 摩乃科
-    "Monness Crespi": "摩乃科",
-    # CMB International
-    "CMB International": "CMB International",
-    # Biomedtracker
-    "Biomedtracker": "Biomedtracker",
-    # 凯基
-    "凯基": "凯基", "KGI": "凯基",
-    # 中金
-    "中金": "中金", "CICC": "中金", "中金公司": "中金",
-    # 海通国际
-    "海通国际": "海通国际", "Haitong International": "海通国际",
-    # 招银国际
-    "招银国际": "招银国际", "CMBI": "招银国际",
-    # 交银国际
-    "交银国际": "交银国际", "BOCOM International": "交银国际",
-    # ---- 2025年新增英文券商别名 ----
-    # TD Cowen
-    "TDCowen": "TD Cowen", "TD Cowen": "TD Cowen",
-    "TDCowen_DC": "TD Cowen",
-    # Canaccord / Canaccord Genuity
-    "Canaccord": "Canaccord", "Canaccord Genuity": "Canaccord",
-    # Stifel
-    "Stifel": "Stifel", "Stifel Nicolaus": "Stifel",
-    "Stifel Nicolaus and ": "Stifel", "Stifel Canada": "Stifel",
-    # Truist
-    "Truist": "Truist", "Truist Securities": "Truist",
-    # KeyBanc
-    "KeyBanc": "KeyBanc", "KeyBanc Capital Mark": "KeyBanc",
-    "KeyBanc Capital Markets": "KeyBanc",
-    # Cantor Fitzgerald
-    "Cantor": "Cantor Fitzgerald", "Cantor Fitzgerald": "Cantor Fitzgerald",
-    "Cantor CFA": "Cantor Fitzgerald", "Cantor NA": "Cantor Fitzgerald",
-    # Citizens
-    "Citizens": "Citizens",
-    # Piper Sandler
-    "Piper Sandler": "Piper Sandler", "Piper Sandler Compan": "Piper Sandler",
-    "Piper Sandler Company": "Piper Sandler",
-    # BofA 变体
-    "BofA Global Research": "美银", "Bofa": "美银",
-    "BofA_Internete": "美银",
-    # J.P.Morgan 无点号变体
-    "J.P.Morgan": "摩根大通",
-    "JPMorgan Econ FI": "摩根大通", "JPMorgan Econ  FI": "摩根大通",
-    # Morgan Stanley 变体
-    "Morgan Stanley Fixed": "摩根士丹利",
-    # Evercore ISI
-    "Evercore ISI": "Evercore ISI", "Evercore": "Evercore ISI",
-    # CACIB (Crédit Agricole CIB 东方汇理，不是法巴)
-    "CACIB": "东方汇理", "东方汇理": "东方汇理",
-    # Societe Generale（法国兴业，避免与 A 股兴业银行 601166 同名混淆）
-    "Societe Generale": "法国兴业", "法国兴业": "法国兴业",
-    # CLSA (里昂证券)
-    "CLSA": "里昂",
-    # 华尔街日报/彭博等媒体
-    "WSJ": "华尔街日报",
-    "彭博": "彭博", "Bloomberg": "彭博",
-    "外媒外刊": "外媒外刊",
-    # 毕马威
-    "毕马威": "毕马威", "KPMG": "毕马威",
-    # tmtbreakout
-    "tmtbreakout": "TMTBreakout",
-}
+BROKER_ALIASES = brokers_config().broker_aliases
 
 # 券商识别的优先匹配顺序（长名优先，避免 "花旗" 先于 "花旗银行" 被匹配）
 # 实际匹配时使用按长度降序排列的列表
