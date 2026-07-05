@@ -50,6 +50,7 @@ EXPECTED_REFRESH_SELECTOR_ANCHORS = {
     "write": ["architecture_audit", "dashboard_pass_3"],
     "final_consistency": ["static_view_validation_after_post_summary"],
 }
+EXPECTED_REFRESH_OUTPUT_ROWS = 45
 
 CHECK_FIELDS = ["name", "status", "detail"]
 SHAPE_FIELDS = ["name", "kind", "size", "detail"]
@@ -315,8 +316,31 @@ def build_checks() -> list[dict]:
             refresh_workflow_selector_anchors_present(refresh_config.command_groups),
             " ".join(f"{group}={','.join(labels)}" for group, labels in EXPECTED_REFRESH_SELECTOR_ANCHORS.items()),
         ),
+        check(
+            "refresh_workflow_metadata_coverage",
+            refresh_workflow_metadata_coverage(refresh_config.command_groups),
+            refresh_workflow_metadata_detail(refresh_config.command_groups),
+        ),
     ]
     return checks
+
+
+def refresh_workflow_metadata_coverage(command_groups: dict[str, list[dict[str, object]]]) -> bool:
+    commands = [command for rows in command_groups.values() for command in rows]
+    output_rows = sum(bool(command.get("outputs")) for command in commands)
+    return (
+        all(command.get("inputs") for command in commands)
+        and all(command.get("redline_targets") for command in commands)
+        and output_rows == EXPECTED_REFRESH_OUTPUT_ROWS
+    )
+
+
+def refresh_workflow_metadata_detail(command_groups: dict[str, list[dict[str, object]]]) -> str:
+    commands = [command for rows in command_groups.values() for command in rows]
+    input_rows = sum(bool(command.get("inputs")) for command in commands)
+    redline_rows = sum(bool(command.get("redline_targets")) for command in commands)
+    output_rows = sum(bool(command.get("outputs")) for command in commands)
+    return f"inputs={input_rows}/{len(commands)} outputs={output_rows}/{EXPECTED_REFRESH_OUTPUT_ROWS} redlines={redline_rows}/{len(commands)}"
 
 
 def refresh_workflow_selector_anchors_present(command_groups: dict[str, list[dict[str, object]]]) -> bool:

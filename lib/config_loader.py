@@ -130,7 +130,24 @@ def command_template(value: object, location: str, path: Path) -> dict[str, obje
         raise ValueError(f"{path} {location}.label must be a non-empty string")
     if not isinstance(cmd, list) or not cmd or not all(isinstance(part, str) for part in cmd):
         raise ValueError(f"{path} {location}.cmd must be a non-empty string list")
-    return {"label": label, "cmd": list(cmd)}
+    return {
+        "label": label,
+        "cmd": list(cmd),
+        "inputs": command_string_list(value, "inputs", location, path, allow_empty=False),
+        "outputs": command_string_list(value, "outputs", location, path, allow_empty=True),
+        "redline_targets": command_string_list(value, "redline_targets", location, path, allow_empty=False),
+    }
+
+
+def command_string_list(payload: dict, key: str, location: str, path: Path, allow_empty: bool) -> list[str]:
+    if key not in payload:
+        raise ValueError(f"{path} {location}.{key} is required")
+    value = payload.get(key)
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise ValueError(f"{path} {location}.{key} must be a string list")
+    if not allow_empty and not value:
+        raise ValueError(f"{path} {location}.{key} must not be empty")
+    return list(value)
 
 
 def string_keyed_dict(payload: dict, key: str, path: Path) -> dict:

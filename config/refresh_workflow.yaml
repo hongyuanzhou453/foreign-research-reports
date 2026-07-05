@@ -47,6 +47,19 @@
           "-m",
           "py_compile",
           "{python_files}"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "{python_files}"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -54,6 +67,20 @@
         "cmd": [
           "{python}",
           "validate_rag_pipeline_limits.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_rag_pipeline_limits.py",
+          "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -62,6 +89,24 @@
           "{python}",
           "validate_config_contracts.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_config_contracts.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -70,6 +115,24 @@
           "{python}",
           "build_dashboard.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_dashboard.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -78,6 +141,24 @@
           "{python}",
           "build_rule_candidates.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rule_candidates.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -86,6 +167,24 @@
           "{python}",
           "build_review_evidence.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_review_evidence.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -94,6 +193,24 @@
           "{python}",
           "build_fast_lane_approval_preview.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_approval_preview.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -102,6 +219,24 @@
           "{python}",
           "build_fast_lane_risk_audit.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_risk_audit.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -110,6 +245,24 @@
           "{python}",
           "build_fast_lane_risk_gated_preview.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_risk_gated_preview.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -118,6 +271,24 @@
           "{python}",
           "build_fast_lane_low_risk_spot_check.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_low_risk_spot_check.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -126,6 +297,24 @@
           "{python}",
           "build_fast_lane_low_risk_apply_preflight.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_low_risk_apply_preflight.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -134,6 +323,24 @@
           "{python}",
           "build_fast_lane_non_low_review.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_non_low_review.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -142,6 +349,24 @@
           "{python}",
           "build_manual_review_worklist.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_manual_review_worklist.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -150,6 +375,25 @@
           "{python}",
           "build_rag_text_coverage.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_text_coverage.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -158,6 +402,25 @@
           "{python}",
           "build_rag_extract_plan.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_extract_plan.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -166,6 +429,25 @@
           "{python}",
           "build_rag_extract_preflight.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_extract_preflight.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -174,6 +456,25 @@
           "{python}",
           "build_rag_execution_packet.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_execution_packet.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -182,6 +483,24 @@
           "{python}",
           "formalize_p2_output.py",
           "--no-write-plan"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "formalize_p2_output.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -190,6 +509,25 @@
           "{python}",
           "rag_system/sync_metadata.py",
           "--no-write-plan"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "rag_system/sync_metadata.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -202,6 +540,24 @@
           "--output-dir",
           "output/p2_fast_lane_preview",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "plan_p2_rule_updates.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -210,6 +566,24 @@
           "{python}",
           "build_review_packets.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_review_packets.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -219,6 +593,25 @@
           "import_review_decisions.py",
           "--decisions",
           "{decisions}"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "import_review_decisions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "{decisions}"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -227,6 +620,24 @@
           "{python}",
           "plan_p2_rule_updates.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "plan_p2_rule_updates.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -235,6 +646,24 @@
           "{python}",
           "build_catalogue_audit.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_catalogue_audit.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -243,6 +672,24 @@
           "{python}",
           "build_catalogue_sync_preflight.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_catalogue_sync_preflight.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -251,6 +698,24 @@
           "{python}",
           "build_architecture_audit.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_architecture_audit.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -259,6 +724,24 @@
           "{python}",
           "build_next_actions.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_next_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -267,6 +750,24 @@
           "{python}",
           "build_confirmation_impact.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_confirmation_impact.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -275,6 +776,24 @@
           "{python}",
           "build_redline_actions.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_redline_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -283,6 +802,24 @@
           "{python}",
           "build_project_status.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_project_status.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -291,6 +828,24 @@
           "{python}",
           "build_artifact_manifest.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_artifact_manifest.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -299,6 +854,24 @@
           "{python}",
           "validate_static_views.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_static_views.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -307,6 +880,24 @@
           "{python}",
           "validate_library.py",
           "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_library.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       }
     ],
@@ -318,6 +909,19 @@
           "-m",
           "py_compile",
           "{python_files}"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "{python_files}"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -325,6 +929,20 @@
         "cmd": [
           "{python}",
           "validate_rag_pipeline_limits.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_rag_pipeline_limits.py",
+          "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -332,6 +950,26 @@
         "cmd": [
           "{python}",
           "validate_config_contracts.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_config_contracts.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/config_contracts/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -339,6 +977,27 @@
         "cmd": [
           "{python}",
           "build_dashboard.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_dashboard.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/research_dashboard.html",
+          "output/diagnostics/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -346,6 +1005,26 @@
         "cmd": [
           "{python}",
           "build_rule_candidates.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rule_candidates.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/rule_candidates/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -353,6 +1032,26 @@
         "cmd": [
           "{python}",
           "build_review_evidence.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_review_evidence.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/review_evidence/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -360,6 +1059,26 @@
         "cmd": [
           "{python}",
           "build_fast_lane_approval_preview.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_approval_preview.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/fast_lane_approval_preview/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -367,6 +1086,26 @@
         "cmd": [
           "{python}",
           "build_fast_lane_risk_audit.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_risk_audit.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/fast_lane_risk_audit/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -374,6 +1113,26 @@
         "cmd": [
           "{python}",
           "build_fast_lane_risk_gated_preview.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_risk_gated_preview.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/fast_lane_risk_gated_preview/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -381,6 +1140,26 @@
         "cmd": [
           "{python}",
           "build_fast_lane_low_risk_spot_check.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_low_risk_spot_check.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/fast_lane_low_risk_spot_check/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -388,6 +1167,26 @@
         "cmd": [
           "{python}",
           "build_fast_lane_low_risk_apply_preflight.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_low_risk_apply_preflight.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/fast_lane_low_risk_apply_preflight/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -395,6 +1194,26 @@
         "cmd": [
           "{python}",
           "build_fast_lane_non_low_review.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_fast_lane_non_low_review.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/fast_lane_non_low_review/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -402,6 +1221,26 @@
         "cmd": [
           "{python}",
           "build_manual_review_worklist.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_manual_review_worklist.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/manual_review_worklist/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -409,6 +1248,27 @@
         "cmd": [
           "{python}",
           "build_rag_text_coverage.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_text_coverage.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [
+          "output/rag_text_coverage/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -416,6 +1276,27 @@
         "cmd": [
           "{python}",
           "build_rag_extract_plan.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_extract_plan.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [
+          "output/rag_extract_plan/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -423,6 +1304,27 @@
         "cmd": [
           "{python}",
           "build_rag_extract_preflight.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_extract_preflight.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [
+          "output/rag_extract_preflight/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -430,6 +1332,27 @@
         "cmd": [
           "{python}",
           "build_rag_execution_packet.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_rag_execution_packet.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [
+          "output/rag_execution_packet/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -437,6 +1360,26 @@
         "cmd": [
           "{python}",
           "formalize_p2_output.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "formalize_p2_output.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/p2_formalize/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -444,6 +1387,27 @@
         "cmd": [
           "{python}",
           "rag_system/sync_metadata.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "rag_system/sync_metadata.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "rag_data/reports.db"
+        ],
+        "outputs": [
+          "output/rag_sync_plan/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -455,6 +1419,26 @@
           "output/review_evidence/review_fast_lane.csv",
           "--output-dir",
           "output/p2_fast_lane_preview"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "plan_p2_rule_updates.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/p2_fast_lane_preview/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -462,6 +1446,26 @@
         "cmd": [
           "{python}",
           "build_review_packets.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_review_packets.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/review_packets/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -472,6 +1476,27 @@
           "--decisions",
           "{decisions}",
           "--write-plan"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "import_review_decisions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "{decisions}"
+        ],
+        "outputs": [
+          "output/review_decision_import/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -479,6 +1504,24 @@
         "cmd": [
           "{python}",
           "plan_p2_rule_updates.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "plan_p2_rule_updates.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -486,6 +1529,26 @@
         "cmd": [
           "{python}",
           "build_catalogue_audit.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_catalogue_audit.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/catalogue_audit/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -493,6 +1556,26 @@
         "cmd": [
           "{python}",
           "build_catalogue_sync_preflight.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_catalogue_sync_preflight.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/catalogue_sync_preflight/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -500,6 +1583,26 @@
         "cmd": [
           "{python}",
           "build_architecture_audit.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_architecture_audit.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/architecture_audit/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -507,6 +1610,26 @@
         "cmd": [
           "{python}",
           "build_next_actions.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_next_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/next_actions/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -514,6 +1637,26 @@
         "cmd": [
           "{python}",
           "build_confirmation_impact.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_confirmation_impact.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/confirmation_impact/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -521,6 +1664,26 @@
         "cmd": [
           "{python}",
           "build_redline_actions.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_redline_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/redline_actions/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -528,6 +1691,26 @@
         "cmd": [
           "{python}",
           "build_project_status.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_project_status.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/project_status/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -535,6 +1718,26 @@
         "cmd": [
           "{python}",
           "build_artifact_manifest.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_artifact_manifest.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/manifest/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -542,6 +1745,27 @@
         "cmd": [
           "{python}",
           "build_dashboard.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_dashboard.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/research_dashboard.html",
+          "output/diagnostics/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -549,6 +1773,26 @@
         "cmd": [
           "{python}",
           "validate_static_views.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_static_views.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/static_view_validation/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -556,6 +1800,26 @@
         "cmd": [
           "{python}",
           "build_manual_review_worklist.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_manual_review_worklist.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/manual_review_worklist/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -563,6 +1827,26 @@
         "cmd": [
           "{python}",
           "build_confirmation_impact.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_confirmation_impact.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/confirmation_impact/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -570,6 +1854,26 @@
         "cmd": [
           "{python}",
           "build_redline_actions.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_redline_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/redline_actions/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -577,6 +1881,26 @@
         "cmd": [
           "{python}",
           "build_project_status.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_project_status.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/project_status/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -584,6 +1908,27 @@
         "cmd": [
           "{python}",
           "build_dashboard.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_dashboard.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/research_dashboard.html",
+          "output/diagnostics/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       }
     ],
@@ -593,6 +1938,26 @@
         "cmd": [
           "{python}",
           "build_manual_review_worklist.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_manual_review_worklist.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/manual_review_worklist/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -600,6 +1965,26 @@
         "cmd": [
           "{python}",
           "build_confirmation_impact.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_confirmation_impact.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/confirmation_impact/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -607,6 +1992,26 @@
         "cmd": [
           "{python}",
           "build_redline_actions.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_redline_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/redline_actions/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -614,6 +2019,26 @@
         "cmd": [
           "{python}",
           "build_architecture_audit.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_architecture_audit.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/architecture_audit/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -621,6 +2046,26 @@
         "cmd": [
           "{python}",
           "build_next_actions.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_next_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/next_actions/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -628,6 +2073,26 @@
         "cmd": [
           "{python}",
           "build_project_status.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_project_status.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/project_status/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -635,6 +2100,26 @@
         "cmd": [
           "{python}",
           "build_artifact_manifest.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_artifact_manifest.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/manifest/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       }
     ],
@@ -644,6 +2129,26 @@
         "cmd": [
           "{python}",
           "validate_library.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_library.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/health/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -651,6 +2156,27 @@
         "cmd": [
           "{python}",
           "build_dashboard.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_dashboard.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/research_dashboard.html",
+          "output/diagnostics/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       },
       {
@@ -658,6 +2184,26 @@
         "cmd": [
           "{python}",
           "validate_static_views.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_static_views.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ],
+        "outputs": [
+          "output/static_view_validation/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
         ]
       }
     ]

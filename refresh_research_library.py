@@ -199,6 +199,9 @@ def workflow_commands(group_name: str, decisions: Path | None = None) -> list[di
         {
             "label": str(template["label"]),
             "cmd": expand_command_template(template["cmd"], workflow.python_files, decisions),
+            "inputs": list(template.get("inputs", [])),
+            "outputs": list(template.get("outputs", [])),
+            "redline_targets": list(template.get("redline_targets", [])),
         }
         for template in templates
     ]

@@ -71,7 +71,7 @@ CONFIG_TARGET_FIELDS = [
     "risk_level",
     "first_step",
 ]
-REFRESH_FIELDS = ["group", "order", "label", "command"]
+REFRESH_FIELDS = ["group", "order", "label", "command", "inputs", "outputs", "redline_targets"]
 RECOMMENDATION_FIELDS = ["priority", "area", "title", "why", "recommended_next_step", "writes_target", "requires_confirmation"]
 INDEX_FIELDS = ["file", "rows", "description"]
 
@@ -381,6 +381,9 @@ def inspect_refresh_commands() -> list[dict]:
                     "order": index,
                     "label": item.get("label", ""),
                     "command": " ".join(str(part) for part in item.get("cmd", [])),
+                    "inputs": "|".join(str(part) for part in item.get("inputs", [])),
+                    "outputs": "|".join(str(part) for part in item.get("outputs", [])),
+                    "redline_targets": "|".join(str(part) for part in item.get("redline_targets", [])),
                 }
             )
     return rows
@@ -401,6 +404,7 @@ def build_phases(
     refresh_total = [row for row in refresh_rows if row["group"] != "error"]
     refresh_externalized = refresh_dag_externalized()
     refresh_selective_controls = refresh_has_selective_controls()
+    refresh_metadata_rows = sum(1 for row in refresh_total if row.get("inputs") and row.get("redline_targets"))
     protected_changed = any(
         refresh.get(key) is True
         for key in ("db_mtime_changed", "pdf_count_changed", "metadata_count_changed", "protected_file_changed")
@@ -434,7 +438,7 @@ def build_phases(
             "metric": "write_commands",
             "value": len(refresh_write),
             "detail": (
-                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step."
+                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step; metadata={refresh_metadata_rows}/{len(refresh_total)}."
                 if refresh_externalized and refresh_selective_controls
                 else f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml."
                 if refresh_externalized
@@ -577,6 +581,8 @@ def build_readiness(
         "config_target_rows": len(config_targets),
         "config_target_files": [row["target_file"] for row in config_targets],
         "refresh_command_rows": len(refresh_rows),
+        "refresh_metadata_rows": sum(1 for row in refresh_rows if row.get("inputs") and row.get("redline_targets")),
+        "refresh_output_rows": sum(1 for row in refresh_rows if row.get("outputs")),
         "recommendation_rows": len(recommendations),
         "ok_rows": statuses.get("ok", 0),
         "warn_rows": statuses.get("warn", 0) + statuses.get("ready_for_plan", 0) + statuses.get("needs_plan", 0),
@@ -646,6 +652,8 @@ def write_report(
         f"- config_externalized_rows: {readiness['config_externalized_rows']:,}",
         f"- config_target_files: {readiness['config_target_rows']:,}",
         f"- refresh_command_rows: {readiness['refresh_command_rows']:,}",
+        f"- refresh_metadata_rows: {readiness['refresh_metadata_rows']:,}",
+        f"- refresh_output_rows: {readiness['refresh_output_rows']:,}",
         "",
         "## Phase Readiness",
         "",
