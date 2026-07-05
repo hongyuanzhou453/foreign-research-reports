@@ -43,6 +43,7 @@ REFRESH = OUTPUT_DIR / "refresh" / "last_refresh.json"
 MANIFEST = OUTPUT_DIR / "manifest" / "artifact_manifest.json"
 CATALOGUE_AUDIT = OUTPUT_DIR / "catalogue_audit" / "catalogue_audit_readiness.json"
 CATALOGUE_SYNC_PREFLIGHT = OUTPUT_DIR / "catalogue_sync_preflight" / "catalogue_sync_preflight_readiness.json"
+ARCHITECTURE_AUDIT = OUTPUT_DIR / "architecture_audit" / "architecture_audit_readiness.json"
 
 ACTION_FIELDS = [
     "priority",
@@ -129,6 +130,7 @@ def load_payloads() -> dict[str, dict]:
         "manifest": read_json(MANIFEST),
         "catalogue_audit": read_json(CATALOGUE_AUDIT),
         "catalogue_sync_preflight": read_json(CATALOGUE_SYNC_PREFLIGHT),
+        "architecture_audit": read_json(ARCHITECTURE_AUDIT),
     }
 
 
@@ -146,6 +148,7 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
     health = payloads["health"]
     catalogue = payloads["catalogue_audit"]
     catalogue_sync = payloads["catalogue_sync_preflight"]
+    architecture = payloads["architecture_audit"]
 
     add_action(
         actions,
@@ -285,6 +288,28 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
     add_action(
         actions,
         priority=8,
+        action_id="ARCHITECTURE_PHASE2_READINESS",
+        lane="architecture",
+        status="ready_for_plan" if architecture.get("ready") else "blocked",
+        title="查看 Phase 2/3 架构准备度审计",
+        why=(
+            f"当前根脚本 {to_int(architecture.get('root_script_rows')):,} 个，"
+            f"config 外置候选 {to_int(architecture.get('config_externalization_candidates')):,} 个，"
+            f"refresh 命令 {to_int(architecture.get('refresh_command_rows')):,} 条。"
+        ),
+        next_step="先看架构审计页，再决定 config 外置、DAG 显式化和脚本收敛的实施顺序。",
+        command="",
+        requires_confirmation="no",
+        writes_target="none",
+        risk_level="low",
+        impact_count=to_int(architecture.get("recommendation_rows")),
+        primary_file=clean(architecture.get("html_file")),
+        secondary_file=clean(architecture.get("report_file")),
+    )
+
+    add_action(
+        actions,
+        priority=9,
         action_id="HEALTH_SINGLE_WARN",
         lane="quality_gate",
         status="known_warn" if non_ok and not any(row.get("status") == "fail" for row in non_ok) else "needs_attention",
@@ -374,6 +399,16 @@ def build_checks(payloads: dict[str, dict], actions: list[dict]) -> list[dict]:
         "ok" if payloads["manifest"].get("missing_count") == 0 else "warn",
         f"artifacts={payloads['manifest'].get('artifact_count')} missing={payloads['manifest'].get('missing_count')}",
         "manifest/artifact_manifest.json",
+    )
+    add(
+        "architecture_audit_ready",
+        "ok" if payloads["architecture_audit"].get("ready") and payloads["architecture_audit"].get("fail_rows", 1) == 0 else "warn",
+        "status="
+        f"{payloads['architecture_audit'].get('status')} "
+        f"scripts={payloads['architecture_audit'].get('root_script_rows')} "
+        f"config_candidates={payloads['architecture_audit'].get('config_externalization_candidates')} "
+        f"fail={payloads['architecture_audit'].get('fail_rows')}",
+        "architecture_audit/architecture_audit_readiness.json",
     )
     return checks
 

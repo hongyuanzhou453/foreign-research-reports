@@ -42,6 +42,7 @@ REFRESH_JSON = OUTPUT_DIR / "refresh" / "last_refresh.json"
 STATIC_JSON = OUTPUT_DIR / "static_view_validation" / "static_view_validation_readiness.json"
 CATALOGUE_AUDIT_JSON = OUTPUT_DIR / "catalogue_audit" / "catalogue_audit_readiness.json"
 CATALOGUE_SYNC_JSON = OUTPUT_DIR / "catalogue_sync_preflight" / "catalogue_sync_preflight_readiness.json"
+ARCHITECTURE_AUDIT_JSON = OUTPUT_DIR / "architecture_audit" / "architecture_audit_readiness.json"
 RAG_COVERAGE_JSON = OUTPUT_DIR / "rag_text_coverage" / "rag_text_coverage_readiness.json"
 RAG_EXECUTION_JSON = OUTPUT_DIR / "rag_execution_packet" / "rag_execution_packet_readiness.json"
 P2_PLAN_JSON = OUTPUT_DIR / "p2_rule_plan" / "p2_readiness.json"
@@ -129,6 +130,7 @@ def load_sources() -> dict:
         "static": read_json(STATIC_JSON),
         "catalogue_audit": read_json(CATALOGUE_AUDIT_JSON),
         "catalogue_sync": read_json(CATALOGUE_SYNC_JSON),
+        "architecture_audit": read_json(ARCHITECTURE_AUDIT_JSON),
         "rag_coverage": read_json(RAG_COVERAGE_JSON),
         "rag_execution": read_json(RAG_EXECUTION_JSON),
         "p2_plan": read_json(P2_PLAN_JSON),
@@ -152,6 +154,7 @@ def build_scorecard(sources: dict) -> list[dict]:
     rag = sources["rag_coverage"]
     catalogue = sources["catalogue_audit"]
     catalogue_sync = sources["catalogue_sync"]
+    architecture = sources["architecture_audit"]
     next_actions = sources["next_actions"]
     confirmation = sources["confirmation_impact"]
     redline = sources["redline_actions"]
@@ -178,6 +181,15 @@ def build_scorecard(sources: dict) -> list[dict]:
         f"{to_int(lib_adoption.get('violation_count'))} violations",
         f"allowed_local={lib_adoption.get('allowed_local_helper_count', 0)} scanned={lib_adoption.get('scanned_root_python_files', 0)} missing_required={lib_adoption.get('missing_required_count', 0)} parse_errors={lib_adoption.get('parse_error_count', 0)}",
         "health/library_health.md",
+    )
+    add_score(
+        rows,
+        "architecture",
+        "ok" if architecture.get("ready") and to_int(architecture.get("fail_rows")) == 0 else "warn",
+        "phase2_3_readiness",
+        architecture.get("status", "missing"),
+        f"scripts={architecture.get('root_script_rows', 0)} config_candidates={architecture.get('config_externalization_candidates', 0)} refresh_commands={architecture.get('refresh_command_rows', 0)} recommendations={architecture.get('recommendation_rows', 0)}",
+        architecture.get("html_file") or "architecture_audit/architecture_audit.html",
     )
     add_score(rows, "classification", "warn" if diagnostics_total else "ok", "diagnostic_report_refs", diagnostics_total, "P1 diagnostic references across issue types", "diagnostics/diagnostics_index.csv")
     add_score(rows, "catalogue", "warn" if to_int(catalogue.get("missing_links")) else "ok", "missing_symlinks", to_int(catalogue.get("missing_links")), f"conflicts={catalogue.get('conflict_links', 0)} source_missing={catalogue.get('source_missing_rows', 0)}", "catalogue_audit/catalogue_audit.html")

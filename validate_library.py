@@ -141,6 +141,16 @@ PROJECT_STATUS_SCORECARD = PROJECT_STATUS_DIR / "project_status_scorecard.csv"
 PROJECT_STATUS_ROADMAP = PROJECT_STATUS_DIR / "project_status_roadmap.csv"
 PROJECT_STATUS_CONFIRMATIONS = PROJECT_STATUS_DIR / "project_status_confirmations.csv"
 PROJECT_STATUS_INDEX = PROJECT_STATUS_DIR / "project_status_index.csv"
+ARCHITECTURE_AUDIT_DIR = OUTPUT_DIR / "architecture_audit"
+ARCHITECTURE_AUDIT_READINESS = ARCHITECTURE_AUDIT_DIR / "architecture_audit_readiness.json"
+ARCHITECTURE_AUDIT_PHASES = ARCHITECTURE_AUDIT_DIR / "architecture_phase_readiness.csv"
+ARCHITECTURE_AUDIT_SCRIPTS = ARCHITECTURE_AUDIT_DIR / "architecture_script_inventory.csv"
+ARCHITECTURE_AUDIT_CONFIG = ARCHITECTURE_AUDIT_DIR / "architecture_config_inventory.csv"
+ARCHITECTURE_AUDIT_REFRESH = ARCHITECTURE_AUDIT_DIR / "architecture_refresh_commands.csv"
+ARCHITECTURE_AUDIT_RECOMMENDATIONS = ARCHITECTURE_AUDIT_DIR / "architecture_recommendations.csv"
+ARCHITECTURE_AUDIT_INDEX = ARCHITECTURE_AUDIT_DIR / "architecture_audit_index.csv"
+ARCHITECTURE_AUDIT_REPORT = ARCHITECTURE_AUDIT_DIR / "architecture_audit.md"
+ARCHITECTURE_AUDIT_HTML = ARCHITECTURE_AUDIT_DIR / "architecture_audit.html"
 CONFIRMATION_IMPACT_DIR = OUTPUT_DIR / "confirmation_impact"
 CONFIRMATION_IMPACT_READINESS = CONFIRMATION_IMPACT_DIR / "confirmation_impact_readiness.json"
 CONFIRMATION_IMPACT_HTML = CONFIRMATION_IMPACT_DIR / "confirmation_impact.html"
@@ -329,6 +339,12 @@ def main() -> None:
     project_status_scorecard = read_csv_rows(PROJECT_STATUS_SCORECARD)
     project_status_roadmap = read_csv_rows(PROJECT_STATUS_ROADMAP)
     project_status_confirmations = read_csv_rows(PROJECT_STATUS_CONFIRMATIONS)
+    architecture_audit = read_json_payload(ARCHITECTURE_AUDIT_READINESS)
+    architecture_audit_phases = read_csv_rows(ARCHITECTURE_AUDIT_PHASES)
+    architecture_audit_scripts = read_csv_rows(ARCHITECTURE_AUDIT_SCRIPTS)
+    architecture_audit_config = read_csv_rows(ARCHITECTURE_AUDIT_CONFIG)
+    architecture_audit_refresh = read_csv_rows(ARCHITECTURE_AUDIT_REFRESH)
+    architecture_audit_recommendations = read_csv_rows(ARCHITECTURE_AUDIT_RECOMMENDATIONS)
     confirmation_impact = read_json_payload(CONFIRMATION_IMPACT_READINESS)
     confirmation_actions = read_csv_rows(CONFIRMATION_ACTIONS)
     confirmation_guardrails = read_csv_rows(CONFIRMATION_GUARDRAILS)
@@ -404,6 +420,12 @@ def main() -> None:
         project_status_scorecard,
         project_status_roadmap,
         project_status_confirmations,
+        architecture_audit,
+        architecture_audit_phases,
+        architecture_audit_scripts,
+        architecture_audit_config,
+        architecture_audit_refresh,
+        architecture_audit_recommendations,
         confirmation_impact,
         confirmation_actions,
         confirmation_guardrails,
@@ -637,6 +659,24 @@ def main() -> None:
             "confirmations_exists": PROJECT_STATUS_CONFIRMATIONS.exists(),
             "index_exists": PROJECT_STATUS_INDEX.exists(),
             "payload": project_status,
+        },
+        "architecture_audit": {
+            "exists": ARCHITECTURE_AUDIT_READINESS.exists(),
+            "path": str(ARCHITECTURE_AUDIT_READINESS),
+            "phase_rows": len(architecture_audit_phases),
+            "script_rows": len(architecture_audit_scripts),
+            "config_rows": len(architecture_audit_config),
+            "refresh_rows": len(architecture_audit_refresh),
+            "recommendation_rows": len(architecture_audit_recommendations),
+            "phases_exists": ARCHITECTURE_AUDIT_PHASES.exists(),
+            "scripts_exists": ARCHITECTURE_AUDIT_SCRIPTS.exists(),
+            "config_exists": ARCHITECTURE_AUDIT_CONFIG.exists(),
+            "refresh_exists": ARCHITECTURE_AUDIT_REFRESH.exists(),
+            "recommendations_exists": ARCHITECTURE_AUDIT_RECOMMENDATIONS.exists(),
+            "index_exists": ARCHITECTURE_AUDIT_INDEX.exists(),
+            "report_exists": ARCHITECTURE_AUDIT_REPORT.exists(),
+            "html_exists": ARCHITECTURE_AUDIT_HTML.exists(),
+            "payload": architecture_audit,
         },
         "confirmation_impact": {
             "exists": CONFIRMATION_IMPACT_READINESS.exists(),
@@ -1165,6 +1205,12 @@ def build_checks(
     project_status_scorecard: list[dict],
     project_status_roadmap: list[dict],
     project_status_confirmations: list[dict],
+    architecture_audit: dict,
+    architecture_audit_phases: list[dict],
+    architecture_audit_scripts: list[dict],
+    architecture_audit_config: list[dict],
+    architecture_audit_refresh: list[dict],
+    architecture_audit_recommendations: list[dict],
     confirmation_impact: dict,
     confirmation_actions: list[dict],
     confirmation_guardrails: list[dict],
@@ -1859,6 +1905,36 @@ def build_checks(
         f"fail={project_status.get('fail_rows', 'missing')} "
         f"dashboard={dashboard.get('has_project_status')}",
     )
+    add_check(
+        checks,
+        "architecture_audit",
+        "ok"
+        if ARCHITECTURE_AUDIT_READINESS.exists()
+        and ARCHITECTURE_AUDIT_PHASES.exists()
+        and ARCHITECTURE_AUDIT_SCRIPTS.exists()
+        and ARCHITECTURE_AUDIT_CONFIG.exists()
+        and ARCHITECTURE_AUDIT_REFRESH.exists()
+        and ARCHITECTURE_AUDIT_RECOMMENDATIONS.exists()
+        and ARCHITECTURE_AUDIT_INDEX.exists()
+        and ARCHITECTURE_AUDIT_REPORT.exists()
+        and ARCHITECTURE_AUDIT_HTML.exists()
+        and architecture_audit.get("ready") is True
+        and architecture_audit.get("fail_rows", 1) == 0
+        and len(architecture_audit_phases) == architecture_audit.get("phase_rows")
+        and len(architecture_audit_scripts) == architecture_audit.get("root_script_rows")
+        and len(architecture_audit_config) == architecture_audit.get("config_rows")
+        and len(architecture_audit_refresh) == architecture_audit.get("refresh_command_rows")
+        and len(architecture_audit_recommendations) == architecture_audit.get("recommendation_rows")
+        else "warn",
+        "status="
+        f"{architecture_audit.get('status', 'missing')} "
+        f"phases={len(architecture_audit_phases)}/{architecture_audit.get('phase_rows', 0)} "
+        f"scripts={len(architecture_audit_scripts)}/{architecture_audit.get('root_script_rows', 0)} "
+        f"config={len(architecture_audit_config)}/{architecture_audit.get('config_rows', 0)} "
+        f"refresh={len(architecture_audit_refresh)}/{architecture_audit.get('refresh_command_rows', 0)} "
+        f"recommendations={len(architecture_audit_recommendations)}/{architecture_audit.get('recommendation_rows', 0)} "
+        f"fail={architecture_audit.get('fail_rows', 'missing')}",
+    )
     confirmation_execute_commands = [row for row in confirmation_commands if row.get("requires_confirmation") == "yes"]
     add_check(
         checks,
@@ -2233,6 +2309,7 @@ def write_markdown(path: Path, payload: dict) -> None:
         f"- Artifact manifest: {payload.get('artifact_manifest', {}).get('payload', {}).get('existing_count', 0):,}/{payload.get('artifact_manifest', {}).get('payload', {}).get('artifact_count', 0):,}",
         f"- Static view validation: {payload.get('static_view_validation', {}).get('payload', {}).get('status', 'missing')} / {payload.get('static_view_validation', {}).get('payload', {}).get('check_rows', 0):,} checks / {payload.get('static_view_validation', {}).get('payload', {}).get('fail_rows', 0):,} fails",
         f"- Project status: {payload.get('project_status', {}).get('payload', {}).get('status', 'missing')} / {payload.get('project_status', {}).get('payload', {}).get('scorecard_rows', 0):,} scorecard / {payload.get('project_status', {}).get('payload', {}).get('confirmation_rows', 0):,} confirmations",
+        f"- Architecture audit: {payload.get('architecture_audit', {}).get('payload', {}).get('status', 'missing')} / {payload.get('architecture_audit', {}).get('payload', {}).get('root_script_rows', 0):,} scripts / {payload.get('architecture_audit', {}).get('payload', {}).get('config_externalization_candidates', 0):,} config candidates",
         f"- Confirmation impact: {payload.get('confirmation_impact', {}).get('payload', {}).get('status', 'missing')} / {payload.get('confirmation_impact', {}).get('payload', {}).get('action_rows', 0):,} actions / guard fail {payload.get('confirmation_impact', {}).get('payload', {}).get('guard_fail_rows', 0):,}",
         f"- Redline actions: {payload.get('redline_actions', {}).get('payload', {}).get('status', 'missing')} / {payload.get('redline_actions', {}).get('payload', {}).get('ready_to_confirm_rows', 0):,}/{payload.get('redline_actions', {}).get('payload', {}).get('action_rows', 0):,} ready / write commands {payload.get('redline_actions', {}).get('payload', {}).get('write_command_rows', 0):,} / guard fail {payload.get('redline_actions', {}).get('payload', {}).get('guard_fail_rows', 0):,}",
         f"- Next actions: {payload.get('next_actions', {}).get('payload', {}).get('action_rows', 0):,} actions / {payload.get('next_actions', {}).get('payload', {}).get('requires_confirmation_rows', 0):,} confirmations / {payload.get('next_actions', {}).get('payload', {}).get('manual_review_rows', 0):,} manual reviews",

@@ -1,0 +1,568 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Build a read-only architecture audit for Phase 2/3 planning.
+
+The audit quantifies config externalization, refresh DAG explicitness, script
+consolidation, and lib adoption status. It writes only under
+output/architecture_audit/ and does not modify classification rules, formal
+metadata JSONL, PDFs, catalogue symlinks, or rag_data/reports.db.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import importlib
+import json
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+from lib.io_utils import read_json, to_int, write_csv, write_json
+from lib.paths import BASE_DIR, OUTPUT_DIR, relative_to_output, resolve_workspace_path
+
+
+DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "architecture_audit"
+
+READINESS_FILENAME = "architecture_audit_readiness.json"
+PHASES_FILENAME = "architecture_phase_readiness.csv"
+SCRIPTS_FILENAME = "architecture_script_inventory.csv"
+CONFIG_FILENAME = "architecture_config_inventory.csv"
+REFRESH_FILENAME = "architecture_refresh_commands.csv"
+RECOMMENDATIONS_FILENAME = "architecture_recommendations.csv"
+INDEX_FILENAME = "architecture_audit_index.csv"
+REPORT_FILENAME = "architecture_audit.md"
+HTML_FILENAME = "architecture_audit.html"
+
+HEALTH_JSON = OUTPUT_DIR / "health" / "library_health.json"
+REFRESH_JSON = OUTPUT_DIR / "refresh" / "last_refresh.json"
+
+PHASE_FIELDS = ["phase", "area", "status", "metric", "value", "detail", "next_step"]
+SCRIPT_FIELDS = ["file", "kind", "lines", "top_level_functions", "imports_lib", "has_main_guard", "local_helper_defs"]
+CONFIG_FIELDS = ["name", "kind", "size", "line", "externalization_candidate", "target_file", "note"]
+REFRESH_FIELDS = ["group", "order", "label", "command"]
+RECOMMENDATION_FIELDS = ["priority", "area", "title", "why", "recommended_next_step", "writes_target", "requires_confirmation"]
+INDEX_FIELDS = ["file", "rows", "description"]
+
+HELPER_NAMES = {
+    "clean",
+    "count_pdfs",
+    "load_meta_jsonl",
+    "protected_summary_stats",
+    "read_csv",
+    "read_csv_rows",
+    "read_json",
+    "relative_to_output",
+    "resolve_workspace_path",
+    "scan_pdfs",
+    "to_int",
+    "valid_sha256",
+    "write_csv",
+    "write_csv_auto",
+    "write_json",
+}
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build read-only architecture audit.")
+    parser.add_argument("--dry-run", action="store_true", help="Print audit summary without writing files.")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Output directory.")
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    output_dir = resolve_workspace_path(args.output_dir)
+    health = read_json(HEALTH_JSON)
+    refresh = read_json(REFRESH_JSON)
+    scripts = inspect_scripts()
+    config_rows = inspect_config()
+    refresh_rows = inspect_refresh_commands()
+    phases = build_phases(health, refresh, scripts, config_rows, refresh_rows)
+    recommendations = build_recommendations(phases, scripts, config_rows, refresh_rows)
+    readiness = build_readiness(output_dir, health, refresh, scripts, config_rows, refresh_rows, phases, recommendations)
+    index_rows = build_index(phases, scripts, config_rows, refresh_rows, recommendations)
+
+    if args.dry_run:
+        print("dry-run: no files written")
+        print(
+            "architecture_audit="
+            f"status={readiness['status']} "
+            f"scripts={readiness['root_script_rows']} "
+            f"config_candidates={readiness['config_externalization_candidates']} "
+            f"refresh_commands={readiness['refresh_command_rows']} "
+            f"recommendations={readiness['recommendation_rows']} "
+            f"fail={readiness['fail_rows']}"
+        )
+        for row in phases:
+            print(f"  - {row['phase']} {row['area']} {row['status']}: {row['metric']}={row['value']}")
+        return
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_json(output_dir / READINESS_FILENAME, readiness)
+    write_csv(output_dir / PHASES_FILENAME, phases, PHASE_FIELDS)
+    write_csv(output_dir / SCRIPTS_FILENAME, scripts, SCRIPT_FIELDS)
+    write_csv(output_dir / CONFIG_FILENAME, config_rows, CONFIG_FIELDS)
+    write_csv(output_dir / REFRESH_FILENAME, refresh_rows, REFRESH_FIELDS)
+    write_csv(output_dir / RECOMMENDATIONS_FILENAME, recommendations, RECOMMENDATION_FIELDS)
+    write_csv(output_dir / INDEX_FILENAME, index_rows, INDEX_FIELDS)
+    write_report(output_dir / REPORT_FILENAME, readiness, phases, recommendations, index_rows)
+    write_html(output_dir / HTML_FILENAME, readiness, phases, recommendations, scripts)
+
+    print(f"wrote {output_dir}")
+    print(
+        "architecture_audit="
+        f"status={readiness['status']} "
+        f"scripts={readiness['root_script_rows']} "
+        f"config_candidates={readiness['config_externalization_candidates']} "
+        f"refresh_commands={readiness['refresh_command_rows']} "
+        f"recommendations={readiness['recommendation_rows']} "
+        f"fail={readiness['fail_rows']}"
+    )
+
+
+def inspect_scripts() -> list[dict]:
+    rows: list[dict] = []
+    for path in sorted(BASE_DIR.glob("*.py")):
+        if path.name.startswith("._"):
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:
+            functions = []
+            imports_lib = False
+            has_main = False
+        else:
+            functions = [node.name for node in tree.body if isinstance(node, ast.FunctionDef)]
+            imports_lib = any(
+                isinstance(node, ast.ImportFrom) and str(node.module or "").startswith("lib.")
+                for node in tree.body
+            )
+            has_main = "__main__" in text
+        helper_defs = sorted(name for name in functions if name in HELPER_NAMES)
+        rows.append(
+            {
+                "file": path.name,
+                "kind": script_kind(path.name),
+                "lines": len(text.splitlines()),
+                "top_level_functions": len(functions),
+                "imports_lib": "yes" if imports_lib else "no",
+                "has_main_guard": "yes" if has_main else "no",
+                "local_helper_defs": "|".join(helper_defs),
+            }
+        )
+    return rows
+
+
+def script_kind(name: str) -> str:
+    if name in {"config.py", "classify_reports.py", "organize_files.py"}:
+        return "core"
+    if name.startswith("validate_"):
+        return "validator"
+    if name.startswith("build_"):
+        return "builder"
+    if name.startswith("import_") or name.startswith("formalize_") or name.startswith("plan_"):
+        return "workflow"
+    if name.startswith("refresh_"):
+        return "orchestrator"
+    return "script"
+
+
+def inspect_config() -> list[dict]:
+    path = BASE_DIR / "config.py"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8", errors="replace")
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return []
+
+    rows: list[dict] = []
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        names = [target.id for target in node.targets if isinstance(target, ast.Name) and target.id.isupper()]
+        if not names:
+            continue
+        value_kind, size = literal_shape(node.value)
+        for name in names:
+            candidate = value_kind in {"dict", "list", "set", "tuple"} and size >= 3
+            rows.append(
+                {
+                    "name": name,
+                    "kind": value_kind,
+                    "size": size,
+                    "line": node.lineno,
+                    "externalization_candidate": "yes" if candidate else "no",
+                    "target_file": config_target_file(name) if candidate else "",
+                    "note": "candidate for YAML/config split" if candidate else "keep in Python unless churn grows",
+                }
+            )
+    return rows
+
+
+def literal_shape(node: ast.AST) -> tuple[str, int]:
+    if isinstance(node, ast.Dict):
+        return "dict", len(node.keys)
+    if isinstance(node, ast.List):
+        return "list", len(node.elts)
+    if isinstance(node, ast.Set):
+        return "set", len(node.elts)
+    if isinstance(node, ast.Tuple):
+        return "tuple", len(node.elts)
+    if isinstance(node, ast.Constant):
+        return type(node.value).__name__, 1
+    return type(node).__name__, 0
+
+
+def config_target_file(name: str) -> str:
+    lower = name.lower()
+    if "broker" in lower:
+        return "config/brokers.yaml"
+    if "industry" in lower or "keyword" in lower:
+        return "config/classification_rules.yaml"
+    if "compan" in lower or "ticker" in lower or "alias" in lower:
+        return "config/entities.yaml"
+    return "config/settings.yaml"
+
+
+def inspect_refresh_commands() -> list[dict]:
+    rows: list[dict] = []
+    try:
+        module = importlib.import_module("refresh_research_library")
+        groups = [
+            ("dry_run", module.dry_run_commands(Path("output/review_packets/review_decisions_template.csv"))),
+            ("write", module.write_commands(Path("output/review_packets/review_decisions_template.csv"))),
+            ("post_summary", module.post_summary_commands()),
+            ("final_consistency", module.final_consistency_commands()),
+        ]
+    except Exception as exc:  # pragma: no cover - surfaced in output rows
+        return [{"group": "error", "order": 0, "label": "refresh_import_error", "command": str(exc)}]
+    for group_name, commands in groups:
+        for index, item in enumerate(commands, 1):
+            rows.append(
+                {
+                    "group": group_name,
+                    "order": index,
+                    "label": item.get("label", ""),
+                    "command": " ".join(str(part) for part in item.get("cmd", [])),
+                }
+            )
+    return rows
+
+
+def build_phases(
+    health: dict,
+    refresh: dict,
+    scripts: list[dict],
+    config_rows: list[dict],
+    refresh_rows: list[dict],
+) -> list[dict]:
+    lib = health.get("lib_adoption") or {}
+    config_candidates = [row for row in config_rows if row["externalization_candidate"] == "yes"]
+    builder_rows = [row for row in scripts if row["kind"] == "builder"]
+    refresh_write = [row for row in refresh_rows if row["group"] == "write"]
+    refresh_total = [row for row in refresh_rows if row["group"] != "error"]
+    protected_changed = any(
+        refresh.get(key) is True
+        for key in ("db_mtime_changed", "pdf_count_changed", "metadata_count_changed", "protected_file_changed")
+    )
+    rows = [
+        {
+            "phase": "Phase 1",
+            "area": "lib_adoption",
+            "status": "ok" if to_int(lib.get("violation_count")) == 0 else "fail",
+            "metric": "helper_copy_violations",
+            "value": to_int(lib.get("violation_count")),
+            "detail": f"allowed_local={lib.get('allowed_local_helper_count', 0)} scanned={lib.get('scanned_root_python_files', 0)}",
+            "next_step": "Keep validate_library.py and static validation as the guard.",
+        },
+        {
+            "phase": "Phase 2",
+            "area": "config_externalization",
+            "status": "ready_for_plan" if config_candidates else "ok",
+            "metric": "config_candidates",
+            "value": len(config_candidates),
+            "detail": "Large mapping/list constants that should move behind typed loaders before broad rule edits.",
+            "next_step": "Draft config/*.yaml contract and loader compatibility tests before moving data.",
+        },
+        {
+            "phase": "Phase 2",
+            "area": "refresh_dag",
+            "status": "ready_for_plan" if len(refresh_write) >= 20 else "ok",
+            "metric": "write_commands",
+            "value": len(refresh_write),
+            "detail": f"total_declared_commands={len(refresh_total)}; orchestration is still list-based Python.",
+            "next_step": "Promote command graph to a declarative DAG spec with explicit inputs/outputs.",
+        },
+        {
+            "phase": "Phase 3",
+            "area": "script_consolidation",
+            "status": "needs_plan" if len(builder_rows) > 10 else "ok",
+            "metric": "builder_scripts",
+            "value": len(builder_rows),
+            "detail": f"root_scripts={len(scripts)}; target is fewer entrypoints with shared render/table helpers.",
+            "next_step": "Group builders by workflow family before merging entrypoints.",
+        },
+        {
+            "phase": "Safety",
+            "area": "protected_boundaries",
+            "status": "ok" if not protected_changed else "fail",
+            "metric": "protected_changed",
+            "value": int(protected_changed),
+            "detail": "Checks DB mtime, PDF count, formal metadata count, and protected file hashes from last refresh.",
+            "next_step": "If this fails, stop and inspect refresh/last_refresh.json before any further writes.",
+        },
+    ]
+    return rows
+
+
+def build_recommendations(
+    phases: list[dict],
+    scripts: list[dict],
+    config_rows: list[dict],
+    refresh_rows: list[dict],
+) -> list[dict]:
+    config_candidates = [row for row in config_rows if row["externalization_candidate"] == "yes"]
+    write_commands = [row for row in refresh_rows if row["group"] == "write"]
+    builders = [row for row in scripts if row["kind"] == "builder"]
+    rows = [
+        {
+            "priority": 1,
+            "area": "configuration",
+            "title": "Freeze config data contract before moving constants",
+            "why": f"{len(config_candidates)} config constants are externalization candidates.",
+            "recommended_next_step": "Create config schema/readers and golden equality tests before moving config.py data.",
+            "writes_target": "code only; no formal metadata",
+            "requires_confirmation": "no",
+        },
+        {
+            "priority": 2,
+            "area": "orchestration",
+            "title": "Make refresh DAG declarative",
+            "why": f"{len(write_commands)} write-mode commands are currently ordered as Python lists.",
+            "recommended_next_step": "Introduce a small workflow spec for label, command, inputs, outputs, redline targets.",
+            "writes_target": "code and output/ derived artifacts",
+            "requires_confirmation": "no",
+        },
+        {
+            "priority": 3,
+            "area": "script_surface",
+            "title": "Consolidate builder families after DAG is explicit",
+            "why": f"{len(builders)} root builder scripts still exist.",
+            "recommended_next_step": "Merge only families with identical IO/rendering contracts; keep redline packets separate.",
+            "writes_target": "code only",
+            "requires_confirmation": "no",
+        },
+    ]
+    return rows
+
+
+def build_readiness(
+    output_dir: Path,
+    health: dict,
+    refresh: dict,
+    scripts: list[dict],
+    config_rows: list[dict],
+    refresh_rows: list[dict],
+    phases: list[dict],
+    recommendations: list[dict],
+) -> dict:
+    statuses = Counter(row["status"] for row in phases)
+    relative_output_dir = relative_to_output(output_dir)
+    return {
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "status": "ready_for_phase2_planning" if statuses.get("fail", 0) == 0 else "blocked",
+        "ready": statuses.get("fail", 0) == 0,
+        "phase_rows": len(phases),
+        "root_script_rows": len(scripts),
+        "config_rows": len(config_rows),
+        "config_externalization_candidates": sum(row["externalization_candidate"] == "yes" for row in config_rows),
+        "refresh_command_rows": len(refresh_rows),
+        "recommendation_rows": len(recommendations),
+        "ok_rows": statuses.get("ok", 0),
+        "warn_rows": statuses.get("warn", 0) + statuses.get("ready_for_plan", 0) + statuses.get("needs_plan", 0),
+        "fail_rows": statuses.get("fail", 0),
+        "health_generated_at": health.get("generated_at"),
+        "refresh_generated_at": refresh.get("generated_at"),
+        "output_dir": relative_output_dir,
+        "readiness_file": f"{relative_output_dir}/{READINESS_FILENAME}",
+        "phases_file": f"{relative_output_dir}/{PHASES_FILENAME}",
+        "scripts_file": f"{relative_output_dir}/{SCRIPTS_FILENAME}",
+        "config_file": f"{relative_output_dir}/{CONFIG_FILENAME}",
+        "refresh_file": f"{relative_output_dir}/{REFRESH_FILENAME}",
+        "recommendations_file": f"{relative_output_dir}/{RECOMMENDATIONS_FILENAME}",
+        "index_file": f"{relative_output_dir}/{INDEX_FILENAME}",
+        "report_file": f"{relative_output_dir}/{REPORT_FILENAME}",
+        "html_file": f"{relative_output_dir}/{HTML_FILENAME}",
+        "no_write_targets": [
+            "2025年/",
+            "2026年/",
+            "整理后/",
+            "output/2025_report_meta.jsonl",
+            "output/2026_report_meta.jsonl",
+            "rag_data/reports.db",
+        ],
+    }
+
+
+def build_index(
+    phases: list[dict],
+    scripts: list[dict],
+    config_rows: list[dict],
+    refresh_rows: list[dict],
+    recommendations: list[dict],
+) -> list[dict]:
+    rows = [
+        {"file": READINESS_FILENAME, "rows": 1, "description": "Machine-readable architecture audit status."},
+        {"file": PHASES_FILENAME, "rows": len(phases), "description": "Phase 1/2/3 architecture readiness rows."},
+        {"file": SCRIPTS_FILENAME, "rows": len(scripts), "description": "Root script inventory."},
+        {"file": CONFIG_FILENAME, "rows": len(config_rows), "description": "config.py constant inventory."},
+        {"file": REFRESH_FILENAME, "rows": len(refresh_rows), "description": "refresh_research_library command inventory."},
+        {"file": RECOMMENDATIONS_FILENAME, "rows": len(recommendations), "description": "Prioritized architecture recommendations."},
+        {"file": REPORT_FILENAME, "rows": 1, "description": "Human-readable architecture audit report."},
+        {"file": HTML_FILENAME, "rows": 1, "description": "Static architecture audit browser page."},
+    ]
+    rows.append({"file": INDEX_FILENAME, "rows": len(rows) + 1, "description": "Index for architecture audit artifacts."})
+    return rows
+
+
+def write_report(
+    path: Path,
+    readiness: dict,
+    phases: list[dict],
+    recommendations: list[dict],
+    index_rows: list[dict],
+) -> None:
+    lines = [
+        "# Architecture Audit",
+        "",
+        f"- generated_at: {readiness['generated_at']}",
+        f"- status: {readiness['status']}",
+        f"- root_scripts: {readiness['root_script_rows']:,}",
+        f"- config_externalization_candidates: {readiness['config_externalization_candidates']:,}",
+        f"- refresh_command_rows: {readiness['refresh_command_rows']:,}",
+        "",
+        "## Phase Readiness",
+        "",
+        "| Phase | Area | Status | Metric | Value | Detail | Next step |",
+        "|---|---|---|---|---:|---|---|",
+    ]
+    for row in phases:
+        lines.append(
+            f"| {row['phase']} | {row['area']} | `{row['status']}` | `{row['metric']}` | {row['value']} | {row['detail']} | {row['next_step']} |"
+        )
+    lines.extend(["", "## Recommendations", "", "| P | Area | Title | Why | Next step |", "|---:|---|---|---|---|"])
+    for row in recommendations:
+        lines.append(
+            f"| {row['priority']} | {row['area']} | {row['title']} | {row['why']} | {row['recommended_next_step']} |"
+        )
+    lines.extend(["", "## Files", "", "| File | Rows | Description |", "|---|---:|---|"])
+    for row in index_rows:
+        lines.append(f"| `{row['file']}` | {to_int(row['rows']):,} | {row['description']} |")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_html(
+    path: Path,
+    readiness: dict,
+    phases: list[dict],
+    recommendations: list[dict],
+    scripts: list[dict],
+) -> None:
+    payload_json = json.dumps(
+        {"readiness": readiness, "phases": phases, "recommendations": recommendations, "scripts": scripts},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+    html = """<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture Audit</title>
+  <style>
+    :root { color-scheme: light; --bg:#f7f8f5; --panel:#fff; --border:#d7ded5; --text:#182131; --muted:#5f6d83; --accent:#12685f; --warn:#a15c00; --danger:#a02535; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; line-height:1.45; letter-spacing:0; }
+    header { padding:20px 22px 15px; border-bottom:1px solid var(--border); background:#fbfcfa; }
+    h1 { margin:0; font-size:22px; line-height:1.2; }
+    h2 { margin:0; font-size:15px; }
+    main { padding:16px 22px 24px; }
+    .meta { color:var(--muted); font-size:13px; margin-top:5px; }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(130px,1fr)); gap:10px; margin-bottom:12px; }
+    .stat,.panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; }
+    .stat { min-height:76px; padding:12px; }
+    .stat span { display:block; color:var(--muted); font-size:12px; font-weight:800; }
+    .stat strong { display:block; margin-top:5px; font-size:24px; line-height:1; font-variant-numeric:tabular-nums; }
+    .panel { margin-bottom:12px; overflow:hidden; }
+    .panel-head { padding:12px; border-bottom:1px solid var(--border); background:#fbfcfa; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    .wide { min-width:980px; }
+    th,td { padding:8px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th { color:var(--muted); background:#fbfcfa; position:sticky; top:0; z-index:1; }
+    .badge { display:inline-flex; border:1px solid var(--border); border-radius:999px; padding:2px 8px; font-size:12px; font-weight:850; white-space:nowrap; }
+    .ok { color:var(--accent); background:#eef8f3; border-color:#b9d7c8; }
+    .warn { color:var(--warn); background:#fff8ed; border-color:#edc993; }
+    .fail { color:var(--danger); background:#fff0f2; border-color:#efbbc1; }
+    code { font-family:"SFMono-Regular",Consolas,monospace; overflow-wrap:anywhere; }
+    @media (max-width:900px) { main { padding:12px; } header { padding:16px 12px; } .stats { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Architecture Audit</h1>
+    <div class="meta" id="subtitle"></div>
+  </header>
+  <main>
+    <section class="stats" id="stats"></section>
+    <section class="panel">
+      <div class="panel-head"><h2>Phase Readiness</h2><span class="meta" id="phaseScope"></span></div>
+      <div class="table-wrap"><table id="phases" class="wide"></table></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Recommendations</h2><span class="meta" id="recScope"></span></div>
+      <div class="table-wrap"><table id="recommendations" class="wide"></table></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Largest Scripts</h2><span class="meta" id="scriptScope"></span></div>
+      <div class="table-wrap"><table id="scripts" class="wide"></table></div>
+    </section>
+  </main>
+  <script id="payload" type="application/json">__PAYLOAD__</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("payload").textContent);
+    const r = DATA.readiness || {};
+    const fmt = (value) => Number(value || 0).toLocaleString("en-US");
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+    const statusClass = (status) => status === "ok" || status === "ready_for_phase2_planning" ? "ok" : (status === "fail" || status === "blocked" ? "fail" : "warn");
+    const badge = (status) => `<span class="badge ${statusClass(status)}">${esc(status)}</span>`;
+    document.getElementById("subtitle").textContent = `${r.status || "missing"} · generated ${r.generated_at || ""}`;
+    document.getElementById("stats").innerHTML = [
+      ["Root scripts", r.root_script_rows],
+      ["Config candidates", r.config_externalization_candidates],
+      ["Refresh commands", r.refresh_command_rows],
+      ["Recommendations", r.recommendation_rows],
+    ].map(([label, value]) => `<div class="stat"><span>${esc(label)}</span><strong>${fmt(value)}</strong></div>`).join("");
+    const phases = DATA.phases || [];
+    const recs = DATA.recommendations || [];
+    const scripts = [...(DATA.scripts || [])].sort((a,b) => Number(b.lines || 0) - Number(a.lines || 0)).slice(0, 12);
+    document.getElementById("phaseScope").textContent = `${fmt(phases.length)} rows`;
+    document.getElementById("recScope").textContent = `${fmt(recs.length)} rows`;
+    document.getElementById("scriptScope").textContent = `${fmt(scripts.length)} shown`;
+    document.getElementById("phases").innerHTML = `<thead><tr><th>Phase</th><th>Area</th><th>Status</th><th>Metric</th><th>Value</th><th>Next step</th></tr></thead><tbody>${phases.map((row) => `<tr><td>${esc(row.phase)}</td><td>${esc(row.area)}</td><td>${badge(row.status)}</td><td><code>${esc(row.metric)}</code></td><td>${fmt(row.value)}</td><td>${esc(row.next_step)}</td></tr>`).join("")}</tbody>`;
+    document.getElementById("recommendations").innerHTML = `<thead><tr><th>P</th><th>Area</th><th>Title</th><th>Why</th><th>Next step</th></tr></thead><tbody>${recs.map((row) => `<tr><td>${esc(row.priority)}</td><td>${esc(row.area)}</td><td><strong>${esc(row.title)}</strong></td><td>${esc(row.why)}</td><td>${esc(row.recommended_next_step)}</td></tr>`).join("")}</tbody>`;
+    document.getElementById("scripts").innerHTML = `<thead><tr><th>File</th><th>Kind</th><th>Lines</th><th>Functions</th><th>Lib</th><th>Local helpers</th></tr></thead><tbody>${scripts.map((row) => `<tr><td><code>${esc(row.file)}</code></td><td>${esc(row.kind)}</td><td>${fmt(row.lines)}</td><td>${fmt(row.top_level_functions)}</td><td>${esc(row.imports_lib)}</td><td>${esc(row.local_helper_defs)}</td></tr>`).join("")}</tbody>`;
+  </script>
+</body>
+</html>
+"""
+    path.write_text(html.replace("__PAYLOAD__", payload_json), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
