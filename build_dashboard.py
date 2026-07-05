@@ -11,7 +11,6 @@ writes a single HTML file that can be opened directly in a browser.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import re
 import sqlite3
@@ -19,7 +18,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from lib.io_utils import load_meta_jsonl, write_csv
+from lib.io_utils import load_meta_jsonl, read_csv_rows, write_csv
 from lib.paths import BASE_DIR, OUTPUT_DIR
 
 OUTPUT_HTML = OUTPUT_DIR / "research_dashboard.html"
@@ -1188,18 +1187,6 @@ def load_rag_execution_packet() -> dict:
         "reportFile": clean_text(payload.get("report_file")),
         "readinessFile": clean_text(payload.get("readiness_file")) or relative_path,
     }
-
-
-def read_csv_rows(path: Path, limit: int | None = None) -> list[dict]:
-    if not path.exists():
-        return []
-    rows = []
-    with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        for row in csv.DictReader(handle):
-            rows.append(row)
-            if limit is not None and len(rows) >= limit:
-                break
-    return rows
 
 
 def load_rule_candidates() -> dict:
@@ -3307,6 +3294,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const reviewImport = BUILD.reviewImport || {};
       const refreshPayload = health.refresh?.payload || {};
       const protectedAudit = protectedShaAudit(refreshPayload);
+      const libAdoption = health.lib_adoption || {};
 
       $("healthScope").textContent = `检查时间 ${esc(health.generated_at || "未知")} · ${fmt(health.ok)} OK / ${fmt(health.warn)} WARN / ${fmt(health.fail)} FAIL`;
       $("healthOverview").innerHTML = [
@@ -3318,6 +3306,12 @@ HTML_TEMPLATE = r"""<!doctype html>
           "Protected SHA",
           `${fmt(protectedAudit.sameRows)} / ${fmt(protectedAudit.rows)}`,
           `${fmt(protectedAudit.shaRows)} SHA / changed=${protectedAudit.changed ? "yes" : "no"}`
+        ) : "",
+        libAdoption.required_files ? healthItemHtml(
+          (libAdoption.violation_count || libAdoption.missing_required_count || libAdoption.parse_error_count) ? "fail" : "ok",
+          "Lib adoption",
+          `${fmt(libAdoption.allowed_local_helper_count || 0)} allowed`,
+          `${fmt(libAdoption.violation_count || 0)} violations / ${fmt(libAdoption.scanned_root_python_files || 0)} scripts`
         ) : "",
         p2Formalize.available ? healthItemHtml(
           (p2Formalize.changedRecords || p2Formalize.sourceVsDbMismatches) ? "warn" : "ok",

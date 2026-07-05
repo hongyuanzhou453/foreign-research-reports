@@ -144,6 +144,7 @@ def build_scorecard(sources: dict) -> list[dict]:
     health = sources["health"]
     checks = health.get("checks") or []
     check_statuses = Counter(row.get("status") for row in checks)
+    lib_adoption = health.get("lib_adoption") or {}
     pdf_total = to_int((health.get("pdf_counts") or {}).get("total"))
     metadata_counts = health.get("metadata_counts") or {}
     metadata_total = sum(to_int(value) for value in metadata_counts.values())
@@ -164,6 +165,20 @@ def build_scorecard(sources: dict) -> list[dict]:
 
     rows = []
     add_score(rows, "library", "ok" if pdf_total == metadata_total else "fail", "pdf_vs_metadata", f"{pdf_total}/{metadata_total}", "raw PDF count vs formal metadata rows", "health/library_health.json")
+    add_score(
+        rows,
+        "architecture",
+        "ok"
+        if lib_adoption
+        and to_int(lib_adoption.get("missing_required_count")) == 0
+        and to_int(lib_adoption.get("violation_count")) == 0
+        and to_int(lib_adoption.get("parse_error_count")) == 0
+        else "fail",
+        "lib_adoption",
+        f"{to_int(lib_adoption.get('violation_count'))} violations",
+        f"allowed_local={lib_adoption.get('allowed_local_helper_count', 0)} scanned={lib_adoption.get('scanned_root_python_files', 0)} missing_required={lib_adoption.get('missing_required_count', 0)} parse_errors={lib_adoption.get('parse_error_count', 0)}",
+        "health/library_health.md",
+    )
     add_score(rows, "classification", "warn" if diagnostics_total else "ok", "diagnostic_report_refs", diagnostics_total, "P1 diagnostic references across issue types", "diagnostics/diagnostics_index.csv")
     add_score(rows, "catalogue", "warn" if to_int(catalogue.get("missing_links")) else "ok", "missing_symlinks", to_int(catalogue.get("missing_links")), f"conflicts={catalogue.get('conflict_links', 0)} source_missing={catalogue.get('source_missing_rows', 0)}", "catalogue_audit/catalogue_audit.html")
     add_score(rows, "catalogue", "ok" if catalogue_sync.get("ready") and to_int(catalogue_sync.get("guard_fail_rows")) == 0 else "warn", "sync_preflight", catalogue_sync.get("status", "missing"), f"planned={catalogue_sync.get('planned_link_rows', 0)} guard_fail={catalogue_sync.get('guard_fail_rows', 0)}", "catalogue_sync_preflight/catalogue_sync_preflight.html")

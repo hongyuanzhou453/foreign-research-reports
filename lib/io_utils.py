@@ -36,12 +36,17 @@ def write_json(path: Path, payload: dict) -> None:
 
 # ---------- CSV ----------
 
-def read_csv_rows(path: Path) -> list[dict]:
+def read_csv_rows(path: Path, limit: int | None = None) -> list[dict]:
     """读 CSV 为 dict 列表；文件缺失返回 []。utf-8-sig 兼容 BOM。"""
     if not path.exists():
         return []
+    rows: list[dict] = []
     with path.open(encoding="utf-8-sig", errors="replace", newline="") as handle:
-        return list(csv.DictReader(handle))
+        for row in csv.DictReader(handle):
+            rows.append(row)
+            if limit is not None and len(rows) >= limit:
+                break
+    return rows
 
 
 # 历史别名：约 19 个脚本叫它 read_csv
@@ -55,6 +60,18 @@ def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
         writer.writeheader()
         for row in rows:
             writer.writerow({field: row.get(field, "") for field in fieldnames})
+
+
+def write_csv_auto(path: Path, rows: list[dict], preferred: list[str] | None = None) -> None:
+    """按 rows 自动推导字段；preferred 字段优先排序。"""
+    preferred = preferred or []
+    fieldnames = sorted({field for row in rows for field in row})
+    ordered = [field for field in preferred if field in fieldnames] + [
+        field for field in fieldnames if field not in preferred
+    ]
+    if not ordered:
+        ordered = list(preferred)
+    write_csv(path, rows, ordered)
 
 
 # ---------- 值清洗 ----------

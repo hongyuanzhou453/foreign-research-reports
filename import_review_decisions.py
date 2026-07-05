@@ -13,12 +13,11 @@ classification rules, or the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from lib.io_utils import clean, read_csv, write_json
+from lib.io_utils import clean, read_csv, write_csv, write_json
 from lib.paths import OUTPUT_DIR
 
 DEFAULT_QUEUE = OUTPUT_DIR / "rule_candidates" / "rule_candidate_review_queue.csv"
@@ -90,15 +89,6 @@ def main() -> None:
     print_summary(result, mode)
     if not args.write_plan:
         print("dry-run: no files written")
-
-
-def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
-    if not fieldnames:
-        fieldnames = sorted({field for row in rows for field in row})
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def build_import_plan(

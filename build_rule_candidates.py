@@ -11,13 +11,12 @@ classification rules, or the RAG database.
 from __future__ import annotations
 
 import argparse
-import csv
 import re
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from lib.io_utils import read_csv, to_int
+from lib.io_utils import read_csv, to_int, write_csv_auto
 from lib.paths import BASE_DIR
 
 DIAGNOSTICS_DIR = BASE_DIR / "output" / "diagnostics"
@@ -127,6 +126,38 @@ REVIEW_FIELDS = [
     "reviewer",
     "reviewed_at",
 ]
+CANDIDATE_FIELD_ORDER = [
+    *REVIEW_FIELDS,
+    "ready_for_p2",
+    "scope",
+    "total",
+    "pending",
+    "approved",
+    "rejected",
+    "needs_info",
+    "other",
+    "approved_impact_count",
+    "pending_impact_count",
+    "source_priority",
+    "priority",
+    "candidate_set",
+    "candidate_key",
+    "impact_count",
+    "review_target",
+    "suggested_action",
+    "confidence",
+    "file",
+    "detail_file",
+    "years",
+    "brokers",
+    "industries",
+    "tickers",
+    "companies",
+    "sample_topics",
+    "sample_paths",
+    "source_file",
+    "p2_source",
+]
 
 
 def parse_args() -> argparse.Namespace:
@@ -163,57 +194,12 @@ def main() -> None:
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     for filename, rows in outputs.items():
-        write_csv(OUTPUT_DIR / filename, rows)
+        write_csv_auto(OUTPUT_DIR / filename, rows, CANDIDATE_FIELD_ORDER)
     write_markdown(OUTPUT_DIR / "rule_candidates.md", outputs)
 
     print(f"wrote {OUTPUT_DIR}")
     for filename, rows in outputs.items():
         print(f"{filename}: rows={len(rows):,}")
-
-
-def write_csv(path: Path, rows: list[dict]) -> None:
-    fieldnames = sorted({field for row in rows for field in row})
-    preferred = [
-        *REVIEW_FIELDS,
-        "ready_for_p2",
-        "scope",
-        "total",
-        "pending",
-        "approved",
-        "rejected",
-        "needs_info",
-        "other",
-        "approved_impact_count",
-        "pending_impact_count",
-        "source_priority",
-        "priority",
-        "candidate_set",
-        "candidate_key",
-        "impact_count",
-        "review_target",
-        "suggested_action",
-        "confidence",
-        "file",
-        "detail_file",
-        "years",
-        "brokers",
-        "industries",
-        "tickers",
-        "companies",
-        "sample_topics",
-        "sample_paths",
-        "source_file",
-        "p2_source",
-    ]
-    ordered = [field for field in preferred if field in fieldnames] + [
-        field for field in fieldnames if field not in preferred
-    ]
-    if not ordered:
-        ordered = preferred
-    with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=ordered, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def build_outputs(data: dict[str, list[dict]], limit: int) -> dict[str, list[dict]]:

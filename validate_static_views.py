@@ -247,6 +247,8 @@ def validate_dashboard(
         "healthOverview",
         "Protected SHA",
         "protectedShaAudit",
+        "Lib adoption",
+        "lib_adoption",
         "RAG execution",
         "rag_execution_packet.html",
         "ragExecutionPacket",
@@ -324,6 +326,36 @@ def validate_dashboard(
         f"{embedded_health.get('ok')}/{embedded_health.get('warn')}/{embedded_health.get('fail')}/{embedded_health.get('checkRows')} "
         "health="
         f"{health.get('ok_rows')}/{health.get('warn_rows')}/{health.get('fail_rows')}/{health.get('check_rows')}",
+        "output/research_dashboard.html#build-data",
+    )
+    embedded_lib = embedded_health.get("lib_adoption") or {}
+    health_lib = health.get("lib_adoption") or {}
+    lib_adoption_matches = (
+        embedded_lib.get("violation_count") == health_lib.get("violation_count")
+        and embedded_lib.get("allowed_local_helper_count") == health_lib.get("allowed_local_helper_count")
+        and embedded_lib.get("missing_required_count") == health_lib.get("missing_required_count")
+        and embedded_lib.get("parse_error_count") == health_lib.get("parse_error_count")
+    )
+    add_check(
+        checks,
+        "dashboard_embeds_lib_adoption",
+        "ok"
+        if embedded_lib
+        and lib_adoption_matches
+        and to_int(embedded_lib.get("violation_count")) == 0
+        and to_int(embedded_lib.get("missing_required_count")) == 0
+        and to_int(embedded_lib.get("parse_error_count")) == 0
+        else "fail",
+        "dashboard="
+        f"violations={embedded_lib.get('violation_count')} "
+        f"allowed={embedded_lib.get('allowed_local_helper_count')} "
+        f"missing_required={embedded_lib.get('missing_required_count')} "
+        f"parse_errors={embedded_lib.get('parse_error_count')} "
+        "health="
+        f"violations={health_lib.get('violation_count')} "
+        f"allowed={health_lib.get('allowed_local_helper_count')} "
+        f"missing_required={health_lib.get('missing_required_count')} "
+        f"parse_errors={health_lib.get('parse_error_count')}",
         "output/research_dashboard.html#build-data",
     )
     refresh_payload = (embedded_health.get("refresh") or {}).get("payload") or {}

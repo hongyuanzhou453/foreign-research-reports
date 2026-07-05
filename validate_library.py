@@ -10,6 +10,7 @@ output-vs-DB 元数据一致性。报告写入 output/health/，不修改 PDF �
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import sqlite3
 from collections import Counter
@@ -247,6 +248,37 @@ META_FIELDS = [
     "rating",
     "rating_action",
 ]
+LIB_ADOPTION_HELPER_NAMES = {
+    "clean",
+    "count_pdfs",
+    "load_meta_jsonl",
+    "protected_summary_stats",
+    "read_csv",
+    "read_csv_rows",
+    "read_json",
+    "relative_to_output",
+    "resolve_workspace_path",
+    "scan_pdfs",
+    "to_int",
+    "valid_sha256",
+    "write_csv",
+    "write_csv_auto",
+    "write_json",
+}
+LIB_ADOPTION_ALLOWED_LOCAL_DEFS = {
+    ("build_catalogue_sync_preflight.py", "read_json"): "preserves missing/invalid JSON as error payload",
+    ("build_catalogue_sync_preflight.py", "count_pdfs"): "returns year-keyed catalogue preflight snapshot",
+    ("build_rag_execution_packet.py", "count_pdfs"): "returns year-keyed RAG execution baseline",
+    ("build_rag_extract_plan.py", "read_csv"): "requires input CSV and raises FileNotFoundError",
+    ("build_review_packets.py", "read_json"): "preserves JSON decode errors for readiness context",
+    ("validate_library.py", "count_pdfs"): "returns year-keyed health Counter",
+}
+LIB_REQUIRED_FILES = [
+    BASE_DIR / "lib" / "__init__.py",
+    BASE_DIR / "lib" / "paths.py",
+    BASE_DIR / "lib" / "io_utils.py",
+    BASE_DIR / "lib" / "integrity.py",
+]
 
 
 def parse_args() -> argparse.Namespace:
@@ -329,6 +361,7 @@ def main() -> None:
     db_stats, db_rows = read_db()
     consistency = compare_output_to_db(meta_rows, db_rows, write_output=write_output)
     dashboard = inspect_dashboard()
+    lib_adoption = inspect_lib_adoption()
     review_id_integrity = {
         "rule_review_queue": review_id_stats(rule_review_queue),
         "review_decisions_template": review_id_stats(review_decisions_template),
@@ -403,6 +436,7 @@ def main() -> None:
         db_stats,
         consistency,
         dashboard,
+        lib_adoption,
     )
     check_statuses = Counter(check["status"] for check in checks)
     payload = {
@@ -748,6 +782,7 @@ def main() -> None:
         "db": db_stats,
         "output_vs_db": consistency,
         "dashboard": dashboard,
+        "lib_adoption": lib_adoption,
         "checks": checks,
     }
 
@@ -1044,6 +1079,55 @@ def inspect_review_workbench() -> dict:
     }
 
 
+def inspect_lib_adoption() -> dict:
+    missing_required = [path.relative_to(BASE_DIR).as_posix() for path in LIB_REQUIRED_FILES if not path.exists()]
+    local_helper_defs = []
+    violations = []
+    parse_errors = []
+    scanned_files = 0
+
+    for path in sorted(BASE_DIR.glob("*.py")):
+        if path.name.startswith("._"):
+            continue
+        scanned_files += 1
+        try:
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+        except (OSError, SyntaxError) as exc:
+            parse_errors.append({"file": path.name, "error": str(exc)})
+            continue
+        for node in tree.body:
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            if node.name not in LIB_ADOPTION_HELPER_NAMES:
+                continue
+            key = (path.name, node.name)
+            row = {
+                "file": path.name,
+                "function": node.name,
+                "line": node.lineno,
+                "allowed": key in LIB_ADOPTION_ALLOWED_LOCAL_DEFS,
+                "reason": LIB_ADOPTION_ALLOWED_LOCAL_DEFS.get(key, ""),
+            }
+            local_helper_defs.append(row)
+            if not row["allowed"]:
+                violations.append(row)
+
+    return {
+        "required_files": [path.relative_to(BASE_DIR).as_posix() for path in LIB_REQUIRED_FILES],
+        "missing_required_files": missing_required,
+        "scanned_root_python_files": scanned_files,
+        "local_helper_defs": local_helper_defs,
+        "allowed_local_helper_defs": [row for row in local_helper_defs if row["allowed"]],
+        "violations": violations,
+        "parse_errors": parse_errors,
+        "missing_required_count": len(missing_required),
+        "local_helper_def_count": len(local_helper_defs),
+        "allowed_local_helper_count": sum(1 for row in local_helper_defs if row["allowed"]),
+        "violation_count": len(violations),
+        "parse_error_count": len(parse_errors),
+    }
+
+
 def build_checks(
     pdf_counts: Counter,
     meta_counts: Counter,
@@ -1113,6 +1197,7 @@ def build_checks(
     db_stats: dict,
     consistency: dict,
     dashboard: dict,
+    lib_adoption: dict,
 ) -> list[dict]:
     checks = []
     add_check(
@@ -1128,6 +1213,22 @@ def build_checks(
             "ok" if pdf_counts[year] == meta_counts[year] else "fail",
             f"pdf={pdf_counts[year]} metadata={meta_counts[year]}",
         )
+    add_check(
+        checks,
+        "lib_adoption",
+        "ok"
+        if lib_adoption.get("missing_required_count", 1) == 0
+        and lib_adoption.get("violation_count", 1) == 0
+        and lib_adoption.get("parse_error_count", 1) == 0
+        else "fail",
+        "required="
+        f"{len(lib_adoption.get('required_files', [])) - lib_adoption.get('missing_required_count', 0)}/"
+        f"{len(lib_adoption.get('required_files', []))} "
+        f"scanned={lib_adoption.get('scanned_root_python_files', 0)} "
+        f"allowed_local={lib_adoption.get('allowed_local_helper_count', 0)} "
+        f"violations={lib_adoption.get('violation_count', 0)} "
+        f"parse_errors={lib_adoption.get('parse_error_count', 0)}",
+    )
 
     add_check(
         checks,
@@ -2110,6 +2211,7 @@ def write_markdown(path: Path, payload: dict) -> None:
         f"- Health checks: {payload.get('ok_rows', 0):,} ok / {payload.get('warn_rows', 0):,} warn / {payload.get('fail_rows', 0):,} fail / {payload.get('check_rows', 0):,} total",
         f"- PDF: {payload['pdf_counts'].get('total', 0):,}",
         f"- Metadata: {sum(payload['metadata_counts'].get(year, 0) for year in YEARS):,}",
+        f"- Lib adoption: {payload.get('lib_adoption', {}).get('violation_count', 0):,} violations / {payload.get('lib_adoption', {}).get('allowed_local_helper_count', 0):,} allowed local helpers",
         f"- Rule candidate files: {len(payload.get('rule_candidates', [])):,}",
         f"- Rule review queue rows: {payload.get('rule_review_queue', {}).get('rows', 0):,}",
         f"- Review ID uniqueness: queue {payload.get('review_id_integrity', {}).get('rule_review_queue', {}).get('unique_ids', 0):,}/{payload.get('review_id_integrity', {}).get('rule_review_queue', {}).get('rows', 0):,} / template {payload.get('review_id_integrity', {}).get('review_decisions_template', {}).get('unique_ids', 0):,}/{payload.get('review_id_integrity', {}).get('review_decisions_template', {}).get('rows', 0):,}",
