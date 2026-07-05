@@ -152,6 +152,13 @@ ARCHITECTURE_AUDIT_RECOMMENDATIONS = ARCHITECTURE_AUDIT_DIR / "architecture_reco
 ARCHITECTURE_AUDIT_INDEX = ARCHITECTURE_AUDIT_DIR / "architecture_audit_index.csv"
 ARCHITECTURE_AUDIT_REPORT = ARCHITECTURE_AUDIT_DIR / "architecture_audit.md"
 ARCHITECTURE_AUDIT_HTML = ARCHITECTURE_AUDIT_DIR / "architecture_audit.html"
+CONFIG_CONTRACTS_DIR = OUTPUT_DIR / "config_contracts"
+CONFIG_CONTRACTS_READINESS = CONFIG_CONTRACTS_DIR / "config_contracts_readiness.json"
+CONFIG_CONTRACT_CHECKS = CONFIG_CONTRACTS_DIR / "config_contract_checks.csv"
+CONFIG_CONTRACT_SHAPES = CONFIG_CONTRACTS_DIR / "config_runtime_shapes.csv"
+CONFIG_CONTRACT_GOLDEN = CONFIG_CONTRACTS_DIR / "classification_golden_samples.csv"
+CONFIG_CONTRACT_INDEX = CONFIG_CONTRACTS_DIR / "config_contracts_index.csv"
+CONFIG_CONTRACT_REPORT = CONFIG_CONTRACTS_DIR / "config_contracts.md"
 CONFIRMATION_IMPACT_DIR = OUTPUT_DIR / "confirmation_impact"
 CONFIRMATION_IMPACT_READINESS = CONFIRMATION_IMPACT_DIR / "confirmation_impact_readiness.json"
 CONFIRMATION_IMPACT_HTML = CONFIRMATION_IMPACT_DIR / "confirmation_impact.html"
@@ -348,6 +355,10 @@ def main() -> None:
     architecture_audit_config_targets = read_csv_rows(ARCHITECTURE_AUDIT_CONFIG_TARGETS)
     architecture_audit_refresh = read_csv_rows(ARCHITECTURE_AUDIT_REFRESH)
     architecture_audit_recommendations = read_csv_rows(ARCHITECTURE_AUDIT_RECOMMENDATIONS)
+    config_contracts = read_json_payload(CONFIG_CONTRACTS_READINESS)
+    config_contract_checks = read_csv_rows(CONFIG_CONTRACT_CHECKS)
+    config_contract_shapes = read_csv_rows(CONFIG_CONTRACT_SHAPES)
+    config_contract_golden = read_csv_rows(CONFIG_CONTRACT_GOLDEN)
     confirmation_impact = read_json_payload(CONFIRMATION_IMPACT_READINESS)
     confirmation_actions = read_csv_rows(CONFIRMATION_ACTIONS)
     confirmation_guardrails = read_csv_rows(CONFIRMATION_GUARDRAILS)
@@ -430,6 +441,10 @@ def main() -> None:
         architecture_audit_config_targets,
         architecture_audit_refresh,
         architecture_audit_recommendations,
+        config_contracts,
+        config_contract_checks,
+        config_contract_shapes,
+        config_contract_golden,
         confirmation_impact,
         confirmation_actions,
         confirmation_guardrails,
@@ -683,6 +698,19 @@ def main() -> None:
             "report_exists": ARCHITECTURE_AUDIT_REPORT.exists(),
             "html_exists": ARCHITECTURE_AUDIT_HTML.exists(),
             "payload": architecture_audit,
+        },
+        "config_contracts": {
+            "exists": CONFIG_CONTRACTS_READINESS.exists(),
+            "path": str(CONFIG_CONTRACTS_READINESS),
+            "checks_rows": len(config_contract_checks),
+            "shapes_rows": len(config_contract_shapes),
+            "golden_rows": len(config_contract_golden),
+            "checks_exists": CONFIG_CONTRACT_CHECKS.exists(),
+            "shapes_exists": CONFIG_CONTRACT_SHAPES.exists(),
+            "golden_exists": CONFIG_CONTRACT_GOLDEN.exists(),
+            "index_exists": CONFIG_CONTRACT_INDEX.exists(),
+            "report_exists": CONFIG_CONTRACT_REPORT.exists(),
+            "payload": config_contracts,
         },
         "confirmation_impact": {
             "exists": CONFIRMATION_IMPACT_READINESS.exists(),
@@ -1218,6 +1246,10 @@ def build_checks(
     architecture_audit_config_targets: list[dict],
     architecture_audit_refresh: list[dict],
     architecture_audit_recommendations: list[dict],
+    config_contracts: dict,
+    config_contract_checks: list[dict],
+    config_contract_shapes: list[dict],
+    config_contract_golden: list[dict],
     confirmation_impact: dict,
     confirmation_actions: list[dict],
     confirmation_guardrails: list[dict],
@@ -1945,6 +1977,31 @@ def build_checks(
         f"recommendations={len(architecture_audit_recommendations)}/{architecture_audit.get('recommendation_rows', 0)} "
         f"fail={architecture_audit.get('fail_rows', 'missing')}",
     )
+    add_check(
+        checks,
+        "config_contracts",
+        "ok"
+        if CONFIG_CONTRACTS_READINESS.exists()
+        and CONFIG_CONTRACT_CHECKS.exists()
+        and CONFIG_CONTRACT_SHAPES.exists()
+        and CONFIG_CONTRACT_GOLDEN.exists()
+        and CONFIG_CONTRACT_INDEX.exists()
+        and CONFIG_CONTRACT_REPORT.exists()
+        and config_contracts.get("ready") is True
+        and config_contracts.get("fail_rows", 1) == 0
+        and config_contracts.get("golden_fail_rows", 1) == 0
+        and len(config_contract_checks) == config_contracts.get("check_rows")
+        and len(config_contract_shapes) == config_contracts.get("shape_rows")
+        and len(config_contract_golden) == config_contracts.get("golden_sample_rows")
+        else "warn",
+        "status="
+        f"{config_contracts.get('status', 'missing')} "
+        f"checks={len(config_contract_checks)}/{config_contracts.get('check_rows', 0)} "
+        f"shapes={len(config_contract_shapes)}/{config_contracts.get('shape_rows', 0)} "
+        f"golden={len(config_contract_golden)}/{config_contracts.get('golden_sample_rows', 0)} "
+        f"golden_fail={config_contracts.get('golden_fail_rows', 'missing')} "
+        f"fail={config_contracts.get('fail_rows', 'missing')}",
+    )
     confirmation_execute_commands = [row for row in confirmation_commands if row.get("requires_confirmation") == "yes"]
     add_check(
         checks,
@@ -2320,6 +2377,7 @@ def write_markdown(path: Path, payload: dict) -> None:
         f"- Static view validation: {payload.get('static_view_validation', {}).get('payload', {}).get('status', 'missing')} / {payload.get('static_view_validation', {}).get('payload', {}).get('check_rows', 0):,} checks / {payload.get('static_view_validation', {}).get('payload', {}).get('fail_rows', 0):,} fails",
         f"- Project status: {payload.get('project_status', {}).get('payload', {}).get('status', 'missing')} / {payload.get('project_status', {}).get('payload', {}).get('scorecard_rows', 0):,} scorecard / {payload.get('project_status', {}).get('payload', {}).get('confirmation_rows', 0):,} confirmations",
         f"- Architecture audit: {payload.get('architecture_audit', {}).get('payload', {}).get('status', 'missing')} / {payload.get('architecture_audit', {}).get('payload', {}).get('root_script_rows', 0):,} scripts / {payload.get('architecture_audit', {}).get('payload', {}).get('config_externalization_candidates', 0):,} config candidates",
+        f"- Config contracts: {payload.get('config_contracts', {}).get('payload', {}).get('status', 'missing')} / {payload.get('config_contracts', {}).get('payload', {}).get('golden_sample_rows', 0):,} golden / {payload.get('config_contracts', {}).get('payload', {}).get('golden_fail_rows', 0):,} golden fails",
         f"- Confirmation impact: {payload.get('confirmation_impact', {}).get('payload', {}).get('status', 'missing')} / {payload.get('confirmation_impact', {}).get('payload', {}).get('action_rows', 0):,} actions / guard fail {payload.get('confirmation_impact', {}).get('payload', {}).get('guard_fail_rows', 0):,}",
         f"- Redline actions: {payload.get('redline_actions', {}).get('payload', {}).get('status', 'missing')} / {payload.get('redline_actions', {}).get('payload', {}).get('ready_to_confirm_rows', 0):,}/{payload.get('redline_actions', {}).get('payload', {}).get('action_rows', 0):,} ready / write commands {payload.get('redline_actions', {}).get('payload', {}).get('write_command_rows', 0):,} / guard fail {payload.get('redline_actions', {}).get('payload', {}).get('guard_fail_rows', 0):,}",
         f"- Next actions: {payload.get('next_actions', {}).get('payload', {}).get('action_rows', 0):,} actions / {payload.get('next_actions', {}).get('payload', {}).get('requires_confirmation_rows', 0):,} confirmations / {payload.get('next_actions', {}).get('payload', {}).get('manual_review_rows', 0):,} manual reviews",

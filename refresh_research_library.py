@@ -69,6 +69,7 @@ PYTHON_FILES = [
     "plan_p2_rule_updates.py",
     "refresh_research_library.py",
     "validate_static_views.py",
+    "validate_config_contracts.py",
     "validate_rag_pipeline_limits.py",
     "validate_library.py",
     "rag_system/sync_metadata.py",
@@ -133,6 +134,7 @@ def dry_run_commands(decisions: Path) -> list[dict]:
     return [
         {"label": "py_compile", "cmd": [sys.executable, "-m", "py_compile", *PYTHON_FILES]},
         {"label": "rag_pipeline_limit_check", "cmd": [sys.executable, "validate_rag_pipeline_limits.py"]},
+        {"label": "config_contracts_dry_run", "cmd": [sys.executable, "validate_config_contracts.py", "--dry-run"]},
         {"label": "dashboard_dry_run", "cmd": [sys.executable, "build_dashboard.py", "--dry-run"]},
         {"label": "rule_candidates_dry_run", "cmd": [sys.executable, "build_rule_candidates.py", "--dry-run"]},
         {"label": "review_evidence_dry_run", "cmd": [sys.executable, "build_review_evidence.py", "--dry-run"]},
@@ -208,6 +210,7 @@ def write_commands(decisions: Path) -> list[dict]:
     return [
         {"label": "py_compile", "cmd": [sys.executable, "-m", "py_compile", *PYTHON_FILES]},
         {"label": "rag_pipeline_limit_check", "cmd": [sys.executable, "validate_rag_pipeline_limits.py"]},
+        {"label": "config_contracts", "cmd": [sys.executable, "validate_config_contracts.py"]},
         # First dashboard pass refreshes diagnostics CSVs from current formal JSONL.
         {"label": "dashboard_pass_1", "cmd": [sys.executable, "build_dashboard.py"]},
         {"label": "rule_candidates", "cmd": [sys.executable, "build_rule_candidates.py"]},
