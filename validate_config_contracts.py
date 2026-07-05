@@ -20,7 +20,7 @@ from config import (
     RATING_KEYWORDS,
     TICKER_INDUSTRY,
 )
-from lib.config_loader import brokers_config
+from lib.config_loader import brokers_config, classification_rules_config
 from lib.io_utils import write_csv, write_json
 from lib.paths import OUTPUT_DIR
 
@@ -220,6 +220,7 @@ def main() -> None:
 
 def build_checks() -> list[dict]:
     broker_config = brokers_config()
+    classification_config = classification_rules_config()
     loaded_aliases = broker_config.broker_aliases
     expected_patterns = sorted(BROKER_ALIASES.keys(), key=len, reverse=True)
     checks = [
@@ -248,6 +249,17 @@ def build_checks() -> list[dict]:
             all(size > 0 for size in classification_sizes().values()),
             " ".join(f"{name}={size}" for name, size in classification_sizes().items()),
         ),
+        check(
+            "classification_rules_runtime_match",
+            classification_config.industry_taxonomy == INDUSTRY_TAXONOMY
+            and classification_config.keyword_weights == KEYWORD_WEIGHTS
+            and classification_config.ticker_industry == TICKER_INDUSTRY
+            and classification_config.rating_keywords == RATING_KEYWORDS
+            and classification_config.rating_action_keywords == RATING_ACTION_KEYWORDS
+            and classification_config.industry_order == INDUSTRY_ORDER
+            and classification_config.exclude_keywords == EXCLUDE_KEYWORDS,
+            " ".join(f"{name}={size}" for name, size in classification_sizes().items()),
+        ),
     ]
     return checks
 
@@ -274,19 +286,19 @@ def build_shapes() -> list[dict]:
             "name": "INDUSTRY_TAXONOMY",
             "kind": "dict",
             "size": len(INDUSTRY_TAXONOMY),
-            "detail": f"l1_keywords={keyword_count} subcategories={subcategory_count}",
+            "detail": f"externalized=config/classification_rules.yaml l1_keywords={keyword_count} subcategories={subcategory_count}",
         },
-        {"name": "KEYWORD_WEIGHTS", "kind": "dict", "size": len(KEYWORD_WEIGHTS), "detail": "classification weight overrides"},
-        {"name": "TICKER_INDUSTRY", "kind": "dict", "size": len(TICKER_INDUSTRY), "detail": "ticker direct industry map"},
-        {"name": "RATING_KEYWORDS", "kind": "dict", "size": len(RATING_KEYWORDS), "detail": "rating normalization map"},
+        {"name": "KEYWORD_WEIGHTS", "kind": "dict", "size": len(KEYWORD_WEIGHTS), "detail": "externalized=config/classification_rules.yaml"},
+        {"name": "TICKER_INDUSTRY", "kind": "dict", "size": len(TICKER_INDUSTRY), "detail": "externalized=config/classification_rules.yaml"},
+        {"name": "RATING_KEYWORDS", "kind": "dict", "size": len(RATING_KEYWORDS), "detail": "externalized=config/classification_rules.yaml"},
         {
             "name": "RATING_ACTION_KEYWORDS",
             "kind": "dict",
             "size": len(RATING_ACTION_KEYWORDS),
-            "detail": "rating action normalization map",
+            "detail": "externalized=config/classification_rules.yaml",
         },
-        {"name": "INDUSTRY_ORDER", "kind": "list", "size": len(INDUSTRY_ORDER), "detail": "dashboard/report display order"},
-        {"name": "EXCLUDE_KEYWORDS", "kind": "set", "size": len(EXCLUDE_KEYWORDS), "detail": "classification exclusion phrases"},
+        {"name": "INDUSTRY_ORDER", "kind": "list", "size": len(INDUSTRY_ORDER), "detail": "externalized=config/classification_rules.yaml"},
+        {"name": "EXCLUDE_KEYWORDS", "kind": "set", "size": len(EXCLUDE_KEYWORDS), "detail": "externalized=config/classification_rules.yaml"},
     ]
 
 

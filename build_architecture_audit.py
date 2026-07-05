@@ -42,6 +42,15 @@ REFRESH_JSON = OUTPUT_DIR / "refresh" / "last_refresh.json"
 PHASE_FIELDS = ["phase", "area", "status", "metric", "value", "detail", "next_step"]
 SCRIPT_FIELDS = ["file", "kind", "lines", "top_level_functions", "imports_lib", "has_main_guard", "local_helper_defs"]
 CONFIG_FIELDS = ["name", "kind", "size", "line", "externalization_candidate", "target_file", "note"]
+CLASSIFICATION_RULE_TARGETS = {
+    "INDUSTRY_TAXONOMY": "industry_taxonomy",
+    "KEYWORD_WEIGHTS": "keyword_weights",
+    "TICKER_INDUSTRY": "ticker_industry",
+    "RATING_KEYWORDS": "rating_keywords",
+    "RATING_ACTION_KEYWORDS": "rating_action_keywords",
+    "INDUSTRY_ORDER": "industry_order",
+    "EXCLUDE_KEYWORDS": "exclude_keywords",
+}
 CONFIG_TARGET_FIELDS = [
     "migration_order",
     "target_file",
@@ -226,6 +235,12 @@ def inspect_config() -> list[dict]:
 def externalized_config_target(name: str, node: ast.AST) -> str:
     if name == "BROKER_ALIASES" and is_loader_attribute(node, "brokers_config", "broker_aliases"):
         return "config/brokers.yaml"
+    if name in CLASSIFICATION_RULE_TARGETS and is_name_attribute(
+        node,
+        "_classification_rules",
+        CLASSIFICATION_RULE_TARGETS[name],
+    ):
+        return "config/classification_rules.yaml"
     return ""
 
 
@@ -234,6 +249,12 @@ def is_loader_attribute(node: ast.AST, loader_name: str, attribute_name: str) ->
         return False
     value = node.value
     return isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == loader_name
+
+
+def is_name_attribute(node: ast.AST, object_name: str, attribute_name: str) -> bool:
+    if not isinstance(node, ast.Attribute) or node.attr != attribute_name:
+        return False
+    return isinstance(node.value, ast.Name) and node.value.id == object_name
 
 
 def literal_shape(node: ast.AST) -> tuple[str, int]:

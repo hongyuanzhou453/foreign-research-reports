@@ -14,11 +14,23 @@ from lib.paths import CONFIG_DIR
 
 
 BROKERS_CONFIG_PATH = CONFIG_DIR / "brokers.yaml"
+CLASSIFICATION_RULES_CONFIG_PATH = CONFIG_DIR / "classification_rules.yaml"
 
 
 @dataclass(frozen=True)
 class BrokerConfig:
     broker_aliases: dict[str, str]
+
+
+@dataclass(frozen=True)
+class ClassificationRulesConfig:
+    industry_taxonomy: dict[str, dict]
+    keyword_weights: dict[str, float]
+    ticker_industry: dict[str, str]
+    rating_keywords: dict[str, str]
+    rating_action_keywords: dict[str, str]
+    industry_order: list[str]
+    exclude_keywords: set[str]
 
 
 @lru_cache(maxsize=1)
@@ -36,6 +48,53 @@ def brokers_config(path: Path = BROKERS_CONFIG_PATH) -> BrokerConfig:
             raise ValueError(f"{path} broker_aliases contains an empty key")
         broker_aliases[key] = value
     return BrokerConfig(broker_aliases=broker_aliases)
+
+
+@lru_cache(maxsize=1)
+def classification_rules_config(path: Path = CLASSIFICATION_RULES_CONFIG_PATH) -> ClassificationRulesConfig:
+    payload = read_json_compatible_yaml(path)
+    return ClassificationRulesConfig(
+        industry_taxonomy=string_keyed_dict(payload, "industry_taxonomy", path),
+        keyword_weights=float_value_dict(payload, "keyword_weights", path),
+        ticker_industry=string_value_dict(payload, "ticker_industry", path),
+        rating_keywords=string_value_dict(payload, "rating_keywords", path),
+        rating_action_keywords=string_value_dict(payload, "rating_action_keywords", path),
+        industry_order=string_list(payload, "industry_order", path),
+        exclude_keywords=set(string_list(payload, "exclude_keywords", path)),
+    )
+
+
+def string_keyed_dict(payload: dict, key: str, path: Path) -> dict:
+    value = payload.get(key)
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} must contain a {key} object")
+    if not all(isinstance(item_key, str) for item_key in value):
+        raise ValueError(f"{path} {key} keys must be strings")
+    return value
+
+
+def string_value_dict(payload: dict, key: str, path: Path) -> dict[str, str]:
+    value = string_keyed_dict(payload, key, path)
+    if not all(isinstance(item_value, str) for item_value in value.values()):
+        raise ValueError(f"{path} {key} values must be strings")
+    return dict(value)
+
+
+def float_value_dict(payload: dict, key: str, path: Path) -> dict[str, float]:
+    value = string_keyed_dict(payload, key, path)
+    weights: dict[str, float] = {}
+    for item_key, item_value in value.items():
+        if not isinstance(item_value, int | float):
+            raise ValueError(f"{path} {key}.{item_key} must be numeric")
+        weights[item_key] = float(item_value)
+    return weights
+
+
+def string_list(payload: dict, key: str, path: Path) -> list[str]:
+    value = payload.get(key)
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise ValueError(f"{path} must contain a {key} string list")
+    return list(value)
 
 
 def read_json_compatible_yaml(path: Path) -> dict:
