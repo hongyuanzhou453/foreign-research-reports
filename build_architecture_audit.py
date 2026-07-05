@@ -405,6 +405,7 @@ def build_phases(
     refresh_externalized = refresh_dag_externalized()
     refresh_selective_controls = refresh_has_selective_controls()
     refresh_affected_controls = refresh_has_affected_controls()
+    refresh_stale_planning = refresh_has_stale_planning()
     refresh_metadata_rows = sum(1 for row in refresh_total if row.get("inputs") and row.get("redline_targets"))
     protected_changed = any(
         refresh.get(key) is True
@@ -439,6 +440,9 @@ def build_phases(
             "metric": "write_commands",
             "value": len(refresh_write),
             "detail": (
+                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step/affected/skip-fresh; metadata={refresh_metadata_rows}/{len(refresh_total)}."
+                if refresh_externalized and refresh_selective_controls and refresh_affected_controls and refresh_stale_planning
+                else
                 f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step/affected; metadata={refresh_metadata_rows}/{len(refresh_total)}."
                 if refresh_externalized and refresh_selective_controls and refresh_affected_controls
                 else f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step; metadata={refresh_metadata_rows}/{len(refresh_total)}."
@@ -448,7 +452,9 @@ def build_phases(
                 else f"total_declared_commands={len(refresh_total)}; orchestration is still list-based Python."
             ),
             "next_step": (
-                "Add stale-output planning so affected runs can skip commands whose outputs are already current."
+                "Tighten hidden dependency coverage before merging builder families."
+                if refresh_stale_planning
+                else "Add stale-output planning so affected runs can skip commands whose outputs are already current."
                 if refresh_affected_controls
                 else "Add command input/output metadata to support dependency-aware partial refresh."
                 if refresh_selective_controls
@@ -503,6 +509,14 @@ def refresh_has_affected_controls() -> bool:
     return bool(getattr(module, "REFRESH_AFFECTED_CONTROLS", False))
 
 
+def refresh_has_stale_planning() -> bool:
+    try:
+        module = importlib.import_module("refresh_research_library")
+    except Exception:
+        return False
+    return bool(getattr(module, "REFRESH_STALE_OUTPUT_PLANNING", False))
+
+
 def build_recommendations(
     phases: list[dict],
     scripts: list[dict],
@@ -522,6 +536,7 @@ def build_recommendations(
     refresh_externalized = refresh_dag_externalized()
     refresh_selective_controls = refresh_has_selective_controls()
     refresh_affected_controls = refresh_has_affected_controls()
+    refresh_stale_planning = refresh_has_stale_planning()
     builders = [row for row in scripts if row["kind"] == "builder"]
     rows = [
         {
@@ -539,9 +554,11 @@ def build_recommendations(
         {
             "priority": 2,
             "area": "orchestration",
-            "title": "Add stale-output planning",
+            "title": "Tighten refresh dependency coverage",
             "why": (
-                f"{len(write_commands)} write-mode commands support affected-path selectors."
+                f"{len(write_commands)} write-mode commands support stale-output planning via --skip-fresh."
+                if refresh_stale_planning
+                else f"{len(write_commands)} write-mode commands support affected-path selectors."
                 if refresh_affected_controls
                 else f"{len(write_commands)} write-mode commands support group/from-step selectors."
                 if refresh_selective_controls
@@ -550,7 +567,9 @@ def build_recommendations(
                 else f"{len(write_commands)} write-mode commands are currently ordered as Python lists."
             ),
             "recommended_next_step": (
-                "Compare command inputs/outputs by mtime or fingerprint before running affected suffixes."
+                "Make implicit generated-artifact dependencies explicit before script consolidation."
+                if refresh_stale_planning
+                else "Compare command inputs/outputs by mtime or fingerprint before running affected suffixes."
                 if refresh_affected_controls
                 else "Annotate manifest commands with inputs, outputs, and redline targets."
                 if refresh_selective_controls

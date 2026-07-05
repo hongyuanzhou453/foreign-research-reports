@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import subprocess
 import sys
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -30,6 +31,7 @@ POST_SUMMARY_MD = REFRESH_DIR / "post_summary_commands.md"
 REFRESH_WORKFLOW_EXTERNALIZED = True
 REFRESH_SELECTIVE_CONTROLS = True
 REFRESH_AFFECTED_CONTROLS = True
+REFRESH_STALE_OUTPUT_PLANNING = True
 WORKFLOW_GROUPS = ("dry_run", "write", "post_summary", "final_consistency")
 PROTECTED_FILES = [
     BASE_DIR / "config.py",
@@ -80,6 +82,11 @@ def parse_args() -> argparse.Namespace:
         metavar="GIT_REF",
         help="Use git diff --name-only GIT_REF as affected paths and start at the first matching command.",
     )
+    parser.add_argument(
+        "--skip-fresh",
+        action="store_true",
+        help="Skip leading selected commands whose declared outputs are newer than their declared inputs.",
+    )
     args = parser.parse_args()
     group = selected_group(args)
     if args.group and group != "dry_run" and not args.write:
@@ -106,7 +113,18 @@ def main() -> None:
         )
     except ValueError as exc:
         raise SystemExit(f"error: {exc}") from None
-    run_default_followups = args.write and args.group is None and args.from_step is None and not affected_selector_requested
+    stale_plan = build_stale_plan(commands)
+    stale_skipped_command_labels: list[str] = []
+    if args.skip_fresh:
+        commands, stale_skipped_command_labels, stale_plan = select_stale_commands(commands, stale_plan)
+        skipped_command_labels = skipped_command_labels + stale_skipped_command_labels
+    run_default_followups = (
+        args.write
+        and args.group is None
+        and args.from_step is None
+        and not affected_selector_requested
+        and not args.skip_fresh
+    )
     started_at = datetime.now().isoformat(timespec="seconds")
     before = snapshot_state()
     results = []
@@ -124,6 +142,9 @@ def main() -> None:
                 selection_mode,
                 affected_paths,
                 args.changed_since,
+                args.skip_fresh,
+                stale_plan,
+                stale_skipped_command_labels,
                 available_command_count,
                 skipped_command_labels,
                 run_default_followups,
@@ -148,6 +169,9 @@ def main() -> None:
         selection_mode,
         affected_paths,
         args.changed_since,
+        args.skip_fresh,
+        stale_plan,
+        stale_skipped_command_labels,
         available_command_count,
         skipped_command_labels,
         run_default_followups,
@@ -246,6 +270,114 @@ def first_affected_command_index(commands: list[dict], affected_paths: list[str]
         if any(workflow_path_matches(metadata_path, affected_path) for metadata_path in metadata_paths for affected_path in affected_paths):
             return index
     return None
+
+
+def build_stale_plan(commands: list[dict]) -> list[dict]:
+    return [stale_plan_row(command) for command in commands]
+
+
+def select_stale_commands(commands: list[dict], stale_plan: list[dict] | None = None) -> tuple[list[dict], list[str], list[dict]]:
+    plan = stale_plan or build_stale_plan(commands)
+    selected: list[dict] = []
+    skipped: list[str] = []
+    force_downstream = False
+    planned_rows: list[dict] = []
+    for command, row in zip(commands, plan, strict=True):
+        row = dict(row)
+        if row["status"] == "fresh" and not force_downstream:
+            row["action"] = "skip_fresh"
+            skipped.append(str(command["label"]))
+        else:
+            row["action"] = "run"
+            if force_downstream and row["status"] == "fresh":
+                row["reason"] = "upstream_scheduled"
+            selected.append(command)
+            if row["status"] in {"stale", "missing_output", "missing_input"}:
+                force_downstream = True
+        planned_rows.append(row)
+    return selected, skipped, planned_rows
+
+
+def stale_plan_row(command: dict) -> dict:
+    input_paths = resolve_workflow_paths(command.get("inputs", []))
+    output_paths = resolve_workflow_paths(command.get("outputs", []))
+    input_stats = [workflow_path_stat(path) for path in input_paths]
+    output_stats = [workflow_path_stat(path) for path in output_paths]
+    missing_inputs = [stat["path"] for stat in input_stats if not stat["exists"]]
+    missing_outputs = [stat["path"] for stat in output_stats if not stat["exists"]]
+    existing_input_mtimes = [stat["newest_mtime_ns"] for stat in input_stats if stat["newest_mtime_ns"] is not None]
+    existing_output_mtimes = [stat["oldest_mtime_ns"] for stat in output_stats if stat["oldest_mtime_ns"] is not None]
+    newest_input = max(existing_input_mtimes) if existing_input_mtimes else None
+    oldest_output = min(existing_output_mtimes) if existing_output_mtimes else None
+    status = "fresh"
+    reason = "outputs_current"
+    if not output_paths:
+        status = "no_outputs"
+        reason = "no_declared_outputs"
+    elif missing_inputs:
+        status = "missing_input"
+        reason = "missing_declared_inputs"
+    elif missing_outputs:
+        status = "missing_output"
+        reason = "missing_declared_outputs"
+    elif newest_input is not None and oldest_output is not None and newest_input > oldest_output:
+        status = "stale"
+        reason = "newer_declared_input"
+    return {
+        "label": str(command.get("label", "")),
+        "status": status,
+        "reason": reason,
+        "action": "run",
+        "input_count": len(input_paths),
+        "output_count": len(output_paths),
+        "missing_inputs": missing_inputs,
+        "missing_outputs": missing_outputs,
+        "newest_input_mtime_ns": newest_input,
+        "oldest_output_mtime_ns": oldest_output,
+    }
+
+
+def resolve_workflow_paths(values: list[str]) -> list[Path]:
+    paths: list[Path] = []
+    for value in values:
+        text = normalize_workflow_path(str(value))
+        if not text:
+            continue
+        if text == "{python_files}":
+            paths.extend(BASE_DIR / normalize_workflow_path(path) for path in PYTHON_FILES)
+            continue
+        path = Path(text)
+        paths.append(path if path.is_absolute() else BASE_DIR / path)
+    return paths
+
+
+def workflow_path_stat(path: Path) -> dict:
+    if not path.exists():
+        return {"path": relative_path(path), "exists": False, "newest_mtime_ns": None, "oldest_mtime_ns": None}
+    mtimes = workflow_path_mtimes(path)
+    return {
+        "path": relative_path(path),
+        "exists": True,
+        "newest_mtime_ns": max(mtimes) if mtimes else path.stat().st_mtime_ns,
+        "oldest_mtime_ns": min(mtimes) if mtimes else path.stat().st_mtime_ns,
+    }
+
+
+def workflow_path_mtimes(path: Path) -> list[int]:
+    if path.is_file():
+        return [path.stat().st_mtime_ns]
+    if path.is_dir():
+        mtimes: list[int] = []
+        for child in path.rglob("*"):
+            if child.name == ".DS_Store" or child.name.startswith("._"):
+                continue
+            try:
+                if child.is_file():
+                    mtimes.append(child.stat().st_mtime_ns)
+            except OSError:
+                continue
+        return mtimes or [path.stat().st_mtime_ns]
+    return [path.stat().st_mtime_ns]
 
 
 def workflow_path_matches(metadata_path: str, affected_path: str) -> bool:
@@ -438,6 +570,9 @@ def build_summary(
     selection_mode: str,
     affected_paths: list[str],
     changed_since: str | None,
+    skip_fresh: bool,
+    stale_plan: list[dict],
+    stale_skipped_command_labels: list[str],
     available_command_count: int,
     skipped_command_labels: list[str],
     include_followup_commands: bool,
@@ -449,6 +584,8 @@ def build_summary(
     command_count = len(results)
     command_ok_rows = sum(1 for result in results if result.get("returncode") == 0)
     command_fail_rows = command_count - command_ok_rows
+    stale_status_counts = Counter(row.get("status", "") for row in stale_plan)
+    stale_action_counts = Counter(row.get("action", "") for row in stale_plan)
     post_commands = post_summary_commands() if include_followup_commands else []
     final_commands = final_consistency_commands() if include_followup_commands else []
     return {
@@ -462,6 +599,14 @@ def build_summary(
         "selection_mode": selection_mode,
         "affected_paths": affected_paths,
         "changed_since": changed_since or "",
+        "skip_fresh": skip_fresh,
+        "stale_plan_count": len(stale_plan),
+        "stale_status_counts": dict(stale_status_counts),
+        "stale_action_counts": dict(stale_action_counts),
+        "stale_skipped_command_count": len(stale_skipped_command_labels),
+        "stale_skipped_command_labels": stale_skipped_command_labels,
+        "summary_written": bool(write_mode and command_count),
+        "summary_file": relative_path(SUMMARY_JSON) if write_mode and command_count else "",
         "available_command_count": available_command_count,
         "skipped_command_count": len(skipped_command_labels),
         "skipped_command_labels": skipped_command_labels,
@@ -481,6 +626,7 @@ def build_summary(
         "metadata_count_changed": before.get("metadata_counts") != after.get("metadata_counts"),
         "protected_file_changed": before.get("protected_files") != after.get("protected_files"),
         "commands": results,
+        "stale_plan": stale_plan,
         "no_write_targets": [
             "2025年/",
             "2026年/",
@@ -559,6 +705,9 @@ def write_summary(summary: dict) -> None:
         f"- selection_mode: {summary.get('selection_mode', '')}",
         f"- changed_since: {summary.get('changed_since', '')}",
         f"- affected_paths: {len(summary.get('affected_paths', [])):,}",
+        f"- skip_fresh: {summary.get('skip_fresh', False)}",
+        f"- stale_skipped_commands: {summary.get('stale_skipped_command_count', 0):,}",
+        f"- summary_written: {summary.get('summary_written', False)}",
         f"- skipped_commands: {summary.get('skipped_command_count', 0):,}/{summary.get('available_command_count', summary.get('command_count', 0)):,}",
         f"- commands: {summary.get('command_ok_rows', 0):,}/{summary.get('command_count', len(summary.get('commands', []))):,} ok / {summary.get('command_fail_rows', 0):,} fail",
         f"- post_summary_commands: {summary.get('post_summary_command_count', 0):,}",
@@ -599,6 +748,18 @@ def write_summary(summary: dict) -> None:
     )
     for result in summary["commands"]:
         lines.append(f"| {result['label']} | {result['returncode']} |")
+    if summary.get("stale_plan"):
+        lines.extend(
+            [
+                "",
+                "## Stale Plan",
+                "",
+                "| Step | Status | Action | Reason |",
+                "|---|---|---|---|",
+            ]
+        )
+        for row in summary["stale_plan"]:
+            lines.append(f"| {row['label']} | {row['status']} | {row['action']} | {row['reason']} |")
     SUMMARY_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -616,6 +777,8 @@ def print_summary(summary: dict) -> None:
         f"selection={summary.get('selection_mode', '')} "
         f"from_step={summary.get('from_step', '')} "
         f"affected={len(summary.get('affected_paths', []))} "
+        f"skip_fresh={summary.get('skip_fresh', False)} "
+        f"stale_skipped={summary.get('stale_skipped_command_count', 0)} "
         f"skipped={summary.get('skipped_command_count', 0)} "
         f"commands={summary.get('command_count', len(summary['commands']))} "
         f"command_fail={summary.get('command_fail_rows', 0)} "
@@ -626,8 +789,8 @@ def print_summary(summary: dict) -> None:
         f"metadata_count_changed={summary['metadata_count_changed']} "
         f"protected_file_changed={summary['protected_file_changed']}"
     )
-    if summary["write_mode"]:
-        print(f"summary={SUMMARY_JSON}")
+    if summary.get("summary_file"):
+        print(f"summary={BASE_DIR / summary['summary_file']}")
 
 
 if __name__ == "__main__":

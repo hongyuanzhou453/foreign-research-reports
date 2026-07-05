@@ -30,7 +30,13 @@ from config import (
 from lib.config_loader import brokers_config, classification_rules_config, entities_config, refresh_workflow_config
 from lib.io_utils import write_csv, write_json
 from lib.paths import OUTPUT_DIR
-from refresh_research_library import first_affected_command_index, workflow_commands
+from refresh_research_library import (
+    REFRESH_STALE_OUTPUT_PLANNING,
+    build_stale_plan,
+    first_affected_command_index,
+    select_stale_commands,
+    workflow_commands,
+)
 
 
 OUTPUT_SUBDIR = OUTPUT_DIR / "config_contracts"
@@ -51,7 +57,7 @@ EXPECTED_REFRESH_SELECTOR_ANCHORS = {
     "write": ["architecture_audit", "dashboard_pass_3"],
     "final_consistency": ["static_view_validation_after_post_summary"],
 }
-EXPECTED_REFRESH_OUTPUT_ROWS = 45
+EXPECTED_REFRESH_OUTPUT_ROWS = 46
 
 CHECK_FIELDS = ["name", "status", "detail"]
 SHAPE_FIELDS = ["name", "kind", "size", "detail"]
@@ -327,8 +333,52 @@ def build_checks() -> list[dict]:
             refresh_workflow_affected_selectors(),
             "config/entities.yaml->config_contracts_dry_run build_architecture_audit.py->py_compile validate_static_views.py->static_view_validation_after_post_summary",
         ),
+        check(
+            "refresh_workflow_stale_planning",
+            refresh_workflow_stale_planning(),
+            "fresh_same_file skipped; missing_output runs; downstream fresh forced after stale",
+        ),
     ]
     return checks
+
+
+def refresh_workflow_stale_planning() -> bool:
+    decisions = Path("output/review_packets/review_decisions_template.csv")
+    write_commands = workflow_commands("write", decisions)
+    p2_rule_plan = next((command for command in write_commands if command["label"] == "p2_rule_plan"), None)
+    synthetic = [
+        {
+            "label": "fresh_same_file",
+            "inputs": ["config/refresh_workflow.yaml"],
+            "outputs": ["config/refresh_workflow.yaml"],
+        },
+        {
+            "label": "missing_output",
+            "inputs": ["config/refresh_workflow.yaml"],
+            "outputs": ["output/__missing_stale_contract__/"],
+        },
+        {
+            "label": "fresh_after_missing",
+            "inputs": ["config/refresh_workflow.yaml"],
+            "outputs": ["config/refresh_workflow.yaml"],
+        },
+    ]
+    plan = build_stale_plan(synthetic)
+    selected, skipped, planned = select_stale_commands(synthetic, plan)
+    return (
+        REFRESH_STALE_OUTPUT_PLANNING
+        and p2_rule_plan is not None
+        and "output/p2_rule_plan/" in p2_rule_plan["outputs"]
+        and [command["label"] for command in selected] == ["missing_output", "fresh_after_missing"]
+        and skipped == ["fresh_same_file"]
+        and planned[0]["status"] == "fresh"
+        and planned[0]["action"] == "skip_fresh"
+        and planned[1]["status"] == "missing_output"
+        and planned[1]["action"] == "run"
+        and planned[2]["status"] == "fresh"
+        and planned[2]["action"] == "run"
+        and planned[2]["reason"] == "upstream_scheduled"
+    )
 
 
 def refresh_workflow_affected_selectors() -> bool:

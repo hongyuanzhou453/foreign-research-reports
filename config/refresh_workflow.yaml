@@ -1514,7 +1514,9 @@
           "output/2025_report_meta.jsonl",
           "output/2026_report_meta.jsonl"
         ],
-        "outputs": [],
+        "outputs": [
+          "output/p2_rule_plan/"
+        ],
         "redline_targets": [
           "2025年/",
           "2026年/",
