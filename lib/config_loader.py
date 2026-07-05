@@ -15,6 +15,7 @@ from lib.paths import CONFIG_DIR
 
 BROKERS_CONFIG_PATH = CONFIG_DIR / "brokers.yaml"
 CLASSIFICATION_RULES_CONFIG_PATH = CONFIG_DIR / "classification_rules.yaml"
+ENTITIES_CONFIG_PATH = CONFIG_DIR / "entities.yaml"
 
 
 @dataclass(frozen=True)
@@ -31,6 +32,17 @@ class ClassificationRulesConfig:
     rating_action_keywords: dict[str, str]
     industry_order: list[str]
     exclude_keywords: set[str]
+
+
+@dataclass(frozen=True)
+class EntitiesConfig:
+    known_companies: dict[str, str]
+    company_noise_prefixes: set[str]
+    ambiguous_text_tickers: set[str]
+    non_company_tickers: set[str]
+    generic_ticker_context_patterns: list[str]
+    ticker_company_aliases: dict[str, str]
+    company_alias_canonical: dict[str, str]
 
 
 @lru_cache(maxsize=1)
@@ -61,6 +73,20 @@ def classification_rules_config(path: Path = CLASSIFICATION_RULES_CONFIG_PATH) -
         rating_action_keywords=string_value_dict(payload, "rating_action_keywords", path),
         industry_order=string_list(payload, "industry_order", path),
         exclude_keywords=set(string_list(payload, "exclude_keywords", path)),
+    )
+
+
+@lru_cache(maxsize=1)
+def entities_config(path: Path = ENTITIES_CONFIG_PATH) -> EntitiesConfig:
+    payload = read_json_compatible_yaml(path)
+    return EntitiesConfig(
+        known_companies=string_value_dict(payload, "known_companies", path),
+        company_noise_prefixes=set(string_list(payload, "company_noise_prefixes", path)),
+        ambiguous_text_tickers=set(string_list(payload, "ambiguous_text_tickers", path)),
+        non_company_tickers=set(string_list(payload, "non_company_tickers", path)),
+        generic_ticker_context_patterns=string_list(payload, "generic_ticker_context_patterns", path),
+        ticker_company_aliases=string_value_dict(payload, "ticker_company_aliases", path),
+        company_alias_canonical=string_value_dict(payload, "company_alias_canonical", path),
     )
 
 

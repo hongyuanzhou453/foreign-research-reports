@@ -51,6 +51,15 @@ CLASSIFICATION_RULE_TARGETS = {
     "INDUSTRY_ORDER": "industry_order",
     "EXCLUDE_KEYWORDS": "exclude_keywords",
 }
+ENTITY_TARGETS = {
+    "KNOWN_COMPANIES": "known_companies",
+    "COMPANY_NOISE_PREFIXES": "company_noise_prefixes",
+    "AMBIGUOUS_TEXT_TICKERS": "ambiguous_text_tickers",
+    "NON_COMPANY_TICKERS": "non_company_tickers",
+    "GENERIC_TICKER_CONTEXT_PATTERNS": "generic_ticker_context_patterns",
+    "TICKER_COMPANY_ALIASES": "ticker_company_aliases",
+    "COMPANY_ALIAS_CANONICAL": "company_alias_canonical",
+}
 CONFIG_TARGET_FIELDS = [
     "migration_order",
     "target_file",
@@ -241,6 +250,12 @@ def externalized_config_target(name: str, node: ast.AST) -> str:
         CLASSIFICATION_RULE_TARGETS[name],
     ):
         return "config/classification_rules.yaml"
+    if name in ENTITY_TARGETS and is_name_attribute(
+        node,
+        "_entities",
+        ENTITY_TARGETS[name],
+    ):
+        return "config/entities.yaml"
     return ""
 
 

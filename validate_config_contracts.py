@@ -11,16 +11,23 @@ from pathlib import Path
 
 from classify_reports import BROKER_PATTERNS_SORTED, parse_filename
 from config import (
+    AMBIGUOUS_TEXT_TICKERS,
     BROKER_ALIASES,
+    COMPANY_ALIAS_CANONICAL,
+    COMPANY_NOISE_PREFIXES,
     EXCLUDE_KEYWORDS,
+    GENERIC_TICKER_CONTEXT_PATTERNS,
     INDUSTRY_ORDER,
     INDUSTRY_TAXONOMY,
     KEYWORD_WEIGHTS,
+    KNOWN_COMPANIES,
+    NON_COMPANY_TICKERS,
     RATING_ACTION_KEYWORDS,
     RATING_KEYWORDS,
+    TICKER_COMPANY_ALIASES,
     TICKER_INDUSTRY,
 )
-from lib.config_loader import brokers_config, classification_rules_config
+from lib.config_loader import brokers_config, classification_rules_config, entities_config
 from lib.io_utils import write_csv, write_json
 from lib.paths import OUTPUT_DIR
 
@@ -190,6 +197,9 @@ def main() -> None:
         "no_write_targets": [
             "2025年/",
             "2026年/",
+            "config/brokers.yaml",
+            "config/classification_rules.yaml",
+            "config/entities.yaml",
             "output/2025_report_meta.jsonl",
             "output/2026_report_meta.jsonl",
             "整理后/",
@@ -221,6 +231,7 @@ def main() -> None:
 def build_checks() -> list[dict]:
     broker_config = brokers_config()
     classification_config = classification_rules_config()
+    entity_config = entities_config()
     loaded_aliases = broker_config.broker_aliases
     expected_patterns = sorted(BROKER_ALIASES.keys(), key=len, reverse=True)
     checks = [
@@ -260,8 +271,31 @@ def build_checks() -> list[dict]:
             and classification_config.exclude_keywords == EXCLUDE_KEYWORDS,
             " ".join(f"{name}={size}" for name, size in classification_sizes().items()),
         ),
+        check(
+            "entities_runtime_match",
+            entity_config.known_companies == KNOWN_COMPANIES
+            and entity_config.company_noise_prefixes == COMPANY_NOISE_PREFIXES
+            and entity_config.ambiguous_text_tickers == AMBIGUOUS_TEXT_TICKERS
+            and entity_config.non_company_tickers == NON_COMPANY_TICKERS
+            and entity_config.generic_ticker_context_patterns == GENERIC_TICKER_CONTEXT_PATTERNS
+            and entity_config.ticker_company_aliases == TICKER_COMPANY_ALIASES
+            and entity_config.company_alias_canonical == COMPANY_ALIAS_CANONICAL,
+            " ".join(f"{name}={size}" for name, size in entity_sizes().items()),
+        ),
     ]
     return checks
+
+
+def entity_sizes() -> dict[str, int]:
+    return {
+        "KNOWN_COMPANIES": len(KNOWN_COMPANIES),
+        "COMPANY_NOISE_PREFIXES": len(COMPANY_NOISE_PREFIXES),
+        "AMBIGUOUS_TEXT_TICKERS": len(AMBIGUOUS_TEXT_TICKERS),
+        "NON_COMPANY_TICKERS": len(NON_COMPANY_TICKERS),
+        "GENERIC_TICKER_CONTEXT_PATTERNS": len(GENERIC_TICKER_CONTEXT_PATTERNS),
+        "TICKER_COMPANY_ALIASES": len(TICKER_COMPANY_ALIASES),
+        "COMPANY_ALIAS_CANONICAL": len(COMPANY_ALIAS_CANONICAL),
+    }
 
 
 def classification_sizes() -> dict[str, int]:
@@ -299,6 +333,18 @@ def build_shapes() -> list[dict]:
         },
         {"name": "INDUSTRY_ORDER", "kind": "list", "size": len(INDUSTRY_ORDER), "detail": "externalized=config/classification_rules.yaml"},
         {"name": "EXCLUDE_KEYWORDS", "kind": "set", "size": len(EXCLUDE_KEYWORDS), "detail": "externalized=config/classification_rules.yaml"},
+        {"name": "KNOWN_COMPANIES", "kind": "dict", "size": len(KNOWN_COMPANIES), "detail": "externalized=config/entities.yaml"},
+        {"name": "COMPANY_NOISE_PREFIXES", "kind": "set", "size": len(COMPANY_NOISE_PREFIXES), "detail": "externalized=config/entities.yaml"},
+        {"name": "AMBIGUOUS_TEXT_TICKERS", "kind": "set", "size": len(AMBIGUOUS_TEXT_TICKERS), "detail": "externalized=config/entities.yaml"},
+        {"name": "NON_COMPANY_TICKERS", "kind": "set", "size": len(NON_COMPANY_TICKERS), "detail": "externalized=config/entities.yaml"},
+        {
+            "name": "GENERIC_TICKER_CONTEXT_PATTERNS",
+            "kind": "list",
+            "size": len(GENERIC_TICKER_CONTEXT_PATTERNS),
+            "detail": "externalized=config/entities.yaml",
+        },
+        {"name": "TICKER_COMPANY_ALIASES", "kind": "dict", "size": len(TICKER_COMPANY_ALIASES), "detail": "externalized=config/entities.yaml"},
+        {"name": "COMPANY_ALIAS_CANONICAL", "kind": "dict", "size": len(COMPANY_ALIAS_CANONICAL), "detail": "externalized=config/entities.yaml"},
     ]
 
 
