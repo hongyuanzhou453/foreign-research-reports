@@ -28,6 +28,8 @@ SUMMARY_MD = REFRESH_DIR / "last_refresh.md"
 POST_SUMMARY_JSON = REFRESH_DIR / "post_summary_commands.json"
 POST_SUMMARY_MD = REFRESH_DIR / "post_summary_commands.md"
 REFRESH_WORKFLOW_EXTERNALIZED = True
+REFRESH_SELECTIVE_CONTROLS = True
+WORKFLOW_GROUPS = ("dry_run", "write", "post_summary", "final_consistency")
 PROTECTED_FILES = [
     BASE_DIR / "config.py",
     BASE_DIR / "config" / "brokers.yaml",
@@ -56,31 +58,78 @@ def parse_args() -> argparse.Namespace:
         default=OUTPUT_DIR / "review_packets" / "review_decisions_template.csv",
         help="Review decisions CSV to use for import planning.",
     )
-    return parser.parse_args()
+    parser.add_argument(
+        "--group",
+        choices=WORKFLOW_GROUPS,
+        help="Run one manifest group only. Defaults to dry_run, or write when --write is set.",
+    )
+    parser.add_argument(
+        "--from-step",
+        help="Start at this command label within the selected group, useful for safe resume after a failed step.",
+    )
+    args = parser.parse_args()
+    group = selected_group(args)
+    if args.group and group != "dry_run" and not args.write:
+        parser.error("--group write/post_summary/final_consistency requires --write because those groups refresh output/")
+    if args.group == "dry_run" and args.write:
+        parser.error("--write cannot be combined with --group dry_run")
+    return args
 
 
 def main() -> None:
     args = parse_args()
+    group_name = selected_group(args)
+    try:
+        commands, skipped_command_labels, available_command_count = select_workflow_commands(group_name, args.decisions, args.from_step)
+    except ValueError as exc:
+        raise SystemExit(f"error: {exc}") from None
+    run_default_followups = args.write and args.group is None and args.from_step is None
     started_at = datetime.now().isoformat(timespec="seconds")
     before = snapshot_state()
-    commands = write_commands(args.decisions) if args.write else dry_run_commands(args.decisions)
     results = []
 
     for item in commands:
         result = run_command(item["label"], item["cmd"])
         results.append(result)
         if result["returncode"] != 0:
-            summary = build_summary(started_at, args.write, args.decisions, before, snapshot_state(), results, "failed")
+            summary = build_summary(
+                started_at,
+                args.write,
+                args.decisions,
+                group_name,
+                args.from_step,
+                available_command_count,
+                skipped_command_labels,
+                run_default_followups,
+                before,
+                snapshot_state(),
+                results,
+                "failed",
+            )
             if args.write:
                 write_summary(summary)
             print_summary(summary)
             raise SystemExit(result["returncode"])
 
     after = snapshot_state()
-    status = "written" if args.write else "dry_run_ok"
-    summary = build_summary(started_at, args.write, args.decisions, before, after, results, status)
+    status = refresh_status(args.write, group_name, args.from_step)
+    summary = build_summary(
+        started_at,
+        args.write,
+        args.decisions,
+        group_name,
+        args.from_step,
+        available_command_count,
+        skipped_command_labels,
+        run_default_followups,
+        before,
+        after,
+        results,
+        status,
+    )
     if args.write:
         write_summary(summary)
+    if run_default_followups:
         post_results = []
         for item in post_summary_commands():
             result = run_command(item["label"], item["cmd"])
@@ -95,6 +144,32 @@ def main() -> None:
             if result["returncode"] != 0:
                 raise SystemExit(result["returncode"])
     print_summary(summary)
+
+
+def selected_group(args: argparse.Namespace) -> str:
+    if args.group:
+        return args.group
+    return "write" if args.write else "dry_run"
+
+
+def select_workflow_commands(group_name: str, decisions: Path, from_step: str | None) -> tuple[list[dict], list[str], int]:
+    commands = workflow_commands(group_name, decisions)
+    if not from_step:
+        return commands, [], len(commands)
+
+    for index, item in enumerate(commands):
+        if item["label"] == from_step:
+            return commands[index:], [command["label"] for command in commands[:index]], len(commands)
+    labels = ", ".join(command["label"] for command in commands)
+    raise ValueError(f"Unknown --from-step for group {group_name}: {from_step}. Available labels: {labels}")
+
+
+def refresh_status(write_mode: bool, group_name: str, from_step: str | None) -> str:
+    if group_name == "dry_run":
+        return "partial_dry_run_ok" if from_step else "dry_run_ok"
+    if group_name == "write" and not from_step:
+        return "written"
+    return "partial_written" if write_mode else "partial_dry_run_ok"
 
 
 
@@ -145,6 +220,7 @@ def expand_command_template(cmd_template: object, python_files: list[str], decis
         else:
             expanded.append(str(part))
     return expanded
+
 
 def run_command(label: str, cmd: list[str]) -> dict:
     print(f"== {label}: {' '.join(cmd)}")
@@ -235,6 +311,11 @@ def build_summary(
     started_at: str,
     write_mode: bool,
     decisions: Path,
+    selected_command_group: str,
+    from_step: str | None,
+    available_command_count: int,
+    skipped_command_labels: list[str],
+    include_followup_commands: bool,
     before: dict,
     after: dict,
     results: list[dict],
@@ -243,14 +324,19 @@ def build_summary(
     command_count = len(results)
     command_ok_rows = sum(1 for result in results if result.get("returncode") == 0)
     command_fail_rows = command_count - command_ok_rows
-    post_commands = post_summary_commands() if write_mode else []
-    final_commands = final_consistency_commands() if write_mode else []
+    post_commands = post_summary_commands() if include_followup_commands else []
+    final_commands = final_consistency_commands() if include_followup_commands else []
     return {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "started_at": started_at,
         "status": status,
         "write_mode": write_mode,
         "decisions_file": str(decisions),
+        "selected_command_group": selected_command_group,
+        "from_step": from_step or "",
+        "available_command_count": available_command_count,
+        "skipped_command_count": len(skipped_command_labels),
+        "skipped_command_labels": skipped_command_labels,
         "command_count": command_count,
         "command_ok_rows": command_ok_rows,
         "command_fail_rows": command_fail_rows,
@@ -340,6 +426,9 @@ def write_summary(summary: dict) -> None:
         f"- status: {summary['status']}",
         f"- write_mode: {summary['write_mode']}",
         f"- decisions_file: {summary['decisions_file']}",
+        f"- selected_command_group: {summary.get('selected_command_group', '')}",
+        f"- from_step: {summary.get('from_step', '')}",
+        f"- skipped_commands: {summary.get('skipped_command_count', 0):,}/{summary.get('available_command_count', summary.get('command_count', 0)):,}",
         f"- commands: {summary.get('command_ok_rows', 0):,}/{summary.get('command_count', len(summary.get('commands', []))):,} ok / {summary.get('command_fail_rows', 0):,} fail",
         f"- post_summary_commands: {summary.get('post_summary_command_count', 0):,}",
         f"- post_summary_commands_file: {summary.get('post_summary_commands_file', '')}",
@@ -392,6 +481,9 @@ def print_summary(summary: dict) -> None:
         "refresh="
         f"status={summary['status']} "
         f"write={summary['write_mode']} "
+        f"group={summary.get('selected_command_group', '')} "
+        f"from_step={summary.get('from_step', '')} "
+        f"skipped={summary.get('skipped_command_count', 0)} "
         f"commands={summary.get('command_count', len(summary['commands']))} "
         f"command_fail={summary.get('command_fail_rows', 0)} "
         f"post_summary_commands={summary.get('post_summary_command_count', 0)} "

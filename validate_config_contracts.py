@@ -45,6 +45,11 @@ EXPECTED_REFRESH_GROUP_COUNTS = {
     "post_summary": 7,
     "final_consistency": 3,
 }
+EXPECTED_REFRESH_SELECTOR_ANCHORS = {
+    "dry_run": ["architecture_audit_dry_run", "static_view_validation_dry_run"],
+    "write": ["architecture_audit", "dashboard_pass_3"],
+    "final_consistency": ["static_view_validation_after_post_summary"],
+}
 
 CHECK_FIELDS = ["name", "status", "detail"]
 SHAPE_FIELDS = ["name", "kind", "size", "detail"]
@@ -305,8 +310,21 @@ def build_checks() -> list[dict]:
             refresh_workflow_templates_valid(refresh_config.command_groups),
             f"python_files={len(refresh_config.python_files)} commands={sum(len(rows) for rows in refresh_config.command_groups.values())}",
         ),
+        check(
+            "refresh_workflow_selector_anchors",
+            refresh_workflow_selector_anchors_present(refresh_config.command_groups),
+            " ".join(f"{group}={','.join(labels)}" for group, labels in EXPECTED_REFRESH_SELECTOR_ANCHORS.items()),
+        ),
     ]
     return checks
+
+
+def refresh_workflow_selector_anchors_present(command_groups: dict[str, list[dict[str, object]]]) -> bool:
+    for group, required_labels in EXPECTED_REFRESH_SELECTOR_ANCHORS.items():
+        labels = {str(command.get("label", "")) for command in command_groups.get(group, [])}
+        if not all(label in labels for label in required_labels):
+            return False
+    return True
 
 
 def refresh_workflow_templates_valid(command_groups: dict[str, list[dict[str, object]]]) -> bool:
