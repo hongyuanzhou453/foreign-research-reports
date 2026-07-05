@@ -16,6 +16,7 @@ from lib.paths import CONFIG_DIR
 BROKERS_CONFIG_PATH = CONFIG_DIR / "brokers.yaml"
 CLASSIFICATION_RULES_CONFIG_PATH = CONFIG_DIR / "classification_rules.yaml"
 ENTITIES_CONFIG_PATH = CONFIG_DIR / "entities.yaml"
+REFRESH_WORKFLOW_CONFIG_PATH = CONFIG_DIR / "refresh_workflow.yaml"
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,12 @@ class EntitiesConfig:
     generic_ticker_context_patterns: list[str]
     ticker_company_aliases: dict[str, str]
     company_alias_canonical: dict[str, str]
+
+
+@dataclass(frozen=True)
+class RefreshWorkflowConfig:
+    python_files: list[str]
+    command_groups: dict[str, list[dict[str, object]]]
 
 
 @lru_cache(maxsize=1)
@@ -88,6 +95,42 @@ def entities_config(path: Path = ENTITIES_CONFIG_PATH) -> EntitiesConfig:
         ticker_company_aliases=string_value_dict(payload, "ticker_company_aliases", path),
         company_alias_canonical=string_value_dict(payload, "company_alias_canonical", path),
     )
+
+
+@lru_cache(maxsize=1)
+def refresh_workflow_config(path: Path = REFRESH_WORKFLOW_CONFIG_PATH) -> RefreshWorkflowConfig:
+    payload = read_json_compatible_yaml(path)
+    return RefreshWorkflowConfig(
+        python_files=string_list(payload, "python_files", path),
+        command_groups=command_groups(payload, "command_groups", path),
+    )
+
+
+def command_groups(payload: dict, key: str, path: Path) -> dict[str, list[dict[str, object]]]:
+    value = payload.get(key)
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} must contain a {key} object")
+
+    groups: dict[str, list[dict[str, object]]] = {}
+    for group_name, commands in value.items():
+        if not isinstance(group_name, str) or not group_name:
+            raise ValueError(f"{path} {key} group names must be non-empty strings")
+        if not isinstance(commands, list):
+            raise ValueError(f"{path} {key}.{group_name} must be a list")
+        groups[group_name] = [command_template(command, f"{key}.{group_name}[{index}]", path) for index, command in enumerate(commands)]
+    return groups
+
+
+def command_template(value: object, location: str, path: Path) -> dict[str, object]:
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} {location} must be an object")
+    label = value.get("label")
+    cmd = value.get("cmd")
+    if not isinstance(label, str) or not label:
+        raise ValueError(f"{path} {location}.label must be a non-empty string")
+    if not isinstance(cmd, list) or not cmd or not all(isinstance(part, str) for part in cmd):
+        raise ValueError(f"{path} {location}.cmd must be a non-empty string list")
+    return {"label": label, "cmd": list(cmd)}
 
 
 def string_keyed_dict(payload: dict, key: str, path: Path) -> dict:

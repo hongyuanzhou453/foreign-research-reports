@@ -399,6 +399,7 @@ def build_phases(
     builder_rows = [row for row in scripts if row["kind"] == "builder"]
     refresh_write = [row for row in refresh_rows if row["group"] == "write"]
     refresh_total = [row for row in refresh_rows if row["group"] != "error"]
+    refresh_externalized = refresh_dag_externalized()
     protected_changed = any(
         refresh.get(key) is True
         for key in ("db_mtime_changed", "pdf_count_changed", "metadata_count_changed", "protected_file_changed")
@@ -428,11 +429,19 @@ def build_phases(
         {
             "phase": "Phase 2",
             "area": "refresh_dag",
-            "status": "ready_for_plan" if len(refresh_write) >= 20 else "ok",
+            "status": "ok" if refresh_externalized else ("ready_for_plan" if len(refresh_write) >= 20 else "ok"),
             "metric": "write_commands",
             "value": len(refresh_write),
-            "detail": f"total_declared_commands={len(refresh_total)}; orchestration is still list-based Python.",
-            "next_step": "Promote command graph to a declarative DAG spec with explicit inputs/outputs.",
+            "detail": (
+                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml."
+                if refresh_externalized
+                else f"total_declared_commands={len(refresh_total)}; orchestration is still list-based Python."
+            ),
+            "next_step": (
+                "Add group/from-step selectors after the manifest has enough run history."
+                if refresh_externalized
+                else "Promote command graph to a declarative DAG spec with explicit inputs/outputs."
+            ),
         },
         {
             "phase": "Phase 3",
@@ -456,6 +465,14 @@ def build_phases(
     return rows
 
 
+def refresh_dag_externalized() -> bool:
+    try:
+        module = importlib.import_module("refresh_research_library")
+    except Exception:
+        return False
+    return bool(getattr(module, "REFRESH_WORKFLOW_EXTERNALIZED", False))
+
+
 def build_recommendations(
     phases: list[dict],
     scripts: list[dict],
@@ -472,6 +489,7 @@ def build_recommendations(
         else "No large config constants remain queued for externalization."
     )
     write_commands = [row for row in refresh_rows if row["group"] == "write"]
+    refresh_externalized = refresh_dag_externalized()
     builders = [row for row in scripts if row["kind"] == "builder"]
     rows = [
         {
@@ -489,9 +507,17 @@ def build_recommendations(
         {
             "priority": 2,
             "area": "orchestration",
-            "title": "Make refresh DAG declarative",
-            "why": f"{len(write_commands)} write-mode commands are currently ordered as Python lists.",
-            "recommended_next_step": "Introduce a small workflow spec for label, command, inputs, outputs, redline targets.",
+            "title": "Add selective refresh controls",
+            "why": (
+                f"{len(write_commands)} write-mode commands are declared in config/refresh_workflow.yaml."
+                if refresh_externalized
+                else f"{len(write_commands)} write-mode commands are currently ordered as Python lists."
+            ),
+            "recommended_next_step": (
+                "Add --group and --from-step selectors with the existing protected-file guard."
+                if refresh_externalized
+                else "Introduce a small workflow spec for label, command, inputs, outputs, redline targets."
+            ),
             "writes_target": "code and output/ derived artifacts",
             "requires_confirmation": "no",
         },

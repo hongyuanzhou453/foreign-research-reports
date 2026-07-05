@@ -27,7 +27,7 @@ from config import (
     TICKER_COMPANY_ALIASES,
     TICKER_INDUSTRY,
 )
-from lib.config_loader import brokers_config, classification_rules_config, entities_config
+from lib.config_loader import brokers_config, classification_rules_config, entities_config, refresh_workflow_config
 from lib.io_utils import write_csv, write_json
 from lib.paths import OUTPUT_DIR
 
@@ -39,6 +39,12 @@ SHAPES_CSV = OUTPUT_SUBDIR / "config_runtime_shapes.csv"
 GOLDEN_CSV = OUTPUT_SUBDIR / "classification_golden_samples.csv"
 INDEX_CSV = OUTPUT_SUBDIR / "config_contracts_index.csv"
 REPORT_MD = OUTPUT_SUBDIR / "config_contracts.md"
+EXPECTED_REFRESH_GROUP_COUNTS = {
+    "dry_run": 33,
+    "write": 38,
+    "post_summary": 7,
+    "final_consistency": 3,
+}
 
 CHECK_FIELDS = ["name", "status", "detail"]
 SHAPE_FIELDS = ["name", "kind", "size", "detail"]
@@ -200,6 +206,7 @@ def main() -> None:
             "config/brokers.yaml",
             "config/classification_rules.yaml",
             "config/entities.yaml",
+            "config/refresh_workflow.yaml",
             "output/2025_report_meta.jsonl",
             "output/2026_report_meta.jsonl",
             "整理后/",
@@ -232,6 +239,7 @@ def build_checks() -> list[dict]:
     broker_config = brokers_config()
     classification_config = classification_rules_config()
     entity_config = entities_config()
+    refresh_config = refresh_workflow_config()
     loaded_aliases = broker_config.broker_aliases
     expected_patterns = sorted(BROKER_ALIASES.keys(), key=len, reverse=True)
     checks = [
@@ -282,8 +290,41 @@ def build_checks() -> list[dict]:
             and entity_config.company_alias_canonical == COMPANY_ALIAS_CANONICAL,
             " ".join(f"{name}={size}" for name, size in entity_sizes().items()),
         ),
+        check(
+            "refresh_workflow_required_groups",
+            all(group in refresh_config.command_groups for group in EXPECTED_REFRESH_GROUP_COUNTS),
+            " ".join(f"{group}={len(refresh_config.command_groups.get(group, []))}" for group in EXPECTED_REFRESH_GROUP_COUNTS),
+        ),
+        check(
+            "refresh_workflow_group_counts",
+            all(len(refresh_config.command_groups.get(group, [])) == count for group, count in EXPECTED_REFRESH_GROUP_COUNTS.items()),
+            " ".join(f"{group}={len(refresh_config.command_groups.get(group, []))}/{count}" for group, count in EXPECTED_REFRESH_GROUP_COUNTS.items()),
+        ),
+        check(
+            "refresh_workflow_templates_valid",
+            refresh_workflow_templates_valid(refresh_config.command_groups),
+            f"python_files={len(refresh_config.python_files)} commands={sum(len(rows) for rows in refresh_config.command_groups.values())}",
+        ),
     ]
     return checks
+
+
+def refresh_workflow_templates_valid(command_groups: dict[str, list[dict[str, object]]]) -> bool:
+    allowed_placeholders = {"{python}", "{python_files}", "{decisions}"}
+    for commands in command_groups.values():
+        labels = [str(command.get("label", "")) for command in commands]
+        if len(labels) != len(set(labels)):
+            return False
+        for command in commands:
+            cmd = command.get("cmd")
+            if not isinstance(cmd, list) or not cmd:
+                return False
+            for part in cmd:
+                if not isinstance(part, str):
+                    return False
+                if part.startswith("{") and part.endswith("}") and part not in allowed_placeholders:
+                    return False
+    return True
 
 
 def entity_sizes() -> dict[str, int]:
@@ -345,6 +386,12 @@ def build_shapes() -> list[dict]:
         },
         {"name": "TICKER_COMPANY_ALIASES", "kind": "dict", "size": len(TICKER_COMPANY_ALIASES), "detail": "externalized=config/entities.yaml"},
         {"name": "COMPANY_ALIAS_CANONICAL", "kind": "dict", "size": len(COMPANY_ALIAS_CANONICAL), "detail": "externalized=config/entities.yaml"},
+        {
+            "name": "REFRESH_WORKFLOW",
+            "kind": "object",
+            "size": sum(len(rows) for rows in refresh_workflow_config().command_groups.values()),
+            "detail": f"externalized=config/refresh_workflow.yaml python_files={len(refresh_workflow_config().python_files)}",
+        },
     ]
 
 

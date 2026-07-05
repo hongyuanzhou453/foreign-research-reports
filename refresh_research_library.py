@@ -18,6 +18,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from lib.config_loader import refresh_workflow_config
 from lib.io_utils import count_pdfs, write_json
 from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, YEARS
 
@@ -26,56 +27,20 @@ SUMMARY_JSON = REFRESH_DIR / "last_refresh.json"
 SUMMARY_MD = REFRESH_DIR / "last_refresh.md"
 POST_SUMMARY_JSON = REFRESH_DIR / "post_summary_commands.json"
 POST_SUMMARY_MD = REFRESH_DIR / "post_summary_commands.md"
+REFRESH_WORKFLOW_EXTERNALIZED = True
 PROTECTED_FILES = [
     BASE_DIR / "config.py",
     BASE_DIR / "config" / "brokers.yaml",
     BASE_DIR / "config" / "classification_rules.yaml",
     BASE_DIR / "config" / "entities.yaml",
+    BASE_DIR / "config" / "refresh_workflow.yaml",
     BASE_DIR / "classify_reports.py",
     OUTPUT_DIR / "2025_report_meta.jsonl",
     OUTPUT_DIR / "2026_report_meta.jsonl",
     DB_PATH,
 ]
 
-PYTHON_FILES = [
-    "lib/__init__.py",
-    "lib/paths.py",
-    "lib/io_utils.py",
-    "lib/integrity.py",
-    "lib/config_loader.py",
-    "build_artifact_manifest.py",
-    "build_architecture_audit.py",
-    "build_catalogue_audit.py",
-    "build_catalogue_sync_preflight.py",
-    "build_confirmation_impact.py",
-    "build_dashboard.py",
-    "build_fast_lane_approval_preview.py",
-    "build_fast_lane_risk_audit.py",
-    "build_fast_lane_risk_gated_preview.py",
-    "build_fast_lane_low_risk_spot_check.py",
-    "build_fast_lane_low_risk_apply_preflight.py",
-    "build_fast_lane_non_low_review.py",
-    "build_manual_review_worklist.py",
-    "build_next_actions.py",
-    "build_project_status.py",
-    "build_rag_execution_packet.py",
-    "build_rag_extract_plan.py",
-    "build_rag_extract_preflight.py",
-    "build_rag_text_coverage.py",
-    "build_redline_actions.py",
-    "build_rule_candidates.py",
-    "build_review_evidence.py",
-    "build_review_packets.py",
-    "formalize_p2_output.py",
-    "import_review_decisions.py",
-    "plan_p2_rule_updates.py",
-    "refresh_research_library.py",
-    "validate_static_views.py",
-    "validate_config_contracts.py",
-    "validate_rag_pipeline_limits.py",
-    "validate_library.py",
-    "rag_system/sync_metadata.py",
-]
+PYTHON_FILES = refresh_workflow_config().python_files
 
 
 def parse_args() -> argparse.Namespace:
@@ -132,165 +97,54 @@ def main() -> None:
     print_summary(summary)
 
 
+
 def dry_run_commands(decisions: Path) -> list[dict]:
-    return [
-        {"label": "py_compile", "cmd": [sys.executable, "-m", "py_compile", *PYTHON_FILES]},
-        {"label": "rag_pipeline_limit_check", "cmd": [sys.executable, "validate_rag_pipeline_limits.py"]},
-        {"label": "config_contracts_dry_run", "cmd": [sys.executable, "validate_config_contracts.py", "--dry-run"]},
-        {"label": "dashboard_dry_run", "cmd": [sys.executable, "build_dashboard.py", "--dry-run"]},
-        {"label": "rule_candidates_dry_run", "cmd": [sys.executable, "build_rule_candidates.py", "--dry-run"]},
-        {"label": "review_evidence_dry_run", "cmd": [sys.executable, "build_review_evidence.py", "--dry-run"]},
-        {
-            "label": "fast_lane_approval_preview_dry_run",
-            "cmd": [sys.executable, "build_fast_lane_approval_preview.py", "--dry-run"],
-        },
-        {
-            "label": "fast_lane_risk_audit_dry_run",
-            "cmd": [sys.executable, "build_fast_lane_risk_audit.py", "--dry-run"],
-        },
-        {
-            "label": "fast_lane_risk_gated_preview_dry_run",
-            "cmd": [sys.executable, "build_fast_lane_risk_gated_preview.py", "--dry-run"],
-        },
-        {
-            "label": "fast_lane_low_risk_spot_check_dry_run",
-            "cmd": [sys.executable, "build_fast_lane_low_risk_spot_check.py", "--dry-run"],
-        },
-        {
-            "label": "fast_lane_low_risk_apply_preflight_dry_run",
-            "cmd": [sys.executable, "build_fast_lane_low_risk_apply_preflight.py", "--dry-run"],
-        },
-        {
-            "label": "fast_lane_non_low_review_dry_run",
-            "cmd": [sys.executable, "build_fast_lane_non_low_review.py", "--dry-run"],
-        },
-        {"label": "manual_review_worklist_dry_run", "cmd": [sys.executable, "build_manual_review_worklist.py", "--dry-run"]},
-        {"label": "rag_text_coverage_dry_run", "cmd": [sys.executable, "build_rag_text_coverage.py", "--dry-run"]},
-        {"label": "rag_extract_plan_dry_run", "cmd": [sys.executable, "build_rag_extract_plan.py", "--dry-run"]},
-        {"label": "rag_extract_preflight_dry_run", "cmd": [sys.executable, "build_rag_extract_preflight.py", "--dry-run"]},
-        {"label": "rag_execution_packet_dry_run", "cmd": [sys.executable, "build_rag_execution_packet.py", "--dry-run"]},
-        {
-            "label": "p2_formalize_plan_check",
-            "cmd": [sys.executable, "formalize_p2_output.py", "--no-write-plan"],
-        },
-        {
-            "label": "rag_sync_plan_check",
-            "cmd": [sys.executable, "rag_system/sync_metadata.py", "--no-write-plan"],
-        },
-        {
-            "label": "p2_fast_lane_preview_dry_run",
-            "cmd": [
-                sys.executable,
-                "plan_p2_rule_updates.py",
-                "--approved-file",
-                "output/review_evidence/review_fast_lane.csv",
-                "--output-dir",
-                "output/p2_fast_lane_preview",
-                "--dry-run",
-            ],
-        },
-        {"label": "review_packets_dry_run", "cmd": [sys.executable, "build_review_packets.py", "--dry-run"]},
-        {
-            "label": "review_import_dry_run",
-            "cmd": [sys.executable, "import_review_decisions.py", "--decisions", str(decisions)],
-        },
-        {"label": "p2_rule_plan_dry_run", "cmd": [sys.executable, "plan_p2_rule_updates.py", "--dry-run"]},
-        {"label": "catalogue_audit_dry_run", "cmd": [sys.executable, "build_catalogue_audit.py", "--dry-run"]},
-        {"label": "catalogue_sync_preflight_dry_run", "cmd": [sys.executable, "build_catalogue_sync_preflight.py", "--dry-run"]},
-        {"label": "architecture_audit_dry_run", "cmd": [sys.executable, "build_architecture_audit.py", "--dry-run"]},
-        {"label": "next_actions_dry_run", "cmd": [sys.executable, "build_next_actions.py", "--dry-run"]},
-        {"label": "confirmation_impact_dry_run", "cmd": [sys.executable, "build_confirmation_impact.py", "--dry-run"]},
-        {"label": "redline_actions_dry_run", "cmd": [sys.executable, "build_redline_actions.py", "--dry-run"]},
-        {"label": "project_status_dry_run", "cmd": [sys.executable, "build_project_status.py", "--dry-run"]},
-        {"label": "artifact_manifest_dry_run", "cmd": [sys.executable, "build_artifact_manifest.py", "--dry-run"]},
-        {"label": "static_view_validation_dry_run", "cmd": [sys.executable, "validate_static_views.py", "--dry-run"]},
-        {"label": "health_dry_run", "cmd": [sys.executable, "validate_library.py", "--dry-run"]},
-    ]
+    return workflow_commands("dry_run", decisions)
 
 
 def write_commands(decisions: Path) -> list[dict]:
-    return [
-        {"label": "py_compile", "cmd": [sys.executable, "-m", "py_compile", *PYTHON_FILES]},
-        {"label": "rag_pipeline_limit_check", "cmd": [sys.executable, "validate_rag_pipeline_limits.py"]},
-        {"label": "config_contracts", "cmd": [sys.executable, "validate_config_contracts.py"]},
-        # First dashboard pass refreshes diagnostics CSVs from current formal JSONL.
-        {"label": "dashboard_pass_1", "cmd": [sys.executable, "build_dashboard.py"]},
-        {"label": "rule_candidates", "cmd": [sys.executable, "build_rule_candidates.py"]},
-        {"label": "review_evidence", "cmd": [sys.executable, "build_review_evidence.py"]},
-        {"label": "fast_lane_approval_preview", "cmd": [sys.executable, "build_fast_lane_approval_preview.py"]},
-        {"label": "fast_lane_risk_audit", "cmd": [sys.executable, "build_fast_lane_risk_audit.py"]},
-        {"label": "fast_lane_risk_gated_preview", "cmd": [sys.executable, "build_fast_lane_risk_gated_preview.py"]},
-        {"label": "fast_lane_low_risk_spot_check", "cmd": [sys.executable, "build_fast_lane_low_risk_spot_check.py"]},
-        {"label": "fast_lane_low_risk_apply_preflight", "cmd": [sys.executable, "build_fast_lane_low_risk_apply_preflight.py"]},
-        {"label": "fast_lane_non_low_review", "cmd": [sys.executable, "build_fast_lane_non_low_review.py"]},
-        {"label": "manual_review_worklist", "cmd": [sys.executable, "build_manual_review_worklist.py"]},
-        {"label": "rag_text_coverage", "cmd": [sys.executable, "build_rag_text_coverage.py"]},
-        {"label": "rag_extract_plan", "cmd": [sys.executable, "build_rag_extract_plan.py"]},
-        {"label": "rag_extract_preflight", "cmd": [sys.executable, "build_rag_extract_preflight.py"]},
-        {"label": "rag_execution_packet", "cmd": [sys.executable, "build_rag_execution_packet.py"]},
-        {"label": "p2_formalize_plan", "cmd": [sys.executable, "formalize_p2_output.py"]},
-        {"label": "rag_sync_plan", "cmd": [sys.executable, "rag_system/sync_metadata.py"]},
-        {
-            "label": "p2_fast_lane_preview",
-            "cmd": [
-                sys.executable,
-                "plan_p2_rule_updates.py",
-                "--approved-file",
-                "output/review_evidence/review_fast_lane.csv",
-                "--output-dir",
-                "output/p2_fast_lane_preview",
-            ],
-        },
-        {"label": "review_packets", "cmd": [sys.executable, "build_review_packets.py"]},
-        {
-            "label": "review_import_plan",
-            "cmd": [
-                sys.executable,
-                "import_review_decisions.py",
-                "--decisions",
-                str(decisions),
-                "--write-plan",
-            ],
-        },
-        {"label": "p2_rule_plan", "cmd": [sys.executable, "plan_p2_rule_updates.py"]},
-        {"label": "catalogue_audit", "cmd": [sys.executable, "build_catalogue_audit.py"]},
-        {"label": "catalogue_sync_preflight", "cmd": [sys.executable, "build_catalogue_sync_preflight.py"]},
-        {"label": "architecture_audit", "cmd": [sys.executable, "build_architecture_audit.py"]},
-        {"label": "next_actions", "cmd": [sys.executable, "build_next_actions.py"]},
-        {"label": "confirmation_impact", "cmd": [sys.executable, "build_confirmation_impact.py"]},
-        {"label": "redline_actions", "cmd": [sys.executable, "build_redline_actions.py"]},
-        {"label": "project_status", "cmd": [sys.executable, "build_project_status.py"]},
-        {"label": "artifact_manifest", "cmd": [sys.executable, "build_artifact_manifest.py"]},
-        # Second dashboard pass embeds refreshed candidates/import/P2 state.
-        {"label": "dashboard_pass_2", "cmd": [sys.executable, "build_dashboard.py"]},
-        {"label": "static_view_validation", "cmd": [sys.executable, "validate_static_views.py"]},
-        {"label": "manual_review_worklist_after_static_validation", "cmd": [sys.executable, "build_manual_review_worklist.py"]},
-        {"label": "confirmation_impact_after_static_validation", "cmd": [sys.executable, "build_confirmation_impact.py"]},
-        {"label": "redline_actions_after_static_validation", "cmd": [sys.executable, "build_redline_actions.py"]},
-        {"label": "project_status_after_static_validation", "cmd": [sys.executable, "build_project_status.py"]},
-        {"label": "dashboard_pass_3", "cmd": [sys.executable, "build_dashboard.py"]},
-    ]
+    return workflow_commands("write", decisions)
 
 
 def post_summary_commands() -> list[dict]:
-    return [
-        {"label": "manual_review_worklist_after_refresh_summary", "cmd": [sys.executable, "build_manual_review_worklist.py"]},
-        {"label": "confirmation_impact_after_refresh_summary", "cmd": [sys.executable, "build_confirmation_impact.py"]},
-        {"label": "redline_actions_after_refresh_summary", "cmd": [sys.executable, "build_redline_actions.py"]},
-        {"label": "architecture_audit_after_refresh_summary", "cmd": [sys.executable, "build_architecture_audit.py"]},
-        {"label": "next_actions_after_refresh_summary", "cmd": [sys.executable, "build_next_actions.py"]},
-        {"label": "project_status_after_refresh_summary", "cmd": [sys.executable, "build_project_status.py"]},
-        {"label": "artifact_manifest_after_post_summary", "cmd": [sys.executable, "build_artifact_manifest.py"]},
-    ]
+    return workflow_commands("post_summary")
 
 
 def final_consistency_commands() -> list[dict]:
+    return workflow_commands("final_consistency")
+
+
+def workflow_commands(group_name: str, decisions: Path | None = None) -> list[dict]:
+    workflow = refresh_workflow_config()
+    try:
+        templates = workflow.command_groups[group_name]
+    except KeyError as exc:
+        raise ValueError(f"Unknown refresh workflow group: {group_name}") from exc
     return [
-        {"label": "health_after_post_summary", "cmd": [sys.executable, "validate_library.py"]},
-        {"label": "dashboard_after_post_summary", "cmd": [sys.executable, "build_dashboard.py"]},
-        {"label": "static_view_validation_after_post_summary", "cmd": [sys.executable, "validate_static_views.py"]},
+        {
+            "label": str(template["label"]),
+            "cmd": expand_command_template(template["cmd"], workflow.python_files, decisions),
+        }
+        for template in templates
     ]
 
+
+def expand_command_template(cmd_template: object, python_files: list[str], decisions: Path | None = None) -> list[str]:
+    if not isinstance(cmd_template, list):
+        raise ValueError("Refresh workflow command template must be a list")
+    expanded: list[str] = []
+    for part in cmd_template:
+        if part == "{python}":
+            expanded.append(sys.executable)
+        elif part == "{python_files}":
+            expanded.extend(python_files)
+        elif part == "{decisions}":
+            if decisions is None:
+                raise ValueError("Refresh workflow command uses {decisions} without a decisions path")
+            expanded.append(str(decisions))
+        else:
+            expanded.append(str(part))
+    return expanded
 
 def run_command(label: str, cmd: list[str]) -> dict:
     print(f"== {label}: {' '.join(cmd)}")
@@ -420,6 +274,7 @@ def build_summary(
             "config/brokers.yaml",
             "config/classification_rules.yaml",
             "config/entities.yaml",
+            "config/refresh_workflow.yaml",
             "classify_reports.py",
             "output/2025_report_meta.jsonl",
             "output/2026_report_meta.jsonl",
@@ -450,6 +305,7 @@ def write_post_summary(started_at: str, refresh_summary: dict, results: list[dic
             "config/brokers.yaml",
             "config/classification_rules.yaml",
             "config/entities.yaml",
+            "config/refresh_workflow.yaml",
             "classify_reports.py",
             "output/2025_report_meta.jsonl",
             "output/2026_report_meta.jsonl",

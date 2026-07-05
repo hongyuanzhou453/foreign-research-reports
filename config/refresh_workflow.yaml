@@ -1,0 +1,665 @@
+{
+  "python_files": [
+    "lib/__init__.py",
+    "lib/paths.py",
+    "lib/io_utils.py",
+    "lib/integrity.py",
+    "lib/config_loader.py",
+    "build_artifact_manifest.py",
+    "build_architecture_audit.py",
+    "build_catalogue_audit.py",
+    "build_catalogue_sync_preflight.py",
+    "build_confirmation_impact.py",
+    "build_dashboard.py",
+    "build_fast_lane_approval_preview.py",
+    "build_fast_lane_risk_audit.py",
+    "build_fast_lane_risk_gated_preview.py",
+    "build_fast_lane_low_risk_spot_check.py",
+    "build_fast_lane_low_risk_apply_preflight.py",
+    "build_fast_lane_non_low_review.py",
+    "build_manual_review_worklist.py",
+    "build_next_actions.py",
+    "build_project_status.py",
+    "build_rag_execution_packet.py",
+    "build_rag_extract_plan.py",
+    "build_rag_extract_preflight.py",
+    "build_rag_text_coverage.py",
+    "build_redline_actions.py",
+    "build_rule_candidates.py",
+    "build_review_evidence.py",
+    "build_review_packets.py",
+    "formalize_p2_output.py",
+    "import_review_decisions.py",
+    "plan_p2_rule_updates.py",
+    "refresh_research_library.py",
+    "validate_static_views.py",
+    "validate_config_contracts.py",
+    "validate_rag_pipeline_limits.py",
+    "validate_library.py",
+    "rag_system/sync_metadata.py"
+  ],
+  "command_groups": {
+    "dry_run": [
+      {
+        "label": "py_compile",
+        "cmd": [
+          "{python}",
+          "-m",
+          "py_compile",
+          "{python_files}"
+        ]
+      },
+      {
+        "label": "rag_pipeline_limit_check",
+        "cmd": [
+          "{python}",
+          "validate_rag_pipeline_limits.py"
+        ]
+      },
+      {
+        "label": "config_contracts_dry_run",
+        "cmd": [
+          "{python}",
+          "validate_config_contracts.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "dashboard_dry_run",
+        "cmd": [
+          "{python}",
+          "build_dashboard.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "rule_candidates_dry_run",
+        "cmd": [
+          "{python}",
+          "build_rule_candidates.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "review_evidence_dry_run",
+        "cmd": [
+          "{python}",
+          "build_review_evidence.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "fast_lane_approval_preview_dry_run",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_approval_preview.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "fast_lane_risk_audit_dry_run",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_risk_audit.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "fast_lane_risk_gated_preview_dry_run",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_risk_gated_preview.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "fast_lane_low_risk_spot_check_dry_run",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_low_risk_spot_check.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "fast_lane_low_risk_apply_preflight_dry_run",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_low_risk_apply_preflight.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "fast_lane_non_low_review_dry_run",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_non_low_review.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "manual_review_worklist_dry_run",
+        "cmd": [
+          "{python}",
+          "build_manual_review_worklist.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "rag_text_coverage_dry_run",
+        "cmd": [
+          "{python}",
+          "build_rag_text_coverage.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "rag_extract_plan_dry_run",
+        "cmd": [
+          "{python}",
+          "build_rag_extract_plan.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "rag_extract_preflight_dry_run",
+        "cmd": [
+          "{python}",
+          "build_rag_extract_preflight.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "rag_execution_packet_dry_run",
+        "cmd": [
+          "{python}",
+          "build_rag_execution_packet.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "p2_formalize_plan_check",
+        "cmd": [
+          "{python}",
+          "formalize_p2_output.py",
+          "--no-write-plan"
+        ]
+      },
+      {
+        "label": "rag_sync_plan_check",
+        "cmd": [
+          "{python}",
+          "rag_system/sync_metadata.py",
+          "--no-write-plan"
+        ]
+      },
+      {
+        "label": "p2_fast_lane_preview_dry_run",
+        "cmd": [
+          "{python}",
+          "plan_p2_rule_updates.py",
+          "--approved-file",
+          "output/review_evidence/review_fast_lane.csv",
+          "--output-dir",
+          "output/p2_fast_lane_preview",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "review_packets_dry_run",
+        "cmd": [
+          "{python}",
+          "build_review_packets.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "review_import_dry_run",
+        "cmd": [
+          "{python}",
+          "import_review_decisions.py",
+          "--decisions",
+          "{decisions}"
+        ]
+      },
+      {
+        "label": "p2_rule_plan_dry_run",
+        "cmd": [
+          "{python}",
+          "plan_p2_rule_updates.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "catalogue_audit_dry_run",
+        "cmd": [
+          "{python}",
+          "build_catalogue_audit.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "catalogue_sync_preflight_dry_run",
+        "cmd": [
+          "{python}",
+          "build_catalogue_sync_preflight.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "architecture_audit_dry_run",
+        "cmd": [
+          "{python}",
+          "build_architecture_audit.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "next_actions_dry_run",
+        "cmd": [
+          "{python}",
+          "build_next_actions.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "confirmation_impact_dry_run",
+        "cmd": [
+          "{python}",
+          "build_confirmation_impact.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "redline_actions_dry_run",
+        "cmd": [
+          "{python}",
+          "build_redline_actions.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "project_status_dry_run",
+        "cmd": [
+          "{python}",
+          "build_project_status.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "artifact_manifest_dry_run",
+        "cmd": [
+          "{python}",
+          "build_artifact_manifest.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "static_view_validation_dry_run",
+        "cmd": [
+          "{python}",
+          "validate_static_views.py",
+          "--dry-run"
+        ]
+      },
+      {
+        "label": "health_dry_run",
+        "cmd": [
+          "{python}",
+          "validate_library.py",
+          "--dry-run"
+        ]
+      }
+    ],
+    "write": [
+      {
+        "label": "py_compile",
+        "cmd": [
+          "{python}",
+          "-m",
+          "py_compile",
+          "{python_files}"
+        ]
+      },
+      {
+        "label": "rag_pipeline_limit_check",
+        "cmd": [
+          "{python}",
+          "validate_rag_pipeline_limits.py"
+        ]
+      },
+      {
+        "label": "config_contracts",
+        "cmd": [
+          "{python}",
+          "validate_config_contracts.py"
+        ]
+      },
+      {
+        "label": "dashboard_pass_1",
+        "cmd": [
+          "{python}",
+          "build_dashboard.py"
+        ]
+      },
+      {
+        "label": "rule_candidates",
+        "cmd": [
+          "{python}",
+          "build_rule_candidates.py"
+        ]
+      },
+      {
+        "label": "review_evidence",
+        "cmd": [
+          "{python}",
+          "build_review_evidence.py"
+        ]
+      },
+      {
+        "label": "fast_lane_approval_preview",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_approval_preview.py"
+        ]
+      },
+      {
+        "label": "fast_lane_risk_audit",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_risk_audit.py"
+        ]
+      },
+      {
+        "label": "fast_lane_risk_gated_preview",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_risk_gated_preview.py"
+        ]
+      },
+      {
+        "label": "fast_lane_low_risk_spot_check",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_low_risk_spot_check.py"
+        ]
+      },
+      {
+        "label": "fast_lane_low_risk_apply_preflight",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_low_risk_apply_preflight.py"
+        ]
+      },
+      {
+        "label": "fast_lane_non_low_review",
+        "cmd": [
+          "{python}",
+          "build_fast_lane_non_low_review.py"
+        ]
+      },
+      {
+        "label": "manual_review_worklist",
+        "cmd": [
+          "{python}",
+          "build_manual_review_worklist.py"
+        ]
+      },
+      {
+        "label": "rag_text_coverage",
+        "cmd": [
+          "{python}",
+          "build_rag_text_coverage.py"
+        ]
+      },
+      {
+        "label": "rag_extract_plan",
+        "cmd": [
+          "{python}",
+          "build_rag_extract_plan.py"
+        ]
+      },
+      {
+        "label": "rag_extract_preflight",
+        "cmd": [
+          "{python}",
+          "build_rag_extract_preflight.py"
+        ]
+      },
+      {
+        "label": "rag_execution_packet",
+        "cmd": [
+          "{python}",
+          "build_rag_execution_packet.py"
+        ]
+      },
+      {
+        "label": "p2_formalize_plan",
+        "cmd": [
+          "{python}",
+          "formalize_p2_output.py"
+        ]
+      },
+      {
+        "label": "rag_sync_plan",
+        "cmd": [
+          "{python}",
+          "rag_system/sync_metadata.py"
+        ]
+      },
+      {
+        "label": "p2_fast_lane_preview",
+        "cmd": [
+          "{python}",
+          "plan_p2_rule_updates.py",
+          "--approved-file",
+          "output/review_evidence/review_fast_lane.csv",
+          "--output-dir",
+          "output/p2_fast_lane_preview"
+        ]
+      },
+      {
+        "label": "review_packets",
+        "cmd": [
+          "{python}",
+          "build_review_packets.py"
+        ]
+      },
+      {
+        "label": "review_import_plan",
+        "cmd": [
+          "{python}",
+          "import_review_decisions.py",
+          "--decisions",
+          "{decisions}",
+          "--write-plan"
+        ]
+      },
+      {
+        "label": "p2_rule_plan",
+        "cmd": [
+          "{python}",
+          "plan_p2_rule_updates.py"
+        ]
+      },
+      {
+        "label": "catalogue_audit",
+        "cmd": [
+          "{python}",
+          "build_catalogue_audit.py"
+        ]
+      },
+      {
+        "label": "catalogue_sync_preflight",
+        "cmd": [
+          "{python}",
+          "build_catalogue_sync_preflight.py"
+        ]
+      },
+      {
+        "label": "architecture_audit",
+        "cmd": [
+          "{python}",
+          "build_architecture_audit.py"
+        ]
+      },
+      {
+        "label": "next_actions",
+        "cmd": [
+          "{python}",
+          "build_next_actions.py"
+        ]
+      },
+      {
+        "label": "confirmation_impact",
+        "cmd": [
+          "{python}",
+          "build_confirmation_impact.py"
+        ]
+      },
+      {
+        "label": "redline_actions",
+        "cmd": [
+          "{python}",
+          "build_redline_actions.py"
+        ]
+      },
+      {
+        "label": "project_status",
+        "cmd": [
+          "{python}",
+          "build_project_status.py"
+        ]
+      },
+      {
+        "label": "artifact_manifest",
+        "cmd": [
+          "{python}",
+          "build_artifact_manifest.py"
+        ]
+      },
+      {
+        "label": "dashboard_pass_2",
+        "cmd": [
+          "{python}",
+          "build_dashboard.py"
+        ]
+      },
+      {
+        "label": "static_view_validation",
+        "cmd": [
+          "{python}",
+          "validate_static_views.py"
+        ]
+      },
+      {
+        "label": "manual_review_worklist_after_static_validation",
+        "cmd": [
+          "{python}",
+          "build_manual_review_worklist.py"
+        ]
+      },
+      {
+        "label": "confirmation_impact_after_static_validation",
+        "cmd": [
+          "{python}",
+          "build_confirmation_impact.py"
+        ]
+      },
+      {
+        "label": "redline_actions_after_static_validation",
+        "cmd": [
+          "{python}",
+          "build_redline_actions.py"
+        ]
+      },
+      {
+        "label": "project_status_after_static_validation",
+        "cmd": [
+          "{python}",
+          "build_project_status.py"
+        ]
+      },
+      {
+        "label": "dashboard_pass_3",
+        "cmd": [
+          "{python}",
+          "build_dashboard.py"
+        ]
+      }
+    ],
+    "post_summary": [
+      {
+        "label": "manual_review_worklist_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_manual_review_worklist.py"
+        ]
+      },
+      {
+        "label": "confirmation_impact_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_confirmation_impact.py"
+        ]
+      },
+      {
+        "label": "redline_actions_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_redline_actions.py"
+        ]
+      },
+      {
+        "label": "architecture_audit_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_architecture_audit.py"
+        ]
+      },
+      {
+        "label": "next_actions_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_next_actions.py"
+        ]
+      },
+      {
+        "label": "project_status_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_project_status.py"
+        ]
+      },
+      {
+        "label": "artifact_manifest_after_post_summary",
+        "cmd": [
+          "{python}",
+          "build_artifact_manifest.py"
+        ]
+      }
+    ],
+    "final_consistency": [
+      {
+        "label": "health_after_post_summary",
+        "cmd": [
+          "{python}",
+          "validate_library.py"
+        ]
+      },
+      {
+        "label": "dashboard_after_post_summary",
+        "cmd": [
+          "{python}",
+          "build_dashboard.py"
+        ]
+      },
+      {
+        "label": "static_view_validation_after_post_summary",
+        "cmd": [
+          "{python}",
+          "validate_static_views.py"
+        ]
+      }
+    ]
+  }
+}
