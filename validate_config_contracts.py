@@ -30,6 +30,7 @@ from config import (
 from lib.config_loader import brokers_config, classification_rules_config, entities_config, refresh_workflow_config
 from lib.io_utils import write_csv, write_json
 from lib.paths import OUTPUT_DIR
+from refresh_research_library import first_affected_command_index, workflow_commands
 
 
 OUTPUT_SUBDIR = OUTPUT_DIR / "config_contracts"
@@ -321,8 +322,30 @@ def build_checks() -> list[dict]:
             refresh_workflow_metadata_coverage(refresh_config.command_groups),
             refresh_workflow_metadata_detail(refresh_config.command_groups),
         ),
+        check(
+            "refresh_workflow_affected_selectors",
+            refresh_workflow_affected_selectors(),
+            "config/entities.yaml->config_contracts_dry_run build_architecture_audit.py->py_compile validate_static_views.py->static_view_validation_after_post_summary",
+        ),
     ]
     return checks
+
+
+def refresh_workflow_affected_selectors() -> bool:
+    decisions = Path("output/review_packets/review_decisions_template.csv")
+    dry_run = workflow_commands("dry_run", decisions)
+    final_consistency = workflow_commands("final_consistency", decisions)
+    dry_config_index = first_affected_command_index(dry_run, ["config/entities.yaml"])
+    dry_arch_index = first_affected_command_index(dry_run, ["build_architecture_audit.py"])
+    final_static_index = first_affected_command_index(final_consistency, ["validate_static_views.py"])
+    return (
+        dry_config_index is not None
+        and dry_run[dry_config_index]["label"] == "config_contracts_dry_run"
+        and dry_arch_index is not None
+        and dry_run[dry_arch_index]["label"] == "py_compile"
+        and final_static_index is not None
+        and final_consistency[final_static_index]["label"] == "static_view_validation_after_post_summary"
+    )
 
 
 def refresh_workflow_metadata_coverage(command_groups: dict[str, list[dict[str, object]]]) -> bool:

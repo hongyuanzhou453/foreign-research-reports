@@ -29,6 +29,7 @@ POST_SUMMARY_JSON = REFRESH_DIR / "post_summary_commands.json"
 POST_SUMMARY_MD = REFRESH_DIR / "post_summary_commands.md"
 REFRESH_WORKFLOW_EXTERNALIZED = True
 REFRESH_SELECTIVE_CONTROLS = True
+REFRESH_AFFECTED_CONTROLS = True
 WORKFLOW_GROUPS = ("dry_run", "write", "post_summary", "final_consistency")
 PROTECTED_FILES = [
     BASE_DIR / "config.py",
@@ -67,23 +68,45 @@ def parse_args() -> argparse.Namespace:
         "--from-step",
         help="Start at this command label within the selected group, useful for safe resume after a failed step.",
     )
+    parser.add_argument(
+        "--affected-by",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="Start at the first command whose manifest inputs/outputs match PATH. Repeat for multiple paths.",
+    )
+    parser.add_argument(
+        "--changed-since",
+        metavar="GIT_REF",
+        help="Use git diff --name-only GIT_REF as affected paths and start at the first matching command.",
+    )
     args = parser.parse_args()
     group = selected_group(args)
     if args.group and group != "dry_run" and not args.write:
         parser.error("--group write/post_summary/final_consistency requires --write because those groups refresh output/")
     if args.group == "dry_run" and args.write:
         parser.error("--write cannot be combined with --group dry_run")
+    if args.from_step and (args.affected_by or args.changed_since):
+        parser.error("--from-step cannot be combined with --affected-by or --changed-since")
     return args
 
 
 def main() -> None:
     args = parse_args()
     group_name = selected_group(args)
+    affected_paths = collect_affected_paths(args)
+    affected_selector_requested = bool(args.affected_by or args.changed_since)
     try:
-        commands, skipped_command_labels, available_command_count = select_workflow_commands(group_name, args.decisions, args.from_step)
+        commands, skipped_command_labels, available_command_count, selection_mode = select_workflow_commands(
+            group_name,
+            args.decisions,
+            args.from_step,
+            affected_paths,
+            affected_selector_requested,
+        )
     except ValueError as exc:
         raise SystemExit(f"error: {exc}") from None
-    run_default_followups = args.write and args.group is None and args.from_step is None
+    run_default_followups = args.write and args.group is None and args.from_step is None and not affected_selector_requested
     started_at = datetime.now().isoformat(timespec="seconds")
     before = snapshot_state()
     results = []
@@ -98,6 +121,9 @@ def main() -> None:
                 args.decisions,
                 group_name,
                 args.from_step,
+                selection_mode,
+                affected_paths,
+                args.changed_since,
                 available_command_count,
                 skipped_command_labels,
                 run_default_followups,
@@ -112,13 +138,16 @@ def main() -> None:
             raise SystemExit(result["returncode"])
 
     after = snapshot_state()
-    status = refresh_status(args.write, group_name, args.from_step)
+    status = refresh_status(args.write, group_name, args.from_step, selection_mode, len(commands))
     summary = build_summary(
         started_at,
         args.write,
         args.decisions,
         group_name,
         args.from_step,
+        selection_mode,
+        affected_paths,
+        args.changed_since,
         available_command_count,
         skipped_command_labels,
         run_default_followups,
@@ -127,7 +156,7 @@ def main() -> None:
         results,
         status,
     )
-    if args.write:
+    if args.write and results:
         write_summary(summary)
     if run_default_followups:
         post_results = []
@@ -152,22 +181,112 @@ def selected_group(args: argparse.Namespace) -> str:
     return "write" if args.write else "dry_run"
 
 
-def select_workflow_commands(group_name: str, decisions: Path, from_step: str | None) -> tuple[list[dict], list[str], int]:
+def collect_affected_paths(args: argparse.Namespace) -> list[str]:
+    affected_paths = list(args.affected_by or [])
+    if args.changed_since:
+        affected_paths.extend(changed_paths_since(args.changed_since))
+    return normalize_affected_paths(affected_paths)
+
+
+def changed_paths_since(ref: str) -> list[str]:
+    completed = subprocess.run(
+        ["git", "diff", "--name-only", ref, "--"],
+        cwd=BASE_DIR,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise ValueError(f"Unable to read git diff for --changed-since {ref}: {completed.stdout.strip()}")
+    return [line.strip() for line in completed.stdout.splitlines() if line.strip()]
+
+
+def normalize_affected_paths(paths: list[str]) -> list[str]:
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for value in paths:
+        text = normalize_workflow_path(value)
+        if text and text not in seen:
+            normalized.append(text)
+            seen.add(text)
+    return normalized
+
+
+def select_workflow_commands(
+    group_name: str,
+    decisions: Path,
+    from_step: str | None,
+    affected_paths: list[str] | None = None,
+    affected_selector_requested: bool = False,
+) -> tuple[list[dict], list[str], int, str]:
     commands = workflow_commands(group_name, decisions)
     if not from_step:
-        return commands, [], len(commands)
+        affected_paths = affected_paths or []
+        if affected_selector_requested and not affected_paths:
+            return [], [command["label"] for command in commands], len(commands), "affected"
+        if affected_paths:
+            index = first_affected_command_index(commands, affected_paths)
+            if index is None:
+                paths = ", ".join(affected_paths)
+                raise ValueError(f"No commands in group {group_name} match affected paths: {paths}")
+            return commands[index:], [command["label"] for command in commands[:index]], len(commands), "affected"
+        return commands, [], len(commands), "default"
 
     for index, item in enumerate(commands):
         if item["label"] == from_step:
-            return commands[index:], [command["label"] for command in commands[:index]], len(commands)
+            return commands[index:], [command["label"] for command in commands[:index]], len(commands), "from_step"
     labels = ", ".join(command["label"] for command in commands)
     raise ValueError(f"Unknown --from-step for group {group_name}: {from_step}. Available labels: {labels}")
 
 
-def refresh_status(write_mode: bool, group_name: str, from_step: str | None) -> str:
+def first_affected_command_index(commands: list[dict], affected_paths: list[str]) -> int | None:
+    for index, command in enumerate(commands):
+        metadata_paths = list(command.get("inputs", [])) + list(command.get("outputs", []))
+        if any(workflow_path_matches(metadata_path, affected_path) for metadata_path in metadata_paths for affected_path in affected_paths):
+            return index
+    return None
+
+
+def workflow_path_matches(metadata_path: str, affected_path: str) -> bool:
+    metadata = normalize_workflow_path(metadata_path)
+    affected = normalize_workflow_path(affected_path)
+    if not metadata or not affected:
+        return False
+    if metadata == "{python_files}":
+        return any(normalize_workflow_path(path) == affected for path in PYTHON_FILES)
+    if metadata == affected:
+        return True
+    metadata_dir = metadata if metadata.endswith("/") else f"{metadata}/"
+    affected_dir = affected if affected.endswith("/") else f"{affected}/"
+    return affected.startswith(metadata_dir) or metadata.startswith(affected_dir)
+
+
+def normalize_workflow_path(value: str) -> str:
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if text.startswith("{") and text.endswith("}"):
+        return text
+    path = Path(text)
+    if path.is_absolute():
+        try:
+            text = path.resolve().relative_to(BASE_DIR).as_posix()
+        except ValueError:
+            text = path.as_posix()
+    else:
+        text = path.as_posix()
+    if text.startswith("./"):
+        text = text[2:]
+    return text
+
+
+def refresh_status(write_mode: bool, group_name: str, from_step: str | None, selection_mode: str, command_count: int) -> str:
+    if command_count == 0:
+        return "no_changes"
     if group_name == "dry_run":
-        return "partial_dry_run_ok" if from_step else "dry_run_ok"
-    if group_name == "write" and not from_step:
+        return "dry_run_ok" if selection_mode == "default" else "partial_dry_run_ok"
+    if group_name == "write" and not from_step and selection_mode == "default":
         return "written"
     return "partial_written" if write_mode else "partial_dry_run_ok"
 
@@ -316,6 +435,9 @@ def build_summary(
     decisions: Path,
     selected_command_group: str,
     from_step: str | None,
+    selection_mode: str,
+    affected_paths: list[str],
+    changed_since: str | None,
     available_command_count: int,
     skipped_command_labels: list[str],
     include_followup_commands: bool,
@@ -337,6 +459,9 @@ def build_summary(
         "decisions_file": str(decisions),
         "selected_command_group": selected_command_group,
         "from_step": from_step or "",
+        "selection_mode": selection_mode,
+        "affected_paths": affected_paths,
+        "changed_since": changed_since or "",
         "available_command_count": available_command_count,
         "skipped_command_count": len(skipped_command_labels),
         "skipped_command_labels": skipped_command_labels,
@@ -431,6 +556,9 @@ def write_summary(summary: dict) -> None:
         f"- decisions_file: {summary['decisions_file']}",
         f"- selected_command_group: {summary.get('selected_command_group', '')}",
         f"- from_step: {summary.get('from_step', '')}",
+        f"- selection_mode: {summary.get('selection_mode', '')}",
+        f"- changed_since: {summary.get('changed_since', '')}",
+        f"- affected_paths: {len(summary.get('affected_paths', [])):,}",
         f"- skipped_commands: {summary.get('skipped_command_count', 0):,}/{summary.get('available_command_count', summary.get('command_count', 0)):,}",
         f"- commands: {summary.get('command_ok_rows', 0):,}/{summary.get('command_count', len(summary.get('commands', []))):,} ok / {summary.get('command_fail_rows', 0):,} fail",
         f"- post_summary_commands: {summary.get('post_summary_command_count', 0):,}",
@@ -485,7 +613,9 @@ def print_summary(summary: dict) -> None:
         f"status={summary['status']} "
         f"write={summary['write_mode']} "
         f"group={summary.get('selected_command_group', '')} "
+        f"selection={summary.get('selection_mode', '')} "
         f"from_step={summary.get('from_step', '')} "
+        f"affected={len(summary.get('affected_paths', []))} "
         f"skipped={summary.get('skipped_command_count', 0)} "
         f"commands={summary.get('command_count', len(summary['commands']))} "
         f"command_fail={summary.get('command_fail_rows', 0)} "

@@ -404,6 +404,7 @@ def build_phases(
     refresh_total = [row for row in refresh_rows if row["group"] != "error"]
     refresh_externalized = refresh_dag_externalized()
     refresh_selective_controls = refresh_has_selective_controls()
+    refresh_affected_controls = refresh_has_affected_controls()
     refresh_metadata_rows = sum(1 for row in refresh_total if row.get("inputs") and row.get("redline_targets"))
     protected_changed = any(
         refresh.get(key) is True
@@ -438,14 +439,18 @@ def build_phases(
             "metric": "write_commands",
             "value": len(refresh_write),
             "detail": (
-                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step; metadata={refresh_metadata_rows}/{len(refresh_total)}."
+                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step/affected; metadata={refresh_metadata_rows}/{len(refresh_total)}."
+                if refresh_externalized and refresh_selective_controls and refresh_affected_controls
+                else f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step; metadata={refresh_metadata_rows}/{len(refresh_total)}."
                 if refresh_externalized and refresh_selective_controls
                 else f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml."
                 if refresh_externalized
                 else f"total_declared_commands={len(refresh_total)}; orchestration is still list-based Python."
             ),
             "next_step": (
-                "Add command input/output metadata to support dependency-aware partial refresh."
+                "Add stale-output planning so affected runs can skip commands whose outputs are already current."
+                if refresh_affected_controls
+                else "Add command input/output metadata to support dependency-aware partial refresh."
                 if refresh_selective_controls
                 else "Add group/from-step selectors after the manifest has enough run history."
                 if refresh_externalized
@@ -490,6 +495,14 @@ def refresh_has_selective_controls() -> bool:
     return bool(getattr(module, "REFRESH_SELECTIVE_CONTROLS", False))
 
 
+def refresh_has_affected_controls() -> bool:
+    try:
+        module = importlib.import_module("refresh_research_library")
+    except Exception:
+        return False
+    return bool(getattr(module, "REFRESH_AFFECTED_CONTROLS", False))
+
+
 def build_recommendations(
     phases: list[dict],
     scripts: list[dict],
@@ -508,6 +521,7 @@ def build_recommendations(
     write_commands = [row for row in refresh_rows if row["group"] == "write"]
     refresh_externalized = refresh_dag_externalized()
     refresh_selective_controls = refresh_has_selective_controls()
+    refresh_affected_controls = refresh_has_affected_controls()
     builders = [row for row in scripts if row["kind"] == "builder"]
     rows = [
         {
@@ -525,16 +539,20 @@ def build_recommendations(
         {
             "priority": 2,
             "area": "orchestration",
-            "title": "Add command IO metadata",
+            "title": "Add stale-output planning",
             "why": (
-                f"{len(write_commands)} write-mode commands support group/from-step selectors."
+                f"{len(write_commands)} write-mode commands support affected-path selectors."
+                if refresh_affected_controls
+                else f"{len(write_commands)} write-mode commands support group/from-step selectors."
                 if refresh_selective_controls
                 else f"{len(write_commands)} write-mode commands are declared in config/refresh_workflow.yaml."
                 if refresh_externalized
                 else f"{len(write_commands)} write-mode commands are currently ordered as Python lists."
             ),
             "recommended_next_step": (
-                "Annotate manifest commands with inputs, outputs, and redline targets."
+                "Compare command inputs/outputs by mtime or fingerprint before running affected suffixes."
+                if refresh_affected_controls
+                else "Annotate manifest commands with inputs, outputs, and redline targets."
                 if refresh_selective_controls
                 else "Add --group and --from-step selectors with the existing protected-file guard."
                 if refresh_externalized
