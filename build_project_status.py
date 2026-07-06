@@ -43,6 +43,7 @@ STATIC_JSON = OUTPUT_DIR / "static_view_validation" / "static_view_validation_re
 CATALOGUE_AUDIT_JSON = OUTPUT_DIR / "catalogue_audit" / "catalogue_audit_readiness.json"
 CATALOGUE_SYNC_JSON = OUTPUT_DIR / "catalogue_sync_preflight" / "catalogue_sync_preflight_readiness.json"
 ARCHITECTURE_AUDIT_JSON = OUTPUT_DIR / "architecture_audit" / "architecture_audit_readiness.json"
+SCRIPT_CONSOLIDATION_JSON = OUTPUT_DIR / "script_consolidation" / "script_consolidation_readiness.json"
 RAG_COVERAGE_JSON = OUTPUT_DIR / "rag_text_coverage" / "rag_text_coverage_readiness.json"
 RAG_EXECUTION_JSON = OUTPUT_DIR / "rag_execution_packet" / "rag_execution_packet_readiness.json"
 P2_PLAN_JSON = OUTPUT_DIR / "p2_rule_plan" / "p2_readiness.json"
@@ -131,6 +132,7 @@ def load_sources() -> dict:
         "catalogue_audit": read_json(CATALOGUE_AUDIT_JSON),
         "catalogue_sync": read_json(CATALOGUE_SYNC_JSON),
         "architecture_audit": read_json(ARCHITECTURE_AUDIT_JSON),
+        "script_consolidation": read_json(SCRIPT_CONSOLIDATION_JSON),
         "rag_coverage": read_json(RAG_COVERAGE_JSON),
         "rag_execution": read_json(RAG_EXECUTION_JSON),
         "p2_plan": read_json(P2_PLAN_JSON),
@@ -155,6 +157,7 @@ def build_scorecard(sources: dict) -> list[dict]:
     catalogue = sources["catalogue_audit"]
     catalogue_sync = sources["catalogue_sync"]
     architecture = sources["architecture_audit"]
+    script_consolidation = sources["script_consolidation"]
     next_actions = sources["next_actions"]
     confirmation = sources["confirmation_impact"]
     redline = sources["redline_actions"]
@@ -190,6 +193,17 @@ def build_scorecard(sources: dict) -> list[dict]:
         architecture.get("status", "missing"),
         f"scripts={architecture.get('root_script_rows', 0)} config_candidates={architecture.get('config_externalization_candidates', 0)} refresh_commands={architecture.get('refresh_command_rows', 0)} recommendations={architecture.get('recommendation_rows', 0)}",
         architecture.get("html_file") or "architecture_audit/architecture_audit.html",
+    )
+    add_score(
+        rows,
+        "architecture",
+        "ok"
+        if script_consolidation.get("ready") and to_int(script_consolidation.get("fail_rows")) == 0
+        else "warn",
+        "script_consolidation_plan",
+        script_consolidation.get("status", "missing"),
+        f"families={script_consolidation.get('family_rows', 0)} probe_ready={script_consolidation.get('probe_ready_rows', 0)} recommended={script_consolidation.get('recommended_family_id', '')}",
+        script_consolidation.get("html_file") or "script_consolidation/script_consolidation.html",
     )
     add_score(rows, "classification", "warn" if diagnostics_total else "ok", "diagnostic_report_refs", diagnostics_total, "P1 diagnostic references across issue types", "diagnostics/diagnostics_index.csv")
     add_score(rows, "catalogue", "warn" if to_int(catalogue.get("missing_links")) else "ok", "missing_symlinks", to_int(catalogue.get("missing_links")), f"conflicts={catalogue.get('conflict_links', 0)} source_missing={catalogue.get('source_missing_rows', 0)}", "catalogue_audit/catalogue_audit.html")

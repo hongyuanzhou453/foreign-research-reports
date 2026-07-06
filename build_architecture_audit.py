@@ -19,7 +19,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from lib.io_utils import read_json, to_int, write_csv, write_json
+from lib.io_utils import clean, read_json, to_int, write_csv, write_json
 from lib.paths import BASE_DIR, OUTPUT_DIR, relative_to_output, resolve_workspace_path
 
 
@@ -38,6 +38,7 @@ HTML_FILENAME = "architecture_audit.html"
 
 HEALTH_JSON = OUTPUT_DIR / "health" / "library_health.json"
 REFRESH_JSON = OUTPUT_DIR / "refresh" / "last_refresh.json"
+SCRIPT_CONSOLIDATION_JSON = OUTPUT_DIR / "script_consolidation" / "script_consolidation_readiness.json"
 
 PHASE_FIELDS = ["phase", "area", "status", "metric", "value", "detail", "next_step"]
 SCRIPT_FIELDS = ["file", "kind", "lines", "top_level_functions", "imports_lib", "has_main_guard", "local_helper_defs"]
@@ -106,13 +107,32 @@ def main() -> None:
     output_dir = resolve_workspace_path(args.output_dir)
     health = read_json(HEALTH_JSON)
     refresh = read_json(REFRESH_JSON)
+    script_consolidation = read_json(SCRIPT_CONSOLIDATION_JSON)
     scripts = inspect_scripts()
     config_rows = inspect_config()
     config_targets = build_config_targets(config_rows)
     refresh_rows = inspect_refresh_commands()
-    phases = build_phases(health, refresh, scripts, config_rows, refresh_rows)
-    recommendations = build_recommendations(phases, scripts, config_rows, config_targets, refresh_rows)
-    readiness = build_readiness(output_dir, health, refresh, scripts, config_rows, config_targets, refresh_rows, phases, recommendations)
+    phases = build_phases(health, refresh, script_consolidation, scripts, config_rows, refresh_rows)
+    recommendations = build_recommendations(
+        phases,
+        scripts,
+        config_rows,
+        config_targets,
+        refresh_rows,
+        script_consolidation,
+    )
+    readiness = build_readiness(
+        output_dir,
+        health,
+        refresh,
+        script_consolidation,
+        scripts,
+        config_rows,
+        config_targets,
+        refresh_rows,
+        phases,
+        recommendations,
+    )
     index_rows = build_index(phases, scripts, config_rows, config_targets, refresh_rows, recommendations)
 
     if args.dry_run:
@@ -392,6 +412,7 @@ def inspect_refresh_commands() -> list[dict]:
 def build_phases(
     health: dict,
     refresh: dict,
+    script_consolidation: dict,
     scripts: list[dict],
     config_rows: list[dict],
     refresh_rows: list[dict],
@@ -413,6 +434,9 @@ def build_phases(
         refresh.get(key) is True
         for key in ("db_mtime_changed", "pdf_count_changed", "metadata_count_changed", "protected_file_changed")
     )
+    script_plan_ready = script_consolidation.get("ready") and to_int(script_consolidation.get("fail_rows")) == 0
+    probe_ready_rows = to_int(script_consolidation.get("probe_ready_rows"))
+    recommended_family = script_consolidation.get("recommended_family_id") or "none"
     rows = [
         {
             "phase": "Phase 1",
@@ -472,11 +496,20 @@ def build_phases(
         {
             "phase": "Phase 3",
             "area": "script_consolidation",
-            "status": "needs_plan" if len(builder_rows) > 10 else "ok",
+            "status": "plan_ready" if script_plan_ready else ("needs_plan" if len(builder_rows) > 10 else "ok"),
             "metric": "builder_scripts",
             "value": len(builder_rows),
-            "detail": f"root_scripts={len(scripts)}; target is fewer entrypoints with shared render/table helpers.",
-            "next_step": "Group builders by workflow family before merging entrypoints.",
+            "detail": (
+                f"root_scripts={len(scripts)}; builder_scripts={len(builder_rows)}; plan=ready; "
+                f"probe_ready={probe_ready_rows}; recommended_family={recommended_family}."
+                if script_plan_ready
+                else f"root_scripts={len(scripts)}; target is fewer entrypoints with shared render/table helpers."
+            ),
+            "next_step": (
+                "Run the recommended affected-path probe before any script merge."
+                if script_plan_ready
+                else "Group builders by workflow family before merging entrypoints."
+            ),
         },
         {
             "phase": "Safety",
@@ -538,6 +571,7 @@ def build_recommendations(
     config_rows: list[dict],
     config_targets: list[dict],
     refresh_rows: list[dict],
+    script_consolidation: dict,
 ) -> list[dict]:
     config_candidates = [row for row in config_rows if row["externalization_candidate"] == "yes"]
     externalized_configs = [row for row in config_rows if row["externalization_candidate"] == "done"]
@@ -555,6 +589,9 @@ def build_recommendations(
     refresh_generated_inputs = refresh_generated_input_count([row for row in refresh_rows if row["group"] != "error"])
     refresh_dependency_coverage = refresh_generated_inputs >= 300
     builders = [row for row in scripts if row["kind"] == "builder"]
+    script_plan_ready = script_consolidation.get("ready") and to_int(script_consolidation.get("fail_rows")) == 0
+    probe_ready_rows = to_int(script_consolidation.get("probe_ready_rows"))
+    recommended_probe = clean(script_consolidation.get("recommended_probe_command"))
     rows = [
         {
             "priority": 1,
@@ -604,9 +641,17 @@ def build_recommendations(
         {
             "priority": 3,
             "area": "script_surface",
-            "title": "Consolidate builder families after DAG is explicit",
-            "why": f"{len(builders)} root builder scripts still exist.",
-            "recommended_next_step": "Merge only families with identical IO/rendering contracts; keep redline packets separate.",
+            "title": "Run the Phase 3 script-family probe",
+            "why": (
+                f"{len(builders)} root builder scripts still exist; script-consolidation plan has {probe_ready_rows} probe-ready families."
+                if script_plan_ready
+                else f"{len(builders)} root builder scripts still exist."
+            ),
+            "recommended_next_step": (
+                recommended_probe
+                if script_plan_ready and recommended_probe
+                else "Merge only families with identical IO/rendering contracts; keep redline packets separate."
+            ),
             "writes_target": "code only",
             "requires_confirmation": "no",
         },
@@ -618,6 +663,7 @@ def build_readiness(
     output_dir: Path,
     health: dict,
     refresh: dict,
+    script_consolidation: dict,
     scripts: list[dict],
     config_rows: list[dict],
     config_targets: list[dict],
@@ -627,12 +673,21 @@ def build_readiness(
 ) -> dict:
     statuses = Counter(row["status"] for row in phases)
     relative_output_dir = relative_to_output(output_dir)
+    script_plan_ready = script_consolidation.get("ready") and to_int(script_consolidation.get("fail_rows")) == 0
     return {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "status": "ready_for_phase2_planning" if statuses.get("fail", 0) == 0 else "blocked",
+        "status": (
+            "ready_for_phase3_probe"
+            if script_plan_ready and statuses.get("fail", 0) == 0
+            else ("ready_for_phase2_planning" if statuses.get("fail", 0) == 0 else "blocked")
+        ),
         "ready": statuses.get("fail", 0) == 0,
         "phase_rows": len(phases),
         "root_script_rows": len(scripts),
+        "script_consolidation_status": script_consolidation.get("status", "missing"),
+        "script_consolidation_probe_ready_rows": to_int(script_consolidation.get("probe_ready_rows")),
+        "script_consolidation_family_rows": to_int(script_consolidation.get("family_rows")),
+        "script_consolidation_file": script_consolidation.get("html_file", ""),
         "config_rows": len(config_rows),
         "config_externalization_candidates": sum(row["externalization_candidate"] == "yes" for row in config_rows),
         "config_externalized_rows": sum(row["externalization_candidate"] == "done" for row in config_rows),
@@ -643,7 +698,10 @@ def build_readiness(
         "refresh_output_rows": sum(1 for row in refresh_rows if row.get("outputs")),
         "recommendation_rows": len(recommendations),
         "ok_rows": statuses.get("ok", 0),
-        "warn_rows": statuses.get("warn", 0) + statuses.get("ready_for_plan", 0) + statuses.get("needs_plan", 0),
+        "warn_rows": statuses.get("warn", 0)
+        + statuses.get("ready_for_plan", 0)
+        + statuses.get("needs_plan", 0)
+        + statuses.get("plan_ready", 0),
         "fail_rows": statuses.get("fail", 0),
         "health_generated_at": health.get("generated_at"),
         "refresh_generated_at": refresh.get("generated_at"),
@@ -706,6 +764,8 @@ def write_report(
         f"- generated_at: {readiness['generated_at']}",
         f"- status: {readiness['status']}",
         f"- root_scripts: {readiness['root_script_rows']:,}",
+        f"- script_consolidation_status: {readiness['script_consolidation_status']}",
+        f"- script_consolidation_probe_ready_rows: {readiness['script_consolidation_probe_ready_rows']:,}",
         f"- config_externalization_candidates: {readiness['config_externalization_candidates']:,}",
         f"- config_externalized_rows: {readiness['config_externalized_rows']:,}",
         f"- config_target_files: {readiness['config_target_rows']:,}",

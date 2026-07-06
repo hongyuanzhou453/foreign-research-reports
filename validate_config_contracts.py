@@ -47,9 +47,9 @@ GOLDEN_CSV = OUTPUT_SUBDIR / "classification_golden_samples.csv"
 INDEX_CSV = OUTPUT_SUBDIR / "config_contracts_index.csv"
 REPORT_MD = OUTPUT_SUBDIR / "config_contracts.md"
 EXPECTED_REFRESH_GROUP_COUNTS = {
-    "dry_run": 33,
-    "write": 38,
-    "post_summary": 7,
+    "dry_run": 34,
+    "write": 39,
+    "post_summary": 8,
     "final_consistency": 3,
 }
 EXPECTED_REFRESH_SELECTOR_ANCHORS = {
@@ -58,6 +58,7 @@ EXPECTED_REFRESH_SELECTOR_ANCHORS = {
     "final_consistency": ["static_view_validation_after_post_summary"],
 }
 EXPECTED_REFRESH_POST_SUMMARY_ORDER = [
+    "script_consolidation_after_refresh_summary",
     "architecture_audit_after_refresh_summary",
     "next_actions_after_refresh_summary",
     "manual_review_worklist_after_refresh_summary",
@@ -66,7 +67,7 @@ EXPECTED_REFRESH_POST_SUMMARY_ORDER = [
     "project_status_after_refresh_summary",
     "artifact_manifest_after_post_summary",
 ]
-EXPECTED_REFRESH_OUTPUT_ROWS = 46
+EXPECTED_REFRESH_OUTPUT_ROWS = 48
 
 CHECK_FIELDS = ["name", "status", "detail"]
 SHAPE_FIELDS = ["name", "kind", "size", "detail"]
@@ -345,7 +346,7 @@ def build_checks() -> list[dict]:
         check(
             "refresh_workflow_affected_selectors",
             refresh_workflow_affected_selectors(),
-            "config/entities.yaml->config_contracts_dry_run build_architecture_audit.py->py_compile validate_static_views.py->static_view_validation_after_post_summary output/review_evidence->review_evidence",
+            "config/entities.yaml->config_contracts_dry_run build_architecture_audit.py->py_compile validate_static_views.py->static_view_validation_after_post_summary output/review_evidence->review_evidence output/script_consolidation->script_consolidation_plan",
         ),
         check(
             "refresh_workflow_stale_planning",
@@ -391,6 +392,7 @@ def expected_refresh_generated_inputs() -> dict[str, list[str]]:
         "output/rag_extract_plan/",
         "output/rag_extract_preflight/",
         "output/rag_execution_packet/",
+        "output/script_consolidation/",
     ]
     manual_review_inputs = [
         "output/next_actions/",
@@ -414,6 +416,7 @@ def expected_refresh_generated_inputs() -> dict[str, list[str]]:
         "output/catalogue_audit/",
         "output/catalogue_sync_preflight/",
         "output/architecture_audit/",
+        "output/script_consolidation/",
     ]
     confirmation_inputs = [
         "output/next_actions/",
@@ -441,6 +444,7 @@ def expected_refresh_generated_inputs() -> dict[str, list[str]]:
         "output/refresh/",
         "output/rule_candidates/",
         "output/static_view_validation/",
+        "output/script_consolidation/",
     ]
     artifact_manifest_inputs = [
         "output/research_dashboard.html",
@@ -468,6 +472,7 @@ def expected_refresh_generated_inputs() -> dict[str, list[str]]:
         "output/catalogue_audit/",
         "output/catalogue_sync_preflight/",
         "output/architecture_audit/",
+        "output/script_consolidation/",
         "output/next_actions/",
         "output/confirmation_impact/",
         "output/redline_actions/",
@@ -502,6 +507,7 @@ def expected_refresh_generated_inputs() -> dict[str, list[str]]:
         "output/catalogue_audit/",
         "output/catalogue_sync_preflight/",
         "output/architecture_audit/",
+        "output/script_consolidation/",
         "output/next_actions/",
         "output/confirmation_impact/",
         "output/redline_actions/",
@@ -523,6 +529,7 @@ def expected_refresh_generated_inputs() -> dict[str, list[str]]:
         "output/manual_review_worklist/",
         "output/catalogue_audit/",
         "output/catalogue_sync_preflight/",
+        "output/script_consolidation/",
     ]
     return {
         "dashboard_pass_1": dashboard_inputs,
@@ -569,8 +576,10 @@ def expected_refresh_generated_inputs() -> dict[str, list[str]]:
         "review_import_plan": ["output/review_packets/", "output/rule_candidates/"],
         "p2_rule_plan": ["output/rule_candidates/"],
         "catalogue_sync_preflight": ["output/catalogue_audit/"],
-        "architecture_audit": ["output/health/", "output/refresh/"],
-        "architecture_audit_after_refresh_summary": ["output/health/", "output/refresh/"],
+        "script_consolidation_plan": ["output/refresh/"],
+        "script_consolidation_after_refresh_summary": ["output/refresh/"],
+        "architecture_audit": ["output/health/", "output/refresh/", "output/script_consolidation/"],
+        "architecture_audit_after_refresh_summary": ["output/health/", "output/refresh/", "output/script_consolidation/"],
         "next_actions": next_actions_inputs,
         "next_actions_after_refresh_summary": next_actions_inputs,
         "confirmation_impact": confirmation_inputs,
@@ -671,6 +680,7 @@ def refresh_workflow_affected_selectors() -> bool:
     final_static_index = first_affected_command_index(final_consistency, ["validate_static_views.py"])
     write_review_evidence_index = first_affected_command_index(write, ["output/review_evidence/"])
     write_p2_rule_plan_index = first_affected_command_index(write, ["output/p2_rule_plan/"])
+    write_script_plan_index = first_affected_command_index(write, ["output/script_consolidation/"])
     return (
         dry_config_index is not None
         and dry_run[dry_config_index]["label"] == "config_contracts_dry_run"
@@ -682,6 +692,8 @@ def refresh_workflow_affected_selectors() -> bool:
         and write[write_review_evidence_index]["label"] == "review_evidence"
         and write_p2_rule_plan_index is not None
         and write[write_p2_rule_plan_index]["label"] == "p2_rule_plan"
+        and write_script_plan_index is not None
+        and write[write_script_plan_index]["label"] == "script_consolidation_plan"
     )
 
 

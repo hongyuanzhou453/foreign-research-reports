@@ -44,6 +44,7 @@ MANIFEST = OUTPUT_DIR / "manifest" / "artifact_manifest.json"
 CATALOGUE_AUDIT = OUTPUT_DIR / "catalogue_audit" / "catalogue_audit_readiness.json"
 CATALOGUE_SYNC_PREFLIGHT = OUTPUT_DIR / "catalogue_sync_preflight" / "catalogue_sync_preflight_readiness.json"
 ARCHITECTURE_AUDIT = OUTPUT_DIR / "architecture_audit" / "architecture_audit_readiness.json"
+SCRIPT_CONSOLIDATION = OUTPUT_DIR / "script_consolidation" / "script_consolidation_readiness.json"
 
 ACTION_FIELDS = [
     "priority",
@@ -131,6 +132,7 @@ def load_payloads() -> dict[str, dict]:
         "catalogue_audit": read_json(CATALOGUE_AUDIT),
         "catalogue_sync_preflight": read_json(CATALOGUE_SYNC_PREFLIGHT),
         "architecture_audit": read_json(ARCHITECTURE_AUDIT),
+        "script_consolidation": read_json(SCRIPT_CONSOLIDATION),
     }
 
 
@@ -149,6 +151,7 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
     catalogue = payloads["catalogue_audit"]
     catalogue_sync = payloads["catalogue_sync_preflight"]
     architecture = payloads["architecture_audit"]
+    script_consolidation = payloads["script_consolidation"]
 
     add_action(
         actions,
@@ -269,7 +272,29 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
     add_action(
         actions,
         priority=7,
-        action_id="STATIC_VIEW_HEALTH_21",
+        action_id="PHASE3_FAST_LANE_PROBE",
+        lane="architecture",
+        status="ready_for_probe" if script_consolidation.get("ready") else "blocked",
+        title="执行 Phase 3 fast lane 脚本收敛探针",
+        why=(
+            f"脚本收敛计划已分出 {to_int(script_consolidation.get('family_rows')):,} 个 family，"
+            f"{to_int(script_consolidation.get('probe_ready_rows')):,} 个可先探针；推荐从 "
+            f"{clean(script_consolidation.get('recommended_family_id')) or 'fast_lane_review'} 开始。"
+        ),
+        next_step="先跑推荐 affected-path probe，只验证刷新 DAG 和输出边界；通过后再考虑真正合并入口脚本。",
+        command=clean(script_consolidation.get("recommended_probe_command")),
+        requires_confirmation="no",
+        writes_target="output/ derived artifacts",
+        risk_level="low",
+        impact_count=to_int(script_consolidation.get("probe_ready_rows")),
+        primary_file=clean(script_consolidation.get("html_file")),
+        secondary_file=clean(script_consolidation.get("probes_file")),
+    )
+
+    add_action(
+        actions,
+        priority=8,
+        action_id=f"STATIC_VIEW_HEALTH_{to_int(static_views.get('check_rows'))}",
         lane="quality_gate",
         status="ok" if static_views.get("ready") else "blocked",
         title="静态页面验证保持通过",
@@ -287,7 +312,7 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
     non_ok = [row for row in health.get("checks", []) if row.get("status") != "ok"]
     add_action(
         actions,
-        priority=8,
+        priority=9,
         action_id="ARCHITECTURE_PHASE2_READINESS",
         lane="architecture",
         status="ready_for_plan" if architecture.get("ready") else "blocked",
@@ -309,7 +334,7 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
 
     add_action(
         actions,
-        priority=9,
+        priority=10,
         action_id="HEALTH_SINGLE_WARN",
         lane="quality_gate",
         status="known_warn" if non_ok and not any(row.get("status") == "fail" for row in non_ok) else "needs_attention",
@@ -409,6 +434,19 @@ def build_checks(payloads: dict[str, dict], actions: list[dict]) -> list[dict]:
         f"config_candidates={payloads['architecture_audit'].get('config_externalization_candidates')} "
         f"fail={payloads['architecture_audit'].get('fail_rows')}",
         "architecture_audit/architecture_audit_readiness.json",
+    )
+    add(
+        "script_consolidation_ready",
+        "ok"
+        if payloads["script_consolidation"].get("ready")
+        and payloads["script_consolidation"].get("fail_rows", 1) == 0
+        else "warn",
+        "status="
+        f"{payloads['script_consolidation'].get('status')} "
+        f"families={payloads['script_consolidation'].get('family_rows')} "
+        f"probe_ready={payloads['script_consolidation'].get('probe_ready_rows')} "
+        f"fail={payloads['script_consolidation'].get('fail_rows')}",
+        "script_consolidation/script_consolidation_readiness.json",
     )
     return checks
 

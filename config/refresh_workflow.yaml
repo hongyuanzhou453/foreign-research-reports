@@ -30,6 +30,7 @@
     "build_review_packets.py",
     "formalize_p2_output.py",
     "import_review_decisions.py",
+    "plan_script_consolidation.py",
     "plan_p2_rule_updates.py",
     "refresh_research_library.py",
     "validate_static_views.py",
@@ -693,6 +694,29 @@
         ]
       },
       {
+        "label": "script_consolidation_dry_run",
+        "cmd": [
+          "{python}",
+          "plan_script_consolidation.py",
+          "--dry-run"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "plan_script_consolidation.py",
+          "refresh_research_library.py",
+          "output/refresh/"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
         "label": "architecture_audit_dry_run",
         "cmd": [
           "{python}",
@@ -1013,7 +1037,8 @@
           "output/rag_text_coverage/",
           "output/rag_extract_plan/",
           "output/rag_extract_preflight/",
-          "output/rag_execution_packet/"
+          "output/rag_execution_packet/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -1647,6 +1672,30 @@
         ]
       },
       {
+        "label": "script_consolidation_plan",
+        "cmd": [
+          "{python}",
+          "plan_script_consolidation.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "plan_script_consolidation.py",
+          "refresh_research_library.py",
+          "output/refresh/"
+        ],
+        "outputs": [
+          "output/script_consolidation/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
         "label": "architecture_audit",
         "cmd": [
           "{python}",
@@ -1661,7 +1710,8 @@
           "output/2025_report_meta.jsonl",
           "output/2026_report_meta.jsonl",
           "output/health/",
-          "output/refresh/"
+          "output/refresh/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/architecture_audit/"
@@ -1702,7 +1752,8 @@
           "output/refresh/",
           "output/catalogue_audit/",
           "output/catalogue_sync_preflight/",
-          "output/architecture_audit/"
+          "output/architecture_audit/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/next_actions/"
@@ -1807,7 +1858,8 @@
           "output/redline_actions/",
           "output/refresh/",
           "output/rule_candidates/",
-          "output/static_view_validation/"
+          "output/static_view_validation/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/project_status/"
@@ -1866,7 +1918,8 @@
           "output/project_status/",
           "output/static_view_validation/",
           "output/health/",
-          "output/refresh/"
+          "output/refresh/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/manifest/"
@@ -1921,7 +1974,8 @@
           "output/rag_text_coverage/",
           "output/rag_extract_plan/",
           "output/rag_extract_preflight/",
-          "output/rag_execution_packet/"
+          "output/rag_execution_packet/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -1961,7 +2015,8 @@
           "output/project_status/",
           "output/manual_review_worklist/",
           "output/catalogue_audit/",
-          "output/catalogue_sync_preflight/"
+          "output/catalogue_sync_preflight/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/static_view_validation/"
@@ -2098,7 +2153,8 @@
           "output/redline_actions/",
           "output/refresh/",
           "output/rule_candidates/",
-          "output/static_view_validation/"
+          "output/static_view_validation/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/project_status/"
@@ -2153,7 +2209,8 @@
           "output/rag_text_coverage/",
           "output/rag_extract_plan/",
           "output/rag_extract_preflight/",
-          "output/rag_execution_packet/"
+          "output/rag_execution_packet/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -2171,6 +2228,30 @@
     ],
     "post_summary": [
       {
+        "label": "script_consolidation_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "plan_script_consolidation.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "plan_script_consolidation.py",
+          "refresh_research_library.py",
+          "output/refresh/"
+        ],
+        "outputs": [
+          "output/script_consolidation/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
         "label": "architecture_audit_after_refresh_summary",
         "cmd": [
           "{python}",
@@ -2185,7 +2266,8 @@
           "output/2025_report_meta.jsonl",
           "output/2026_report_meta.jsonl",
           "output/health/",
-          "output/refresh/"
+          "output/refresh/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/architecture_audit/"
@@ -2226,7 +2308,8 @@
           "output/refresh/",
           "output/catalogue_audit/",
           "output/catalogue_sync_preflight/",
-          "output/architecture_audit/"
+          "output/architecture_audit/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/next_actions/"
@@ -2363,7 +2446,8 @@
           "output/redline_actions/",
           "output/refresh/",
           "output/rule_candidates/",
-          "output/static_view_validation/"
+          "output/static_view_validation/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/project_status/"
@@ -2422,7 +2506,8 @@
           "output/project_status/",
           "output/static_view_validation/",
           "output/health/",
-          "output/refresh/"
+          "output/refresh/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/manifest/"
@@ -2483,7 +2568,8 @@
           "output/project_status/",
           "output/manifest/",
           "output/static_view_validation/",
-          "output/refresh/"
+          "output/refresh/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/health/"
@@ -2538,7 +2624,8 @@
           "output/rag_text_coverage/",
           "output/rag_extract_plan/",
           "output/rag_extract_preflight/",
-          "output/rag_execution_packet/"
+          "output/rag_execution_packet/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -2578,7 +2665,8 @@
           "output/project_status/",
           "output/manual_review_worklist/",
           "output/catalogue_audit/",
-          "output/catalogue_sync_preflight/"
+          "output/catalogue_sync_preflight/",
+          "output/script_consolidation/"
         ],
         "outputs": [
           "output/static_view_validation/"

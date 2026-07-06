@@ -45,6 +45,8 @@ REDLINE_ACTIONS_HTML = OUTPUT_DIR / "redline_actions" / "redline_actions.html"
 REDLINE_ACTIONS_READINESS = OUTPUT_DIR / "redline_actions" / "redline_actions_readiness.json"
 PROJECT_STATUS_HTML = OUTPUT_DIR / "project_status" / "project_status.html"
 PROJECT_STATUS_READINESS = OUTPUT_DIR / "project_status" / "project_status_readiness.json"
+SCRIPT_CONSOLIDATION_HTML = OUTPUT_DIR / "script_consolidation" / "script_consolidation.html"
+SCRIPT_CONSOLIDATION_READINESS = OUTPUT_DIR / "script_consolidation" / "script_consolidation_readiness.json"
 MANUAL_REVIEW_HTML = OUTPUT_DIR / "manual_review_worklist" / "manual_review.html"
 MANUAL_REVIEW_READINESS = OUTPUT_DIR / "manual_review_worklist" / "manual_review_readiness.json"
 CATALOGUE_AUDIT_READINESS = OUTPUT_DIR / "catalogue_audit" / "catalogue_audit_readiness.json"
@@ -76,6 +78,7 @@ def main() -> None:
     confirmation_impact_readiness = read_json(CONFIRMATION_IMPACT_READINESS)
     redline_actions_readiness = read_json(REDLINE_ACTIONS_READINESS)
     project_status_readiness = read_json(PROJECT_STATUS_READINESS)
+    script_consolidation_readiness = read_json(SCRIPT_CONSOLIDATION_READINESS)
     manual_review_readiness = read_json(MANUAL_REVIEW_READINESS)
     catalogue_audit_readiness = read_json(CATALOGUE_AUDIT_READINESS)
     catalogue_sync_readiness = read_json(CATALOGUE_SYNC_READINESS)
@@ -98,6 +101,7 @@ def main() -> None:
     confirmation_impact_payload = validate_confirmation_impact(checks, confirmation_impact_readiness)
     redline_actions_payload = validate_redline_actions(checks, redline_actions_readiness)
     project_status_payload = validate_project_status(checks, project_status_readiness)
+    script_consolidation_payload = validate_script_consolidation(checks, script_consolidation_readiness)
     manual_review_payload = validate_manual_review_worklist(checks, manual_review_readiness)
     catalogue_payload = validate_catalogue_audit(checks, catalogue_audit_readiness)
     catalogue_sync_payload = validate_catalogue_sync(checks, catalogue_sync_readiness)
@@ -111,6 +115,7 @@ def main() -> None:
             "confirmation_impact": confirmation_impact_payload,
             "redline_actions": redline_actions_payload,
             "project_status": project_status_payload,
+            "script_consolidation": script_consolidation_payload,
             "manual_review_worklist": manual_review_payload,
             "catalogue_audit": catalogue_payload,
             "catalogue_sync": catalogue_sync_payload,
@@ -133,6 +138,7 @@ def main() -> None:
         "confirmation_impact_html": "confirmation_impact/confirmation_impact.html",
         "redline_actions_html": "redline_actions/redline_actions.html",
         "project_status_html": "project_status/project_status.html",
+        "script_consolidation_html": "script_consolidation/script_consolidation.html",
         "manual_review_html": "manual_review_worklist/manual_review.html",
         "catalogue_audit_html": "catalogue_audit/catalogue_audit.html",
         "catalogue_sync_html": "catalogue_sync_preflight/catalogue_sync_preflight.html",
@@ -873,6 +879,64 @@ def validate_project_status(checks: list[dict], readiness: dict) -> dict:
         else "fail",
         f"html={embedded.get('html_file')} scorecard={embedded.get('scorecard_file')} roadmap={embedded.get('roadmap_file')}",
         "output/project_status/project_status_readiness.json",
+    )
+    return payload
+
+
+def validate_script_consolidation(checks: list[dict], readiness: dict) -> dict:
+    text = read_text(SCRIPT_CONSOLIDATION_HTML)
+    add_check(
+        checks,
+        "script_consolidation_html_exists",
+        "ok" if SCRIPT_CONSOLIDATION_HTML.exists() and len(text) > 5000 else "fail",
+        f"exists={SCRIPT_CONSOLIDATION_HTML.exists()} bytes={len(text)}",
+        "output/script_consolidation/script_consolidation.html",
+    )
+    payload = extract_json_script(text, "payload")
+    add_check(
+        checks,
+        "script_consolidation_payload_parse",
+        "ok" if payload else "fail",
+        f"keys={len(payload) if isinstance(payload, dict) else 0}",
+        "output/script_consolidation/script_consolidation.html#payload",
+    )
+    if not payload:
+        return {}
+
+    embedded = payload.get("readiness") or {}
+    families = payload.get("families") or []
+    candidates = payload.get("candidates") or []
+    probes = payload.get("probes") or []
+    recommended_probe = readiness.get("recommended_probe_command")
+    add_check(
+        checks,
+        "script_consolidation_status_matches_json",
+        "ok" if embedded.get("status") == readiness.get("status") and embedded.get("ready") == readiness.get("ready") else "fail",
+        f"html={embedded.get('status')} json={readiness.get('status')}",
+        "output/script_consolidation/script_consolidation.html#payload",
+    )
+    add_check(
+        checks,
+        "script_consolidation_row_counts",
+        "ok"
+        if len(families) == to_int(readiness.get("family_rows"))
+        and len(candidates) == to_int(readiness.get("candidate_rows"))
+        and len(probes) == to_int(readiness.get("probe_rows"))
+        and to_int(readiness.get("fail_rows")) == 0
+        else "fail",
+        "families="
+        f"{len(families)}/{readiness.get('family_rows')} "
+        f"candidates={len(candidates)}/{readiness.get('candidate_rows')} "
+        f"probes={len(probes)}/{readiness.get('probe_rows')} "
+        f"fail={readiness.get('fail_rows')}",
+        "output/script_consolidation/script_consolidation.html#payload",
+    )
+    add_check(
+        checks,
+        "script_consolidation_recommended_probe_present",
+        "ok" if recommended_probe and any(row.get("write_probe_command") == recommended_probe for row in probes) else "fail",
+        f"recommended={recommended_probe}",
+        "output/script_consolidation/script_consolidation_probes.csv",
     )
     return payload
 
