@@ -1,0 +1,70 @@
+# HANDOFF — 外资研报库架构重构
+
+> 最后更新：2026-07-06 · 工作目录在 U 盘 `/Volumes/NAMEZY/外资研报`（可能已拔出）
+> 接手第一步：`pwd` 确认在项目根 → 读本文件 → 读 `AGENTS.md` → `git log --oneline -20`
+
+## 一句话现状
+
+代码侧重构 Phase 0/1/2 **已完成并提交**（git 工作树干净）；Phase 3（脚本合并）**只到计划就绪，未执行**；**数据侧两件事完全没做**：分类修复未落盘到正式元数据、RAG 正文提取未重启。
+
+## 环境红线（换机器/重插盘必看）
+
+- **Python 解释器**：默认 `python3`（homebrew 3.14）**没装 pypdf**。任何碰 `rag_system/pdf_processor` 的命令必须用 `/opt/anaconda3/bin/python3`（或 `/usr/bin/python3`）。纯分类/build 脚本用哪个都行。
+- **工作目录在 U 盘**，路径含中文与空格，命令里务必用引号包裹绝对路径。
+- **不是 GitHub 仓库**，只有本地 `master` 分支。没有 remote，`git push` 不适用。
+- 本机记忆在 `~/.claude/projects/-Volumes-NAMEZY-----/memory/`（**不在盘上**，换机器读不到）。
+
+## 阶段进度（项目自带追踪：`output/architecture_audit/architecture_audit.md`）
+
+| 阶段 | 状态 | 说明 |
+|---|---|---|
+| Phase 0 止血 | ✅ 已提交 | pipeline.py 路径 bug、短关键词词边界、config 冲突 key、券商映射(CACIB→东方汇理/SocGen→法国兴业)、日期正则 |
+| Phase 1 共享库 | ✅ 已提交 | `lib/`（paths/io_utils/integrity/config_loader/fast_lane）；helper 复制违规=0，由 validate_library 守卫 |
+| Phase 2 config 外置 | ✅ 已提交 | 规则数据 → `config/*.yaml`（brokers/classification_rules/entities）经 `lib/config_loader.py` 加载；刷新 DAG → `config/refresh_workflow.yaml`（84 命令，支持 --group/--from-step/--affected-by/--skip-fresh 选择器） |
+| Phase 3 脚本合并 | ⏸ 计划就绪·未执行 | 23 个 builder 脚本仍在，6 个 fast_lane 脚本仍独立；3B 已抽 `lib/fast_lane.py` helper。**下一步先跑 probe 再合并**（见下） |
+
+数字：根目录 35 个 .py，约 28,577 行。相比重构前 27,792 行略增（新增了自追踪脚本 `build_architecture_audit.py`/`plan_script_consolidation.py` 和 config 加载层），但重复样板已大幅收敛；行数下降要等 Phase 3 合并才体现。
+
+## 数据侧未完成（最重要——别忘）
+
+这两件是我 07-04 审查时 flag、用户已批准方向、但至今**代码改了、数据没跑**的断点：
+
+### 1. 分类修复未落盘到正式 JSONL
+- 现状：`output/{2025,2026}_report_meta.jsonl` 里券商还是旧名（法巴=22、兴业银行=27，**没有**东方汇理/法国兴业）；短关键词错分类也还在正式数据里。
+- 影响面（07-04 diff 已验证方向正确）：2025 年约 5,992 条(29.6%)、2026 年约 416 条(7.2%) 待修正。
+- 落盘路径：`output/*_report_meta.jsonl` 是 AGENTS.md 保护文件，**不可直接覆盖**。走 P2 formalize 守卫流程（`formalize_p2_output.py`：先 classify 到 `output/p2_tmp` → diff 审计 → `--apply` 备份后覆盖）。**需用户明确确认**。
+- 级联：落盘后要连带重建 `整理后/` 符号链接（`organize_files.py`，当前还缺 4,203 个链接）+ RAG DB 元数据同步（`rag_system/sync_metadata.py`）。
+
+### 2. RAG 正文提取未重启
+- 现状：`rag_data/reports.db` 覆盖率仍 **1.02%**（26,069 篇中仅 267 篇有正文/摘要），自 06-17 停滞。
+- pipeline.py 路径 bug 已在 Phase 0 修复，提取命令现在能跑。重启命令（用 anaconda python）：
+  `/opt/anaconda3/bin/python3 rag_system/pipeline.py --year 2026 --step 2 --max-files 100`
+- 提取前建议先解决 07-04 审查发现的两个 RAG 质量问题（见记忆/审查报告）：`is_image_pdf` 误触发 95.5%、FTS5 中文分词失效。这些**不阻塞**提取但影响可用性。
+
+## Phase 3 下一步（若继续代码重构）
+
+计划产物在 `output/script_consolidation/`。推荐先对 fast_lane 家族跑 affected-path probe，**确认无副作用再合并脚本**：
+
+```
+python3 refresh_research_library.py --write --group write \
+  --affected-by output/fast_lane_approval_preview/ --skip-fresh
+```
+
+probe_ready 家族=2，推荐 `fast_lane_review`（6 脚本→1 子命令式 CLI）。合并顺序建议：fast_lane 6→1 → review 7→3 → status 3→1 → rag 审计 4→1 → dashboard 拆模板。每合并一族重跑全链 diff 验证。
+
+## 安全边界（每次写操作前）
+
+- 不可动：`2025年/` `2026年/` 原始 PDF、`output/*_report_meta.jsonl` 正式元数据、`rag_data/reports.db`（schema/数据）——批量操作或删除需用户确认。
+- 每次写模式前项目会查 `protected_boundaries`（DB mtime、PDF 数、正式元数据行数、保护文件 hash）。失败就停，先看 `output/refresh/last_refresh.json`。
+- 任何 build 脚本先 `--dry-run`。
+- **并发提醒**：过去几天有多个会话交替动这个项目。开工前先 `git log` + `git status` 确认没有别的会话正在写。
+
+## 恢复检查清单
+
+```bash
+cd "/Volumes/NAMEZY/外资研报" && pwd
+git log --oneline -5          # 应见 5c23ba7 Phase 3B 或更新
+git status                     # 应为 clean
+/opt/anaconda3/bin/python3 -m py_compile *.py lib/*.py rag_system/*.py && echo OK
+cat output/architecture_audit/architecture_audit.md   # 项目自报阶段状态
+```
