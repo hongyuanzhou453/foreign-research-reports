@@ -985,7 +985,35 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/rule_candidates/",
+          "output/p2_rule_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/review_evidence/",
+          "output/review_decision_import/",
+          "output/manifest/",
+          "output/static_view_validation/",
+          "output/project_status/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/manual_review_worklist/",
+          "output/next_actions/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/p2_formalize/",
+          "output/rag_sync_plan/",
+          "output/rag_text_coverage/",
+          "output/rag_extract_plan/",
+          "output/rag_extract_preflight/",
+          "output/rag_execution_packet/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -1040,7 +1068,8 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/rule_candidates/"
         ],
         "outputs": [
           "output/review_evidence/"
@@ -1067,7 +1096,9 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/rule_candidates/",
+          "output/review_evidence/"
         ],
         "outputs": [
           "output/fast_lane_approval_preview/"
@@ -1094,7 +1125,9 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/fast_lane_approval_preview/",
+          "output/review_evidence/"
         ],
         "outputs": [
           "output/fast_lane_risk_audit/"
@@ -1121,7 +1154,10 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/rule_candidates/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/"
         ],
         "outputs": [
           "output/fast_lane_risk_gated_preview/"
@@ -1148,7 +1184,9 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/fast_lane_risk_gated_preview/",
+          "output/review_evidence/"
         ],
         "outputs": [
           "output/fast_lane_low_risk_spot_check/"
@@ -1175,7 +1213,10 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/rule_candidates/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/"
         ],
         "outputs": [
           "output/fast_lane_low_risk_apply_preflight/"
@@ -1202,7 +1243,10 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/review_evidence/"
         ],
         "outputs": [
           "output/fast_lane_non_low_review/"
@@ -1229,7 +1273,12 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/next_actions/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/rule_candidates/",
+          "output/review_evidence/"
         ],
         "outputs": [
           "output/manual_review_worklist/"
@@ -1285,7 +1334,8 @@
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
           "output/2026_report_meta.jsonl",
-          "rag_data/reports.db"
+          "rag_data/reports.db",
+          "output/rag_text_coverage/"
         ],
         "outputs": [
           "output/rag_extract_plan/"
@@ -1313,7 +1363,8 @@
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
           "output/2026_report_meta.jsonl",
-          "rag_data/reports.db"
+          "rag_data/reports.db",
+          "output/rag_extract_plan/"
         ],
         "outputs": [
           "output/rag_extract_preflight/"
@@ -1341,7 +1392,8 @@
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
           "output/2026_report_meta.jsonl",
-          "rag_data/reports.db"
+          "rag_data/reports.db",
+          "output/rag_extract_preflight/"
         ],
         "outputs": [
           "output/rag_execution_packet/"
@@ -1368,7 +1420,8 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/p2_tmp/"
         ],
         "outputs": [
           "output/p2_formalize/"
@@ -1427,7 +1480,8 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/review_evidence/"
         ],
         "outputs": [
           "output/p2_fast_lane_preview/"
@@ -1454,7 +1508,15 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/rule_candidates/",
+          "output/review_evidence/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/"
         ],
         "outputs": [
           "output/review_packets/"
@@ -1485,7 +1547,9 @@
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
           "output/2026_report_meta.jsonl",
-          "{decisions}"
+          "{decisions}",
+          "output/review_packets/",
+          "output/rule_candidates/"
         ],
         "outputs": [
           "output/review_decision_import/"
@@ -1512,7 +1576,8 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/rule_candidates/"
         ],
         "outputs": [
           "output/p2_rule_plan/"
@@ -1566,7 +1631,8 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/catalogue_audit/"
         ],
         "outputs": [
           "output/catalogue_sync_preflight/"
@@ -1593,7 +1659,9 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/refresh/"
         ],
         "outputs": [
           "output/architecture_audit/"
@@ -1620,7 +1688,21 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/rag_execution_packet/",
+          "output/rag_text_coverage/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/review_evidence/",
+          "output/p2_rule_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/static_view_validation/",
+          "output/refresh/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/architecture_audit/"
         ],
         "outputs": [
           "output/next_actions/"
@@ -1647,7 +1729,11 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/next_actions/",
+          "output/rag_execution_packet/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/catalogue_sync_preflight/"
         ],
         "outputs": [
           "output/confirmation_impact/"
@@ -1674,7 +1760,9 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/confirmation_impact/",
+          "output/next_actions/"
         ],
         "outputs": [
           "output/redline_actions/"
@@ -1701,7 +1789,25 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/architecture_audit/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/confirmation_impact/",
+          "output/diagnostics/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/health/",
+          "output/manual_review_worklist/",
+          "output/next_actions/",
+          "output/p2_fast_lane_preview/",
+          "output/p2_rule_plan/",
+          "output/rag_execution_packet/",
+          "output/rag_text_coverage/",
+          "output/redline_actions/",
+          "output/refresh/",
+          "output/rule_candidates/",
+          "output/static_view_validation/"
         ],
         "outputs": [
           "output/project_status/"
@@ -1728,7 +1834,39 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/research_dashboard.html",
+          "output/diagnostics/",
+          "output/config_contracts/",
+          "output/rule_candidates/",
+          "output/review_evidence/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/manual_review_worklist/",
+          "output/rag_text_coverage/",
+          "output/rag_extract_plan/",
+          "output/rag_extract_preflight/",
+          "output/rag_execution_packet/",
+          "output/p2_formalize/",
+          "output/rag_sync_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/review_packets/",
+          "output/review_decision_import/",
+          "output/p2_rule_plan/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/architecture_audit/",
+          "output/next_actions/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/project_status/",
+          "output/static_view_validation/",
+          "output/health/",
+          "output/refresh/"
         ],
         "outputs": [
           "output/manifest/"
@@ -1755,7 +1893,35 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/rule_candidates/",
+          "output/p2_rule_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/review_evidence/",
+          "output/review_decision_import/",
+          "output/manifest/",
+          "output/static_view_validation/",
+          "output/project_status/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/manual_review_worklist/",
+          "output/next_actions/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/p2_formalize/",
+          "output/rag_sync_plan/",
+          "output/rag_text_coverage/",
+          "output/rag_extract_plan/",
+          "output/rag_extract_preflight/",
+          "output/rag_execution_packet/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -1783,7 +1949,19 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/research_dashboard.html",
+          "output/health/",
+          "output/manifest/",
+          "output/rag_execution_packet/",
+          "output/rag_extract_preflight/",
+          "output/next_actions/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/project_status/",
+          "output/manual_review_worklist/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/"
         ],
         "outputs": [
           "output/static_view_validation/"
@@ -1810,7 +1988,12 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/next_actions/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/rule_candidates/",
+          "output/review_evidence/"
         ],
         "outputs": [
           "output/manual_review_worklist/"
@@ -1837,7 +2020,11 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/next_actions/",
+          "output/rag_execution_packet/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/catalogue_sync_preflight/"
         ],
         "outputs": [
           "output/confirmation_impact/"
@@ -1864,7 +2051,9 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/confirmation_impact/",
+          "output/next_actions/"
         ],
         "outputs": [
           "output/redline_actions/"
@@ -1891,7 +2080,25 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/architecture_audit/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/confirmation_impact/",
+          "output/diagnostics/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/health/",
+          "output/manual_review_worklist/",
+          "output/next_actions/",
+          "output/p2_fast_lane_preview/",
+          "output/p2_rule_plan/",
+          "output/rag_execution_packet/",
+          "output/rag_text_coverage/",
+          "output/redline_actions/",
+          "output/refresh/",
+          "output/rule_candidates/",
+          "output/static_view_validation/"
         ],
         "outputs": [
           "output/project_status/"
@@ -1918,7 +2125,35 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/rule_candidates/",
+          "output/p2_rule_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/review_evidence/",
+          "output/review_decision_import/",
+          "output/manifest/",
+          "output/static_view_validation/",
+          "output/project_status/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/manual_review_worklist/",
+          "output/next_actions/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/p2_formalize/",
+          "output/rag_sync_plan/",
+          "output/rag_text_coverage/",
+          "output/rag_extract_plan/",
+          "output/rag_extract_preflight/",
+          "output/rag_execution_packet/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -1936,87 +2171,6 @@
     ],
     "post_summary": [
       {
-        "label": "manual_review_worklist_after_refresh_summary",
-        "cmd": [
-          "{python}",
-          "build_manual_review_worklist.py"
-        ],
-        "inputs": [
-          "config/refresh_workflow.yaml",
-          "build_manual_review_worklist.py",
-          "config/brokers.yaml",
-          "config/classification_rules.yaml",
-          "config/entities.yaml",
-          "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
-        ],
-        "outputs": [
-          "output/manual_review_worklist/"
-        ],
-        "redline_targets": [
-          "2025年/",
-          "2026年/",
-          "整理后/",
-          "rag_data/reports.db",
-          "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
-        ]
-      },
-      {
-        "label": "confirmation_impact_after_refresh_summary",
-        "cmd": [
-          "{python}",
-          "build_confirmation_impact.py"
-        ],
-        "inputs": [
-          "config/refresh_workflow.yaml",
-          "build_confirmation_impact.py",
-          "config/brokers.yaml",
-          "config/classification_rules.yaml",
-          "config/entities.yaml",
-          "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
-        ],
-        "outputs": [
-          "output/confirmation_impact/"
-        ],
-        "redline_targets": [
-          "2025年/",
-          "2026年/",
-          "整理后/",
-          "rag_data/reports.db",
-          "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
-        ]
-      },
-      {
-        "label": "redline_actions_after_refresh_summary",
-        "cmd": [
-          "{python}",
-          "build_redline_actions.py"
-        ],
-        "inputs": [
-          "config/refresh_workflow.yaml",
-          "build_redline_actions.py",
-          "config/brokers.yaml",
-          "config/classification_rules.yaml",
-          "config/entities.yaml",
-          "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
-        ],
-        "outputs": [
-          "output/redline_actions/"
-        ],
-        "redline_targets": [
-          "2025年/",
-          "2026年/",
-          "整理后/",
-          "rag_data/reports.db",
-          "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
-        ]
-      },
-      {
         "label": "architecture_audit_after_refresh_summary",
         "cmd": [
           "{python}",
@@ -2029,7 +2183,9 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/refresh/"
         ],
         "outputs": [
           "output/architecture_audit/"
@@ -2056,10 +2212,116 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/rag_execution_packet/",
+          "output/rag_text_coverage/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/review_evidence/",
+          "output/p2_rule_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/static_view_validation/",
+          "output/refresh/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/architecture_audit/"
         ],
         "outputs": [
           "output/next_actions/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
+        "label": "manual_review_worklist_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_manual_review_worklist.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_manual_review_worklist.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "output/next_actions/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/rule_candidates/",
+          "output/review_evidence/"
+        ],
+        "outputs": [
+          "output/manual_review_worklist/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
+        "label": "confirmation_impact_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_confirmation_impact.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_confirmation_impact.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "output/next_actions/",
+          "output/rag_execution_packet/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/catalogue_sync_preflight/"
+        ],
+        "outputs": [
+          "output/confirmation_impact/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
+        "label": "redline_actions_after_refresh_summary",
+        "cmd": [
+          "{python}",
+          "build_redline_actions.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_redline_actions.py",
+          "config/brokers.yaml",
+          "config/classification_rules.yaml",
+          "config/entities.yaml",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl",
+          "output/confirmation_impact/",
+          "output/next_actions/"
+        ],
+        "outputs": [
+          "output/redline_actions/"
         ],
         "redline_targets": [
           "2025年/",
@@ -2083,7 +2345,25 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/architecture_audit/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/confirmation_impact/",
+          "output/diagnostics/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/health/",
+          "output/manual_review_worklist/",
+          "output/next_actions/",
+          "output/p2_fast_lane_preview/",
+          "output/p2_rule_plan/",
+          "output/rag_execution_packet/",
+          "output/rag_text_coverage/",
+          "output/redline_actions/",
+          "output/refresh/",
+          "output/rule_candidates/",
+          "output/static_view_validation/"
         ],
         "outputs": [
           "output/project_status/"
@@ -2110,7 +2390,39 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/research_dashboard.html",
+          "output/diagnostics/",
+          "output/config_contracts/",
+          "output/rule_candidates/",
+          "output/review_evidence/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/manual_review_worklist/",
+          "output/rag_text_coverage/",
+          "output/rag_extract_plan/",
+          "output/rag_extract_preflight/",
+          "output/rag_execution_packet/",
+          "output/p2_formalize/",
+          "output/rag_sync_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/review_packets/",
+          "output/review_decision_import/",
+          "output/p2_rule_plan/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/architecture_audit/",
+          "output/next_actions/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/project_status/",
+          "output/static_view_validation/",
+          "output/health/",
+          "output/refresh/"
         ],
         "outputs": [
           "output/manifest/"
@@ -2139,7 +2451,39 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/research_dashboard.html",
+          "output/diagnostics/",
+          "output/config_contracts/",
+          "output/rule_candidates/",
+          "output/p2_rule_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/manual_review_worklist/",
+          "output/review_packets/",
+          "output/review_evidence/",
+          "output/review_decision_import/",
+          "output/rag_text_coverage/",
+          "output/rag_extract_plan/",
+          "output/rag_extract_preflight/",
+          "output/rag_execution_packet/",
+          "output/p2_formalize/",
+          "output/rag_sync_plan/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/architecture_audit/",
+          "output/next_actions/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/project_status/",
+          "output/manifest/",
+          "output/static_view_validation/",
+          "output/refresh/"
         ],
         "outputs": [
           "output/health/"
@@ -2166,7 +2510,35 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/health/",
+          "output/rule_candidates/",
+          "output/p2_rule_plan/",
+          "output/p2_fast_lane_preview/",
+          "output/fast_lane_approval_preview/",
+          "output/fast_lane_risk_audit/",
+          "output/fast_lane_risk_gated_preview/",
+          "output/fast_lane_low_risk_spot_check/",
+          "output/fast_lane_low_risk_apply_preflight/",
+          "output/fast_lane_non_low_review/",
+          "output/review_packets/",
+          "output/review_evidence/",
+          "output/review_decision_import/",
+          "output/manifest/",
+          "output/static_view_validation/",
+          "output/project_status/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/manual_review_worklist/",
+          "output/next_actions/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/p2_formalize/",
+          "output/rag_sync_plan/",
+          "output/rag_text_coverage/",
+          "output/rag_extract_plan/",
+          "output/rag_extract_preflight/",
+          "output/rag_execution_packet/"
         ],
         "outputs": [
           "output/research_dashboard.html",
@@ -2194,7 +2566,19 @@
           "config/classification_rules.yaml",
           "config/entities.yaml",
           "output/2025_report_meta.jsonl",
-          "output/2026_report_meta.jsonl"
+          "output/2026_report_meta.jsonl",
+          "output/research_dashboard.html",
+          "output/health/",
+          "output/manifest/",
+          "output/rag_execution_packet/",
+          "output/rag_extract_preflight/",
+          "output/next_actions/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/project_status/",
+          "output/manual_review_worklist/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/"
         ],
         "outputs": [
           "output/static_view_validation/"

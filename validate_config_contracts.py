@@ -57,6 +57,15 @@ EXPECTED_REFRESH_SELECTOR_ANCHORS = {
     "write": ["architecture_audit", "dashboard_pass_3"],
     "final_consistency": ["static_view_validation_after_post_summary"],
 }
+EXPECTED_REFRESH_POST_SUMMARY_ORDER = [
+    "architecture_audit_after_refresh_summary",
+    "next_actions_after_refresh_summary",
+    "manual_review_worklist_after_refresh_summary",
+    "confirmation_impact_after_refresh_summary",
+    "redline_actions_after_refresh_summary",
+    "project_status_after_refresh_summary",
+    "artifact_manifest_after_post_summary",
+]
 EXPECTED_REFRESH_OUTPUT_ROWS = 46
 
 CHECK_FIELDS = ["name", "status", "detail"]
@@ -324,6 +333,11 @@ def build_checks() -> list[dict]:
             " ".join(f"{group}={','.join(labels)}" for group, labels in EXPECTED_REFRESH_SELECTOR_ANCHORS.items()),
         ),
         check(
+            "refresh_workflow_post_summary_order",
+            refresh_workflow_post_summary_order(refresh_config.command_groups),
+            ",".join(EXPECTED_REFRESH_POST_SUMMARY_ORDER),
+        ),
+        check(
             "refresh_workflow_metadata_coverage",
             refresh_workflow_metadata_coverage(refresh_config.command_groups),
             refresh_workflow_metadata_detail(refresh_config.command_groups),
@@ -331,15 +345,281 @@ def build_checks() -> list[dict]:
         check(
             "refresh_workflow_affected_selectors",
             refresh_workflow_affected_selectors(),
-            "config/entities.yaml->config_contracts_dry_run build_architecture_audit.py->py_compile validate_static_views.py->static_view_validation_after_post_summary",
+            "config/entities.yaml->config_contracts_dry_run build_architecture_audit.py->py_compile validate_static_views.py->static_view_validation_after_post_summary output/review_evidence->review_evidence",
         ),
         check(
             "refresh_workflow_stale_planning",
             refresh_workflow_stale_planning(),
             "fresh_same_file skipped; missing_output runs; downstream fresh forced after stale",
         ),
+        check(
+            "refresh_workflow_generated_dependencies",
+            refresh_workflow_generated_dependencies(),
+            refresh_workflow_generated_dependency_detail(),
+        ),
     ]
     return checks
+
+
+def expected_refresh_generated_inputs() -> dict[str, list[str]]:
+    dashboard_inputs = [
+        "output/health/",
+        "output/rule_candidates/",
+        "output/p2_rule_plan/",
+        "output/p2_fast_lane_preview/",
+        "output/fast_lane_approval_preview/",
+        "output/fast_lane_risk_audit/",
+        "output/fast_lane_risk_gated_preview/",
+        "output/fast_lane_low_risk_spot_check/",
+        "output/fast_lane_low_risk_apply_preflight/",
+        "output/fast_lane_non_low_review/",
+        "output/review_packets/",
+        "output/review_evidence/",
+        "output/review_decision_import/",
+        "output/manifest/",
+        "output/static_view_validation/",
+        "output/project_status/",
+        "output/confirmation_impact/",
+        "output/redline_actions/",
+        "output/manual_review_worklist/",
+        "output/next_actions/",
+        "output/catalogue_audit/",
+        "output/catalogue_sync_preflight/",
+        "output/p2_formalize/",
+        "output/rag_sync_plan/",
+        "output/rag_text_coverage/",
+        "output/rag_extract_plan/",
+        "output/rag_extract_preflight/",
+        "output/rag_execution_packet/",
+    ]
+    manual_review_inputs = [
+        "output/next_actions/",
+        "output/fast_lane_non_low_review/",
+        "output/review_packets/",
+        "output/rule_candidates/",
+        "output/review_evidence/",
+    ]
+    next_actions_inputs = [
+        "output/health/",
+        "output/rag_execution_packet/",
+        "output/rag_text_coverage/",
+        "output/fast_lane_low_risk_apply_preflight/",
+        "output/fast_lane_non_low_review/",
+        "output/review_packets/",
+        "output/review_evidence/",
+        "output/p2_rule_plan/",
+        "output/p2_fast_lane_preview/",
+        "output/static_view_validation/",
+        "output/refresh/",
+        "output/catalogue_audit/",
+        "output/catalogue_sync_preflight/",
+        "output/architecture_audit/",
+    ]
+    confirmation_inputs = [
+        "output/next_actions/",
+        "output/rag_execution_packet/",
+        "output/fast_lane_low_risk_apply_preflight/",
+        "output/catalogue_sync_preflight/",
+    ]
+    redline_inputs = ["output/confirmation_impact/", "output/next_actions/"]
+    project_status_inputs = [
+        "output/architecture_audit/",
+        "output/catalogue_audit/",
+        "output/catalogue_sync_preflight/",
+        "output/confirmation_impact/",
+        "output/diagnostics/",
+        "output/fast_lane_low_risk_apply_preflight/",
+        "output/fast_lane_non_low_review/",
+        "output/health/",
+        "output/manual_review_worklist/",
+        "output/next_actions/",
+        "output/p2_fast_lane_preview/",
+        "output/p2_rule_plan/",
+        "output/rag_execution_packet/",
+        "output/rag_text_coverage/",
+        "output/redline_actions/",
+        "output/refresh/",
+        "output/rule_candidates/",
+        "output/static_view_validation/",
+    ]
+    artifact_manifest_inputs = [
+        "output/research_dashboard.html",
+        "output/diagnostics/",
+        "output/config_contracts/",
+        "output/rule_candidates/",
+        "output/review_evidence/",
+        "output/fast_lane_approval_preview/",
+        "output/fast_lane_risk_audit/",
+        "output/fast_lane_risk_gated_preview/",
+        "output/fast_lane_low_risk_spot_check/",
+        "output/fast_lane_low_risk_apply_preflight/",
+        "output/fast_lane_non_low_review/",
+        "output/manual_review_worklist/",
+        "output/rag_text_coverage/",
+        "output/rag_extract_plan/",
+        "output/rag_extract_preflight/",
+        "output/rag_execution_packet/",
+        "output/p2_formalize/",
+        "output/rag_sync_plan/",
+        "output/p2_fast_lane_preview/",
+        "output/review_packets/",
+        "output/review_decision_import/",
+        "output/p2_rule_plan/",
+        "output/catalogue_audit/",
+        "output/catalogue_sync_preflight/",
+        "output/architecture_audit/",
+        "output/next_actions/",
+        "output/confirmation_impact/",
+        "output/redline_actions/",
+        "output/project_status/",
+        "output/static_view_validation/",
+        "output/health/",
+        "output/refresh/",
+    ]
+    health_inputs = [
+        "output/research_dashboard.html",
+        "output/diagnostics/",
+        "output/config_contracts/",
+        "output/rule_candidates/",
+        "output/p2_rule_plan/",
+        "output/p2_fast_lane_preview/",
+        "output/fast_lane_approval_preview/",
+        "output/fast_lane_risk_audit/",
+        "output/fast_lane_risk_gated_preview/",
+        "output/fast_lane_low_risk_spot_check/",
+        "output/fast_lane_low_risk_apply_preflight/",
+        "output/fast_lane_non_low_review/",
+        "output/manual_review_worklist/",
+        "output/review_packets/",
+        "output/review_evidence/",
+        "output/review_decision_import/",
+        "output/rag_text_coverage/",
+        "output/rag_extract_plan/",
+        "output/rag_extract_preflight/",
+        "output/rag_execution_packet/",
+        "output/p2_formalize/",
+        "output/rag_sync_plan/",
+        "output/catalogue_audit/",
+        "output/catalogue_sync_preflight/",
+        "output/architecture_audit/",
+        "output/next_actions/",
+        "output/confirmation_impact/",
+        "output/redline_actions/",
+        "output/project_status/",
+        "output/manifest/",
+        "output/static_view_validation/",
+        "output/refresh/",
+    ]
+    static_view_inputs = [
+        "output/research_dashboard.html",
+        "output/health/",
+        "output/manifest/",
+        "output/rag_execution_packet/",
+        "output/rag_extract_preflight/",
+        "output/next_actions/",
+        "output/confirmation_impact/",
+        "output/redline_actions/",
+        "output/project_status/",
+        "output/manual_review_worklist/",
+        "output/catalogue_audit/",
+        "output/catalogue_sync_preflight/",
+    ]
+    return {
+        "dashboard_pass_1": dashboard_inputs,
+        "dashboard_pass_2": dashboard_inputs,
+        "dashboard_pass_3": dashboard_inputs,
+        "dashboard_after_post_summary": dashboard_inputs,
+        "review_evidence": ["output/rule_candidates/"],
+        "fast_lane_approval_preview": ["output/rule_candidates/", "output/review_evidence/"],
+        "fast_lane_risk_audit": ["output/fast_lane_approval_preview/", "output/review_evidence/"],
+        "fast_lane_risk_gated_preview": [
+            "output/rule_candidates/",
+            "output/fast_lane_approval_preview/",
+            "output/fast_lane_risk_audit/",
+        ],
+        "fast_lane_low_risk_spot_check": ["output/fast_lane_risk_gated_preview/", "output/review_evidence/"],
+        "fast_lane_low_risk_apply_preflight": [
+            "output/rule_candidates/",
+            "output/fast_lane_risk_gated_preview/",
+            "output/fast_lane_low_risk_spot_check/",
+        ],
+        "fast_lane_non_low_review": [
+            "output/fast_lane_risk_gated_preview/",
+            "output/fast_lane_risk_audit/",
+            "output/review_evidence/",
+        ],
+        "manual_review_worklist": manual_review_inputs,
+        "manual_review_worklist_after_static_validation": manual_review_inputs,
+        "manual_review_worklist_after_refresh_summary": manual_review_inputs,
+        "rag_extract_plan": ["output/rag_text_coverage/"],
+        "rag_extract_preflight": ["output/rag_extract_plan/"],
+        "rag_execution_packet": ["output/rag_extract_preflight/"],
+        "p2_formalize_plan": ["output/p2_tmp/"],
+        "p2_fast_lane_preview": ["output/review_evidence/"],
+        "review_packets": [
+            "output/rule_candidates/",
+            "output/review_evidence/",
+            "output/fast_lane_approval_preview/",
+            "output/fast_lane_risk_audit/",
+            "output/fast_lane_risk_gated_preview/",
+            "output/fast_lane_low_risk_spot_check/",
+            "output/fast_lane_low_risk_apply_preflight/",
+            "output/fast_lane_non_low_review/",
+        ],
+        "review_import_plan": ["output/review_packets/", "output/rule_candidates/"],
+        "p2_rule_plan": ["output/rule_candidates/"],
+        "catalogue_sync_preflight": ["output/catalogue_audit/"],
+        "architecture_audit": ["output/health/", "output/refresh/"],
+        "architecture_audit_after_refresh_summary": ["output/health/", "output/refresh/"],
+        "next_actions": next_actions_inputs,
+        "next_actions_after_refresh_summary": next_actions_inputs,
+        "confirmation_impact": confirmation_inputs,
+        "confirmation_impact_after_static_validation": confirmation_inputs,
+        "confirmation_impact_after_refresh_summary": confirmation_inputs,
+        "redline_actions": redline_inputs,
+        "redline_actions_after_static_validation": redline_inputs,
+        "redline_actions_after_refresh_summary": redline_inputs,
+        "project_status": project_status_inputs,
+        "project_status_after_static_validation": project_status_inputs,
+        "project_status_after_refresh_summary": project_status_inputs,
+        "artifact_manifest": artifact_manifest_inputs,
+        "artifact_manifest_after_post_summary": artifact_manifest_inputs,
+        "static_view_validation": static_view_inputs,
+        "static_view_validation_after_post_summary": static_view_inputs,
+        "health_after_post_summary": health_inputs,
+    }
+
+
+def refresh_workflow_generated_dependencies() -> bool:
+    return not missing_refresh_generated_inputs()
+
+
+def refresh_workflow_generated_dependency_detail() -> str:
+    expected = expected_refresh_generated_inputs()
+    missing = missing_refresh_generated_inputs()
+    expected_deps = sum(len(deps) for deps in expected.values())
+    sample = ",".join(f"{label}:{dep}" for label, dep in missing[:3])
+    return f"labels={len(expected)} deps={expected_deps} missing={len(missing)} sample={sample}"
+
+
+def missing_refresh_generated_inputs() -> list[tuple[str, str]]:
+    decisions = Path("output/review_packets/review_decisions_template.csv")
+    commands = {
+        command["label"]: command
+        for group_name in ("write", "post_summary", "final_consistency")
+        for command in workflow_commands(group_name, decisions)
+    }
+    missing: list[tuple[str, str]] = []
+    for label, deps in expected_refresh_generated_inputs().items():
+        inputs = set(commands.get(label, {}).get("inputs", []))
+        for dep in deps:
+            if dep not in inputs:
+                missing.append((label, dep))
+    return missing
+
+
+def refresh_workflow_post_summary_order(command_groups: dict[str, list[dict[str, object]]]) -> bool:
+    return [str(command.get("label", "")) for command in command_groups.get("post_summary", [])] == EXPECTED_REFRESH_POST_SUMMARY_ORDER
 
 
 def refresh_workflow_stale_planning() -> bool:
@@ -384,10 +664,13 @@ def refresh_workflow_stale_planning() -> bool:
 def refresh_workflow_affected_selectors() -> bool:
     decisions = Path("output/review_packets/review_decisions_template.csv")
     dry_run = workflow_commands("dry_run", decisions)
+    write = workflow_commands("write", decisions)
     final_consistency = workflow_commands("final_consistency", decisions)
     dry_config_index = first_affected_command_index(dry_run, ["config/entities.yaml"])
     dry_arch_index = first_affected_command_index(dry_run, ["build_architecture_audit.py"])
     final_static_index = first_affected_command_index(final_consistency, ["validate_static_views.py"])
+    write_review_evidence_index = first_affected_command_index(write, ["output/review_evidence/"])
+    write_p2_rule_plan_index = first_affected_command_index(write, ["output/p2_rule_plan/"])
     return (
         dry_config_index is not None
         and dry_run[dry_config_index]["label"] == "config_contracts_dry_run"
@@ -395,6 +678,10 @@ def refresh_workflow_affected_selectors() -> bool:
         and dry_run[dry_arch_index]["label"] == "py_compile"
         and final_static_index is not None
         and final_consistency[final_static_index]["label"] == "static_view_validation_after_post_summary"
+        and write_review_evidence_index is not None
+        and write[write_review_evidence_index]["label"] == "review_evidence"
+        and write_p2_rule_plan_index is not None
+        and write[write_p2_rule_plan_index]["label"] == "p2_rule_plan"
     )
 
 

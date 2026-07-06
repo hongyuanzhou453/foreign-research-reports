@@ -266,7 +266,11 @@ def select_workflow_commands(
 
 def first_affected_command_index(commands: list[dict], affected_paths: list[str]) -> int | None:
     for index, command in enumerate(commands):
-        metadata_paths = list(command.get("inputs", [])) + list(command.get("outputs", []))
+        metadata_paths = list(command.get("outputs", []))
+        if any(workflow_path_matches(metadata_path, affected_path) for metadata_path in metadata_paths for affected_path in affected_paths):
+            return index
+    for index, command in enumerate(commands):
+        metadata_paths = list(command.get("inputs", []))
         if any(workflow_path_matches(metadata_path, affected_path) for metadata_path in metadata_paths for affected_path in affected_paths):
             return index
     return None
@@ -306,9 +310,11 @@ def stale_plan_row(command: dict) -> dict:
     missing_inputs = [stat["path"] for stat in input_stats if not stat["exists"]]
     missing_outputs = [stat["path"] for stat in output_stats if not stat["exists"]]
     existing_input_mtimes = [stat["newest_mtime_ns"] for stat in input_stats if stat["newest_mtime_ns"] is not None]
-    existing_output_mtimes = [stat["oldest_mtime_ns"] for stat in output_stats if stat["oldest_mtime_ns"] is not None]
+    existing_output_oldest_mtimes = [stat["oldest_mtime_ns"] for stat in output_stats if stat["oldest_mtime_ns"] is not None]
+    existing_output_newest_mtimes = [stat["newest_mtime_ns"] for stat in output_stats if stat["newest_mtime_ns"] is not None]
     newest_input = max(existing_input_mtimes) if existing_input_mtimes else None
-    oldest_output = min(existing_output_mtimes) if existing_output_mtimes else None
+    oldest_output = min(existing_output_oldest_mtimes) if existing_output_oldest_mtimes else None
+    newest_output = max(existing_output_newest_mtimes) if existing_output_newest_mtimes else None
     status = "fresh"
     reason = "outputs_current"
     if not output_paths:
@@ -320,7 +326,7 @@ def stale_plan_row(command: dict) -> dict:
     elif missing_outputs:
         status = "missing_output"
         reason = "missing_declared_outputs"
-    elif newest_input is not None and oldest_output is not None and newest_input > oldest_output:
+    elif newest_input is not None and newest_output is not None and newest_input > newest_output:
         status = "stale"
         reason = "newer_declared_input"
     return {
@@ -333,6 +339,7 @@ def stale_plan_row(command: dict) -> dict:
         "missing_inputs": missing_inputs,
         "missing_outputs": missing_outputs,
         "newest_input_mtime_ns": newest_input,
+        "newest_output_mtime_ns": newest_output,
         "oldest_output_mtime_ns": oldest_output,
     }
 
@@ -450,7 +457,7 @@ def workflow_commands(group_name: str, decisions: Path | None = None) -> list[di
         {
             "label": str(template["label"]),
             "cmd": expand_command_template(template["cmd"], workflow.python_files, decisions),
-            "inputs": list(template.get("inputs", [])),
+            "inputs": expand_metadata_template(template.get("inputs", []), decisions),
             "outputs": list(template.get("outputs", [])),
             "redline_targets": list(template.get("redline_targets", [])),
         }
@@ -473,6 +480,20 @@ def expand_command_template(cmd_template: object, python_files: list[str], decis
             expanded.append(str(decisions))
         else:
             expanded.append(str(part))
+    return expanded
+
+
+def expand_metadata_template(values: object, decisions: Path | None = None) -> list[str]:
+    if not isinstance(values, list):
+        raise ValueError("Refresh workflow metadata template must be a list")
+    expanded: list[str] = []
+    for value in values:
+        if value == "{decisions}":
+            if decisions is None:
+                raise ValueError("Refresh workflow metadata uses {decisions} without a decisions path")
+            expanded.append(str(decisions))
+        else:
+            expanded.append(str(value))
     return expanded
 
 

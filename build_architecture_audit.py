@@ -407,6 +407,8 @@ def build_phases(
     refresh_affected_controls = refresh_has_affected_controls()
     refresh_stale_planning = refresh_has_stale_planning()
     refresh_metadata_rows = sum(1 for row in refresh_total if row.get("inputs") and row.get("redline_targets"))
+    refresh_generated_inputs = refresh_generated_input_count(refresh_total)
+    refresh_dependency_coverage = refresh_generated_inputs >= 300
     protected_changed = any(
         refresh.get(key) is True
         for key in ("db_mtime_changed", "pdf_count_changed", "metadata_count_changed", "protected_file_changed")
@@ -440,7 +442,9 @@ def build_phases(
             "metric": "write_commands",
             "value": len(refresh_write),
             "detail": (
-                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step/affected/skip-fresh; metadata={refresh_metadata_rows}/{len(refresh_total)}."
+                f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step/affected/skip-fresh; metadata={refresh_metadata_rows}/{len(refresh_total)}; generated_inputs={refresh_generated_inputs}."
+                if refresh_externalized and refresh_selective_controls and refresh_affected_controls and refresh_stale_planning and refresh_dependency_coverage
+                else f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step/affected/skip-fresh; metadata={refresh_metadata_rows}/{len(refresh_total)}."
                 if refresh_externalized and refresh_selective_controls and refresh_affected_controls and refresh_stale_planning
                 else
                 f"total_declared_commands={len(refresh_total)}; manifest=config/refresh_workflow.yaml; selectors=group/from-step/affected; metadata={refresh_metadata_rows}/{len(refresh_total)}."
@@ -452,7 +456,9 @@ def build_phases(
                 else f"total_declared_commands={len(refresh_total)}; orchestration is still list-based Python."
             ),
             "next_step": (
-                "Tighten hidden dependency coverage before merging builder families."
+                "Probe one builder family with --affected-by and --skip-fresh before merging scripts."
+                if refresh_dependency_coverage
+                else "Tighten hidden dependency coverage before merging builder families."
                 if refresh_stale_planning
                 else "Add stale-output planning so affected runs can skip commands whose outputs are already current."
                 if refresh_affected_controls
@@ -517,6 +523,15 @@ def refresh_has_stale_planning() -> bool:
     return bool(getattr(module, "REFRESH_STALE_OUTPUT_PLANNING", False))
 
 
+def refresh_generated_input_count(refresh_rows: list[dict]) -> int:
+    return sum(
+        1
+        for row in refresh_rows
+        for value in str(row.get("inputs", "")).split("|")
+        if value.startswith("output/") and not value.endswith("_report_meta.jsonl")
+    )
+
+
 def build_recommendations(
     phases: list[dict],
     scripts: list[dict],
@@ -537,6 +552,8 @@ def build_recommendations(
     refresh_selective_controls = refresh_has_selective_controls()
     refresh_affected_controls = refresh_has_affected_controls()
     refresh_stale_planning = refresh_has_stale_planning()
+    refresh_generated_inputs = refresh_generated_input_count([row for row in refresh_rows if row["group"] != "error"])
+    refresh_dependency_coverage = refresh_generated_inputs >= 300
     builders = [row for row in scripts if row["kind"] == "builder"]
     rows = [
         {
@@ -554,9 +571,11 @@ def build_recommendations(
         {
             "priority": 2,
             "area": "orchestration",
-            "title": "Tighten refresh dependency coverage",
+            "title": "Probe builder-family consolidation",
             "why": (
-                f"{len(write_commands)} write-mode commands support stale-output planning via --skip-fresh."
+                f"{len(write_commands)} write-mode commands declare {refresh_generated_inputs} generated-artifact inputs and support --skip-fresh."
+                if refresh_dependency_coverage
+                else f"{len(write_commands)} write-mode commands support stale-output planning via --skip-fresh."
                 if refresh_stale_planning
                 else f"{len(write_commands)} write-mode commands support affected-path selectors."
                 if refresh_affected_controls
@@ -567,7 +586,9 @@ def build_recommendations(
                 else f"{len(write_commands)} write-mode commands are currently ordered as Python lists."
             ),
             "recommended_next_step": (
-                "Make implicit generated-artifact dependencies explicit before script consolidation."
+                "Use targeted --affected-by/--skip-fresh probes on the fast-lane builder family before merging entrypoints."
+                if refresh_dependency_coverage
+                else "Make implicit generated-artifact dependencies explicit before script consolidation."
                 if refresh_stale_planning
                 else "Compare command inputs/outputs by mtime or fingerprint before running affected suffixes."
                 if refresh_affected_controls
