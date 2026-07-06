@@ -12,11 +12,11 @@ edit rules, touch PDFs, or write the RAG database.
 from __future__ import annotations
 
 import argparse
-import json
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.fast_lane import group_by_review_id, json_for_html
 from lib.io_utils import clean, read_csv, read_json, to_int, write_csv, write_json
 from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
@@ -110,7 +110,7 @@ def main() -> None:
     gated_readiness = read_json(RISK_GATED_READINESS)
     audit_by_id = {row.get("review_id", ""): row for row in read_csv(RISK_AUDIT_CSV) if row.get("review_id")}
     summary_by_id = {row.get("review_id", ""): row for row in read_csv(EVIDENCE_SUMMARY_CSV) if row.get("review_id")}
-    samples_by_id = group_samples(read_csv(EVIDENCE_SAMPLES_CSV))
+    samples_by_id = group_by_review_id(read_csv(EVIDENCE_SAMPLES_CSV))
 
     review_rows = build_review_rows(medium_rows, high_rows, audit_by_id, summary_by_id, samples_by_id)
     medium_review_rows = [row for row in review_rows if row["risk_level"] == "medium"]
@@ -155,15 +155,6 @@ def main() -> None:
         f"high={readiness['high_rows']} "
         f"guard_fail={readiness['guard_fail_rows']}"
     )
-
-
-def group_samples(rows: list[dict]) -> dict[str, list[dict]]:
-    grouped: dict[str, list[dict]] = defaultdict(list)
-    for row in rows:
-        review_id = clean(row.get("review_id"))
-        if review_id:
-            grouped[review_id].append(row)
-    return grouped
 
 
 def build_review_rows(
@@ -371,7 +362,7 @@ def write_html(path: Path, readiness: dict, guard_rows: list[dict], rows: list[d
         "guards": guard_rows,
         "rows": rows,
     }
-    html = HTML_TEMPLATE.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    html = HTML_TEMPLATE.replace("__PAYLOAD__", json_for_html(payload))
     path.write_text(html, encoding="utf-8")
 
 

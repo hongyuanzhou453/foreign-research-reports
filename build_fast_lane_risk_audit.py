@@ -12,13 +12,12 @@ touch PDFs, formal JSONL, or the RAG database.
 from __future__ import annotations
 
 import argparse
-import html
-import json
 import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.fast_lane import group_by_review_id, json_for_html
 from lib.io_utils import clean, read_csv, read_json, to_int, write_csv, write_json
 from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
@@ -91,7 +90,7 @@ def main() -> None:
     output_dir = resolve_workspace_path(args.output_dir)
     decision_rows = read_csv(decisions_path)
     evidence_by_id = {row.get("review_id", ""): row for row in read_csv(EVIDENCE_SUMMARY_CSV)}
-    samples_by_id = group_samples(read_csv(EVIDENCE_SAMPLES_CSV))
+    samples_by_id = group_by_review_id(read_csv(EVIDENCE_SAMPLES_CSV))
     preview_readiness = read_json(READINESS_JSON)
 
     audit_rows = build_audit_rows(decision_rows, evidence_by_id, samples_by_id)
@@ -131,15 +130,6 @@ def main() -> None:
         f"low={readiness['low_risk_rows']} "
         f"review_first={readiness['review_first_rows']}"
     )
-
-
-def group_samples(rows: list[dict]) -> dict[str, list[dict]]:
-    samples: dict[str, list[dict]] = {}
-    for row in rows:
-        review_id = clean(row.get("review_id"))
-        if review_id:
-            samples.setdefault(review_id, []).append(row)
-    return samples
 
 
 def build_audit_rows(decision_rows: list[dict], evidence_by_id: dict[str, dict], samples_by_id: dict[str, list[dict]]) -> list[dict]:
@@ -349,9 +339,9 @@ def write_markdown(path: Path, readiness: dict, audit_rows: list[dict], summary_
 
 
 def write_html(path: Path, readiness: dict, audit_rows: list[dict], summary_rows: list[dict]) -> None:
-    readiness_json = json.dumps(readiness, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    rows_json = json.dumps(audit_rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    summary_json = json.dumps(summary_rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    readiness_json = json_for_html(readiness)
+    rows_json = json_for_html(audit_rows)
+    summary_json = json_for_html(summary_rows)
     html_text = HTML_TEMPLATE.replace("__READINESS__", readiness_json).replace("__ROWS__", rows_json).replace("__SUMMARY__", summary_json)
     path.write_text(html_text, encoding="utf-8")
 

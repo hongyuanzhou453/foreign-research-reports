@@ -3,6 +3,7 @@
     "lib/__init__.py",
     "lib/paths.py",
     "lib/io_utils.py",
+    "lib/fast_lane.py",
     "lib/integrity.py",
     "lib/config_loader.py",
     "build_artifact_manifest.py",

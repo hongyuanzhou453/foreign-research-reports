@@ -13,13 +13,13 @@ JSONL metadata, PDFs, or the RAG database.
 from __future__ import annotations
 
 import argparse
-import json
 from datetime import datetime
 from pathlib import Path
 
 import import_review_decisions as review_import
 import plan_p2_rule_updates as p2_plan
 
+from lib.fast_lane import json_for_html
 from lib.io_utils import clean, read_csv, to_int, write_csv, write_json
 from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
@@ -382,8 +382,8 @@ def write_markdown(path: Path, readiness: dict, index_rows: list[dict]) -> None:
 def write_html(path: Path, readiness: dict, decision_rows: list[dict], plan_rows: list[dict], p2_actions: list[dict]) -> None:
     rows = html_rows(decision_rows, plan_rows, p2_actions)
     html = (
-        HTML_TEMPLATE.replace("__READINESS__", json.dumps(readiness, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-        .replace("__ROWS__", json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+        HTML_TEMPLATE.replace("__READINESS__", json_for_html(readiness))
+        .replace("__ROWS__", json_for_html(rows))
     )
     path.write_text(html, encoding="utf-8")
 

@@ -13,7 +13,6 @@ the RAG database.
 from __future__ import annotations
 
 import argparse
-import json
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -21,6 +20,7 @@ from pathlib import Path
 import import_review_decisions as review_import
 import plan_p2_rule_updates as p2_plan
 
+from lib.fast_lane import json_for_html
 from lib.io_utils import clean, read_csv, read_json, to_int, write_csv, write_json
 from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
@@ -345,7 +345,7 @@ def write_html(path: Path, readiness: dict, gate_rows: list[dict], rows: list[di
         "gates": gate_rows,
         "rows": rows,
     }
-    html = HTML_TEMPLATE.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    html = HTML_TEMPLATE.replace("__PAYLOAD__", json_for_html(payload))
     path.write_text(html, encoding="utf-8")
 
 

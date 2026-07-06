@@ -11,11 +11,11 @@ applying decisions, editing rules, touching PDFs, or writing the RAG database.
 from __future__ import annotations
 
 import argparse
-import json
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.fast_lane import group_by_review_id, json_for_html
 from lib.io_utils import clean, read_csv, read_json, to_int, write_csv, write_json
 from lib.paths import OUTPUT_DIR, resolve_workspace_path
 
@@ -88,7 +88,7 @@ def main() -> None:
     output_dir = resolve_workspace_path(args.output_dir)
     low_rows = read_csv(low_decisions_path)
     summary_by_id = {row.get("review_id", ""): row for row in read_csv(EVIDENCE_SUMMARY_CSV) if row.get("review_id")}
-    samples_by_id = group_samples(read_csv(EVIDENCE_SAMPLES_CSV))
+    samples_by_id = group_by_review_id(read_csv(EVIDENCE_SAMPLES_CSV))
     enriched_rows = enrich_rows(low_rows, summary_by_id, samples_by_id)
     selected_ids, selected_reasons = select_spot_check_rows(enriched_rows, args.sample_size)
     final_rows = finalize_rows(enriched_rows, selected_ids, selected_reasons)
@@ -130,15 +130,6 @@ def main() -> None:
         f"missing_sample_rows={readiness['missing_sample_rows']} "
         f"blocking={readiness['blocking_issue_rows']}"
     )
-
-
-def group_samples(rows: list[dict]) -> dict[str, list[dict]]:
-    grouped: dict[str, list[dict]] = defaultdict(list)
-    for row in rows:
-        review_id = clean(row.get("review_id"))
-        if review_id:
-            grouped[review_id].append(row)
-    return grouped
 
 
 def enrich_rows(low_rows: list[dict], summary_by_id: dict[str, dict], samples_by_id: dict[str, list[dict]]) -> list[dict]:
@@ -349,7 +340,7 @@ def write_html(path: Path, readiness: dict, summary_rows: list[dict], rows: list
         "summary": summary_rows,
         "rows": rows,
     }
-    html = HTML_TEMPLATE.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    html = HTML_TEMPLATE.replace("__PAYLOAD__", json_for_html(payload))
     path.write_text(html, encoding="utf-8")
 
 
