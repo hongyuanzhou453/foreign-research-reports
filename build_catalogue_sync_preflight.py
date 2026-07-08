@@ -18,7 +18,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from lib.io_utils import clean, read_csv_rows, scan_pdfs, to_int, write_csv, write_json
+from lib.io_utils import clean, count_pdfs as count_pdfs_under, read_csv_rows, to_int, write_csv, write_json
 from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, PDF_YEAR_DIRS, YEARS, relative_to_output, resolve_workspace_path
 
 
@@ -126,7 +126,7 @@ def read_json(path: Path) -> dict:
 
 
 def count_pdfs() -> dict:
-    counts = {year: len(scan_pdfs(PDF_YEAR_DIRS[year])) for year in YEARS}
+    counts = {year: count_pdfs_under(PDF_YEAR_DIRS[year]) for year in YEARS}
     counts["total"] = sum(counts.values())
     return counts
 

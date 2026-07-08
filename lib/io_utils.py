@@ -11,6 +11,7 @@
 
 import csv
 import json
+import os
 from pathlib import Path
 
 
@@ -110,13 +111,25 @@ def scan_pdfs(root: Path) -> list[Path]:
     """递归列出目录下全部 PDF，排除 macOS AppleDouble（._*）。"""
     if not root.exists():
         return []
-    return sorted(
-        p for p in root.rglob("*")
-        if p.is_file()
-        and p.suffix.lower() == ".pdf"
-        and not p.name.startswith("._")
-    )
+    paths: list[Path] = []
+    for dirpath, _dirnames, filenames in os.walk(root, onerror=_raise_walk_error):
+        base = Path(dirpath)
+        for name in filenames:
+            if name.startswith("._") or not name.lower().endswith(".pdf"):
+                continue
+            paths.append(base / name)
+    return sorted(paths)
 
 
 def count_pdfs(root: Path) -> int:
-    return len(scan_pdfs(root))
+    """快速计数 PDF；避免为了计数构建和 stat 全量 Path 列表。"""
+    if not root.exists():
+        return 0
+    total = 0
+    for _dirpath, _dirnames, filenames in os.walk(root, onerror=_raise_walk_error):
+        total += sum(1 for name in filenames if not name.startswith("._") and name.lower().endswith(".pdf"))
+    return total
+
+
+def _raise_walk_error(error: OSError) -> None:
+    raise error

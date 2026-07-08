@@ -7,7 +7,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from lib.io_utils import scan_pdfs
+from lib.io_utils import count_pdfs
 from lib.paths import DB_PATH, META_JSONL, PDF_YEAR_DIRS, YEARS
 
 
@@ -98,7 +98,7 @@ def rag_extract_command(year: str, limit: int) -> str:
 
 
 def count_raw_pdfs_by_year() -> dict:
-    counts = {year: len(scan_pdfs(PDF_YEAR_DIRS[year])) for year in YEARS}
+    counts = {year: count_pdfs(PDF_YEAR_DIRS[year]) for year in YEARS}
     counts["total"] = sum(counts.values())
     return counts
 
