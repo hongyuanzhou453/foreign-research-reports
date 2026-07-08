@@ -23,6 +23,7 @@
     "build_manual_review_worklist.py",
     "build_next_actions.py",
     "build_project_status.py",
+    "build_rag_extract_workflow.py",
     "build_rag_execution_packet.py",
     "build_rag_extract_plan.py",
     "build_rag_extract_preflight.py",
@@ -389,11 +390,13 @@
         "label": "rag_text_coverage_dry_run",
         "cmd": [
           "{python}",
-          "build_rag_text_coverage.py",
+          "build_rag_extract_workflow.py",
+          "text-coverage",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_text_coverage.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -416,11 +419,13 @@
         "label": "rag_extract_plan_dry_run",
         "cmd": [
           "{python}",
-          "build_rag_extract_plan.py",
+          "build_rag_extract_workflow.py",
+          "extract-plan",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_extract_plan.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -443,11 +448,13 @@
         "label": "rag_extract_preflight_dry_run",
         "cmd": [
           "{python}",
-          "build_rag_extract_preflight.py",
+          "build_rag_extract_workflow.py",
+          "extract-preflight",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_extract_preflight.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -470,11 +477,13 @@
         "label": "rag_execution_packet_dry_run",
         "cmd": [
           "{python}",
-          "build_rag_execution_packet.py",
+          "build_rag_extract_workflow.py",
+          "execution-packet",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_execution_packet.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1348,10 +1357,12 @@
         "label": "rag_text_coverage",
         "cmd": [
           "{python}",
-          "build_rag_text_coverage.py"
+          "build_rag_extract_workflow.py",
+          "text-coverage"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_text_coverage.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1376,10 +1387,12 @@
         "label": "rag_extract_plan",
         "cmd": [
           "{python}",
-          "build_rag_extract_plan.py"
+          "build_rag_extract_workflow.py",
+          "extract-plan"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_extract_plan.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1405,10 +1418,12 @@
         "label": "rag_extract_preflight",
         "cmd": [
           "{python}",
-          "build_rag_extract_preflight.py"
+          "build_rag_extract_workflow.py",
+          "extract-preflight"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_extract_preflight.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1434,10 +1449,12 @@
         "label": "rag_execution_packet",
         "cmd": [
           "{python}",
-          "build_rag_execution_packet.py"
+          "build_rag_extract_workflow.py",
+          "execution-packet"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_rag_extract_workflow.py",
           "build_rag_execution_packet.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",

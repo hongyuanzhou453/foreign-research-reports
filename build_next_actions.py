@@ -269,7 +269,8 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
         secondary_file=clean(p2_fast_lane.get("actions_file")),
     )
 
-    recommended_family = clean(script_consolidation.get("recommended_family_id")) or "fast_lane_review"
+    recommended_family = clean(script_consolidation.get("recommended_family_id")) or "none"
+    recommended_command = clean(script_consolidation.get("recommended_probe_command"))
     probe_ready_rows = to_int(script_consolidation.get("probe_ready_rows"))
     wrapper_ready_rows = to_int(script_consolidation.get("wrapper_ready_rows"))
 
@@ -278,7 +279,7 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
         priority=7,
         action_id="PHASE3_SCRIPT_CONSOLIDATION_PROBE",
         lane="architecture",
-        status="ready_for_probe" if script_consolidation.get("ready") else "blocked",
+        status="ready_for_probe" if script_consolidation.get("ready") and recommended_command else "blocked",
         title=f"执行 Phase 3 {recommended_family} 脚本收敛探针",
         why=(
             f"脚本收敛计划已分出 {to_int(script_consolidation.get('family_rows')):,} 个 family，"
@@ -286,7 +287,7 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
             f"{recommended_family} 开始。"
         ),
         next_step="先跑推荐 affected-path probe，只验证刷新 DAG 和输出边界；通过后再考虑真正合并入口脚本。",
-        command=clean(script_consolidation.get("recommended_probe_command")),
+        command=recommended_command,
         requires_confirmation="no",
         writes_target="output/ derived artifacts",
         risk_level="low",
