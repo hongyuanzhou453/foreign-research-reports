@@ -1,11 +1,11 @@
 # HANDOFF — 外资研报库架构重构
 
-> 最后更新：2026-07-06 · 工作目录在 U 盘 `/Volumes/NAMEZY/外资研报`（可能已拔出）
+> 最后更新：2026-07-08 · 工作目录在 U 盘 `/Volumes/NAMEZY/外资研报`（可能已拔出）
 > 接手第一步：`pwd` 确认在项目根 → 读本文件 → 读 `AGENTS.md` → `git log --oneline -20`
 
 ## 一句话现状
 
-代码侧重构 Phase 0/1/2 **已完成并提交**（git 工作树干净）；Phase 3（脚本合并）**只到计划就绪，未执行**；**数据侧两件事完全没做**：分类修复未落盘到正式元数据、RAG 正文提取未重启。
+代码侧重构 Phase 0/1/2 **已完成并提交**；Phase 3 已完成 fast-lane 与 RAG planning helper 抽取，**脚本合并/CLI wrapper 尚未执行**；**数据侧两件事完全没做**：分类修复未落盘到正式元数据、RAG 正文提取未重启。
 
 ## 环境红线（换机器/重插盘必看）
 
@@ -21,7 +21,7 @@
 | Phase 0 止血 | ✅ 已提交 | pipeline.py 路径 bug、短关键词词边界、config 冲突 key、券商映射(CACIB→东方汇理/SocGen→法国兴业)、日期正则 |
 | Phase 1 共享库 | ✅ 已提交 | `lib/`（paths/io_utils/integrity/config_loader/fast_lane）；helper 复制违规=0，由 validate_library 守卫 |
 | Phase 2 config 外置 | ✅ 已提交 | 规则数据 → `config/*.yaml`（brokers/classification_rules/entities）经 `lib/config_loader.py` 加载；刷新 DAG → `config/refresh_workflow.yaml`（84 命令，支持 --group/--from-step/--affected-by/--skip-fresh 选择器） |
-| Phase 3 脚本合并 | ⏸ 计划就绪·未执行 | 23 个 builder 脚本仍在，6 个 fast_lane 脚本仍独立；3B 已抽 `lib/fast_lane.py` helper。**下一步先跑 probe 再合并**（见下） |
+| Phase 3 脚本合并 | ⏸ helper 抽取中·CLI 合并未执行 | 23 个 builder 脚本仍在，6 个 fast_lane 脚本仍独立；3B 已抽 `lib/fast_lane.py`，3C 已抽 `lib/rag_planning.py`。**下一步先跑 probe 再合并 wrapper CLI**（见下） |
 
 数字：根目录 35 个 .py，约 28,577 行。相比重构前 27,792 行略增（新增了自追踪脚本 `build_architecture_audit.py`/`plan_script_consolidation.py` 和 config 加载层），但重复样板已大幅收敛；行数下降要等 Phase 3 合并才体现。
 
@@ -58,6 +58,7 @@ probe_ready 家族=2，推荐 `fast_lane_review`（6 脚本→1 子命令式 CLI
 - 每次写模式前项目会查 `protected_boundaries`（DB mtime、PDF 数、正式元数据行数、保护文件 hash）。失败就停，先看 `output/refresh/last_refresh.json`。
 - 任何 build 脚本先 `--dry-run`。
 - **并发提醒**：过去几天有多个会话交替动这个项目。开工前先 `git log` + `git status` 确认没有别的会话正在写。
+- **刷新提醒**：`refresh_research_library.py` 开头的 protected snapshot 会全量遍历 `2025年/`、`2026年/` PDF；U 盘状态不好时会长时间卡在 `Path.rglob().is_file()`。遇到这种情况先用 focused validation（py_compile、RAG builders、static/config/RAG limit、DB integrity）验改动，不要误判为 RAG helper 失败。
 
 ## 恢复检查清单
 

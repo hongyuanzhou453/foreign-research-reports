@@ -11,23 +11,19 @@ does not extract PDFs, call APIs, write summaries, or modify rag_data/reports.db
 from __future__ import annotations
 
 import argparse
-import json
 import shlex
-import sqlite3
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from lib.io_utils import read_csv_rows, read_json, scan_pdfs, to_int, write_csv, write_json
+from lib.io_utils import read_csv_rows, read_json, to_int, write_csv, write_json
 from lib.paths import (
     DB_PATH,
-    META_JSONL,
     OUTPUT_DIR,
-    PDF_YEAR_DIRS,
-    YEARS,
     relative_to_output,
     resolve_workspace_path,
 )
+from lib.rag_planning import count_metadata_rows_by_year, count_raw_pdfs_by_year, json_for_html, read_rag_db_snapshot
 
 PREFLIGHT_READINESS = OUTPUT_DIR / "rag_extract_preflight" / "rag_extract_preflight_readiness.json"
 PREFLIGHT_SUMMARY = OUTPUT_DIR / "rag_extract_preflight" / "rag_extract_preflight_summary.csv"
@@ -114,54 +110,15 @@ def main() -> None:
 
 
 def read_db_snapshot(db_path: Path) -> dict:
-    if not db_path.exists():
-        return {"exists": False, "path": str(db_path)}
-    with sqlite3.connect(f"file:{db_path}?mode=ro&immutable=1", uri=True) as conn:
-        conn.row_factory = sqlite3.Row
-        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
-        stats = conn.execute(
-            """
-            SELECT
-              COUNT(*) AS records,
-              SUM(CASE WHEN text_length > 0 THEN 1 ELSE 0 END) AS has_text,
-              SUM(CASE WHEN has_summary = 1 THEN 1 ELSE 0 END) AS has_summary,
-              SUM(CASE WHEN is_image_pdf = 1 THEN 1 ELSE 0 END) AS image_pdf
-            FROM reports
-            """
-        ).fetchone()
-        chunks = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
-    stat = db_path.stat()
-    return {
-        "exists": True,
-        "path": str(db_path),
-        "mtime": int(stat.st_mtime),
-        "mtime_ns": stat.st_mtime_ns,
-        "integrity_check": integrity,
-        "records": int(stats["records"] or 0),
-        "has_text": int(stats["has_text"] or 0),
-        "has_summary": int(stats["has_summary"] or 0),
-        "image_pdf": int(stats["image_pdf"] or 0),
-        "chunks": int(chunks or 0),
-    }
+    return read_rag_db_snapshot(db_path, style="execution", missing_ok=True, immutable=True)
 
 
 def count_pdfs() -> dict:
-    counts = {year: len(scan_pdfs(PDF_YEAR_DIRS[year])) for year in YEARS}
-    counts["total"] = sum(counts.values())
-    return counts
+    return count_raw_pdfs_by_year()
 
 
 def count_metadata() -> dict:
-    counts = {}
-    for year in YEARS:
-        path = META_JSONL[year]
-        if not path.exists():
-            counts[year] = 0
-            continue
-        with path.open(encoding="utf-8", errors="replace") as handle:
-            counts[year] = sum(1 for line in handle if line.strip())
-    counts["total"] = sum(counts.values())
-    return counts
+    return count_metadata_rows_by_year()
 
 
 def build_checklist(
@@ -436,9 +393,7 @@ def write_report(path: Path, readiness: dict, commands: list[dict], checklist: l
 
 
 def write_html(path: Path, readiness: dict, commands: list[dict], checklist: list[dict]) -> None:
-    payload_json = json.dumps({"readiness": readiness, "commands": commands, "checklist": checklist}, ensure_ascii=False).replace(
-        "</", "<\\/"
-    )
+    payload_json = json_for_html({"readiness": readiness, "commands": commands, "checklist": checklist})
     html = """<!doctype html>
 <html lang="zh-CN">
 <head>

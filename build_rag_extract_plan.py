@@ -11,14 +11,13 @@ PDF text, modify reports.db, generate chunks, or write summaries.
 from __future__ import annotations
 
 import argparse
-import json
-import sqlite3
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 from lib.io_utils import clean, read_csv_rows, to_int, write_csv, write_json
 from lib.paths import DB_PATH, OUTPUT_DIR, resolve_workspace_path
+from lib.rag_planning import json_for_html, query_unprocessed_reports, rag_extract_command
 
 COVERAGE_DIR = OUTPUT_DIR / "rag_text_coverage"
 DEFAULT_MISSING = COVERAGE_DIR / "rag_text_missing.csv"
@@ -151,18 +150,7 @@ def normalize_row(row: dict) -> dict:
 def pipeline_order(year: str, coverage_rows_by_path: dict[str, dict]) -> list[dict]:
     if not DB_PATH.exists():
         return []
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.row_factory = sqlite3.Row
-        db_rows = conn.execute(
-            """
-            SELECT id, filepath, filename, year, broker, date, topic, company_name,
-                   stock_code, industry_l1, industry_l2, text_length, has_summary, is_image_pdf
-            FROM reports
-            WHERE year = ? AND text_length = 0
-            ORDER BY date DESC
-            """,
-            (year,),
-        ).fetchall()
+    db_rows = query_unprocessed_reports(DB_PATH, year)
     rows = []
     for rank, db_row in enumerate(db_rows, 1):
         item = dict(db_row)
@@ -270,7 +258,7 @@ def industry_backlog_rows(rows: list[dict]) -> list[dict]:
 
 
 def command_for(year: str, limit: int) -> str:
-    return f"python3 rag_system/pipeline.py --year {year} --step 2 --max-files {limit}"
+    return rag_extract_command(year, limit)
 
 
 def build_readiness(output_dir: Path, rows: list[dict], ready_rows: list[dict], output_rows: dict[str, list[dict]]) -> dict:
@@ -382,7 +370,7 @@ def write_review_html(path: Path, readiness: dict, priority_rows: list[dict], co
         "commands": command_rows,
         "industries": industry_rows,
     }
-    payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    payload_json = json_for_html(payload)
     html = """<!doctype html>
 <html lang="zh-CN">
 <head>

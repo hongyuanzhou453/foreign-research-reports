@@ -11,13 +11,13 @@ modify reports.db, write chunks, generate summaries, or touch source PDFs.
 from __future__ import annotations
 
 import argparse
-import sqlite3
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
 from lib.io_utils import clean, to_int, write_csv, write_json
 from lib.paths import DB_PATH, OUTPUT_DIR, resolve_workspace_path
+from lib.rag_planning import connect_readonly_db
 
 COVERAGE_DIR = OUTPUT_DIR / "rag_text_coverage"
 
@@ -149,27 +149,24 @@ def main() -> None:
 def load_reports(db_path: Path) -> list[dict]:
     if not db_path.exists():
         raise FileNotFoundError(f"reports.db not found: {db_path}")
-    conn = sqlite3.connect(f"file:{db_path}?mode=ro&immutable=1", uri=True)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA busy_timeout=5000")
-    chunk_counts = {
-        row["report_id"]: row["chunk_count"]
-        for row in conn.execute("SELECT report_id, COUNT(*) AS chunk_count FROM chunks GROUP BY report_id")
-    }
-    rows = []
-    for row in conn.execute(
-        """
-        SELECT id, filepath, filename, year, broker, date, topic, company_name,
-               stock_code, industry_l1, industry_l2, page_count, text_length,
-               has_summary, is_image_pdf, processed_at, summary_at
-        FROM reports
-        ORDER BY year DESC, date DESC, id DESC
-        """
-    ):
-        item = dict(row)
-        item["chunk_count"] = int(chunk_counts.get(row["id"], 0))
-        rows.append(item)
-    conn.close()
+    with connect_readonly_db(db_path, immutable=True) as conn:
+        chunk_counts = {
+            row["report_id"]: row["chunk_count"]
+            for row in conn.execute("SELECT report_id, COUNT(*) AS chunk_count FROM chunks GROUP BY report_id")
+        }
+        rows = []
+        for row in conn.execute(
+            """
+            SELECT id, filepath, filename, year, broker, date, topic, company_name,
+                   stock_code, industry_l1, industry_l2, page_count, text_length,
+                   has_summary, is_image_pdf, processed_at, summary_at
+            FROM reports
+            ORDER BY year DESC, date DESC, id DESC
+            """
+        ):
+            item = dict(row)
+            item["chunk_count"] = int(chunk_counts.get(row["id"], 0))
+            rows.append(item)
     return rows
 
 

@@ -14,14 +14,13 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
-import sqlite3
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 from lib.io_utils import clean, to_int, write_csv, write_json
 from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, resolve_workspace_path
+from lib.rag_planning import json_for_html, query_unprocessed_reports, rag_extract_command, read_rag_db_snapshot
 
 PLAN_DIR = OUTPUT_DIR / "rag_extract_plan"
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "rag_extract_preflight"
@@ -149,49 +148,11 @@ def main() -> None:
 
 
 def read_db_snapshot(db_path: Path) -> dict:
-    if not db_path.exists():
-        raise FileNotFoundError(f"DB not found: {db_path}")
-    with sqlite3.connect(db_path) as conn:
-        conn.row_factory = sqlite3.Row
-        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
-        stats = conn.execute(
-            """
-            SELECT
-              COUNT(*) AS records,
-              SUM(CASE WHEN text_length > 0 THEN 1 ELSE 0 END) AS has_text,
-              SUM(CASE WHEN has_summary = 1 THEN 1 ELSE 0 END) AS has_summary,
-              SUM(CASE WHEN is_image_pdf = 1 THEN 1 ELSE 0 END) AS image_pdf
-            FROM reports
-            """
-        ).fetchone()
-        chunks = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
-    return {
-        "db_path": str(db_path),
-        "db_mtime": int(db_path.stat().st_mtime),
-        "integrity_check": integrity,
-        "records": int(stats["records"] or 0),
-        "has_text": int(stats["has_text"] or 0),
-        "has_summary": int(stats["has_summary"] or 0),
-        "image_pdf": int(stats["image_pdf"] or 0),
-        "chunks": int(chunks or 0),
-    }
+    return read_rag_db_snapshot(db_path, style="preflight")
 
 
 def query_pipeline_batch(db_path: Path, year: str, limit: int) -> list[dict]:
-    with sqlite3.connect(db_path) as conn:
-        conn.row_factory = sqlite3.Row
-        rows = conn.execute(
-            """
-            SELECT id, filepath, filename, year, broker, date, topic, company_name,
-                   stock_code, industry_l1, industry_l2, text_length, has_summary, is_image_pdf
-            FROM reports
-            WHERE year = ? AND text_length = 0
-            ORDER BY date DESC
-            LIMIT ?
-            """,
-            (year, limit),
-        ).fetchall()
-    return [dict(row) for row in rows]
+    return query_unprocessed_reports(db_path, year, limit)
 
 
 def read_plan_map(path: Path) -> dict[str, dict]:
@@ -477,7 +438,7 @@ def write_html(
         "issues": issue_rows[:500],
         "batches": batch_outputs,
     }
-    payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    payload_json = json_for_html(payload)
     html = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -719,7 +680,7 @@ def write_html(
 
 
 def command_for(year: str, limit: int) -> str:
-    return f"python3 rag_system/pipeline.py --year {year} --step 2 --max-files {limit}"
+    return rag_extract_command(year, limit)
 
 
 def summary_fields() -> list[str]:

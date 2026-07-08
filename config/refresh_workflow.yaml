@@ -4,6 +4,7 @@
     "lib/paths.py",
     "lib/io_utils.py",
     "lib/fast_lane.py",
+    "lib/rag_planning.py",
     "lib/integrity.py",
     "lib/config_loader.py",
     "build_artifact_manifest.py",
