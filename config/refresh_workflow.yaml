@@ -13,6 +13,7 @@
     "build_catalogue_sync_preflight.py",
     "build_confirmation_impact.py",
     "build_dashboard.py",
+    "build_fast_lane_workflow.py",
     "build_fast_lane_approval_preview.py",
     "build_fast_lane_risk_audit.py",
     "build_fast_lane_risk_gated_preview.py",
@@ -194,11 +195,13 @@
         "label": "fast_lane_approval_preview_dry_run",
         "cmd": [
           "{python}",
-          "build_fast_lane_approval_preview.py",
+          "build_fast_lane_workflow.py",
+          "approval-preview",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_approval_preview.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -220,11 +223,13 @@
         "label": "fast_lane_risk_audit_dry_run",
         "cmd": [
           "{python}",
-          "build_fast_lane_risk_audit.py",
+          "build_fast_lane_workflow.py",
+          "risk-audit",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_risk_audit.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -246,11 +251,13 @@
         "label": "fast_lane_risk_gated_preview_dry_run",
         "cmd": [
           "{python}",
-          "build_fast_lane_risk_gated_preview.py",
+          "build_fast_lane_workflow.py",
+          "risk-gated-preview",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_risk_gated_preview.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -272,11 +279,13 @@
         "label": "fast_lane_low_risk_spot_check_dry_run",
         "cmd": [
           "{python}",
-          "build_fast_lane_low_risk_spot_check.py",
+          "build_fast_lane_workflow.py",
+          "low-risk-spot-check",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_low_risk_spot_check.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -298,11 +307,13 @@
         "label": "fast_lane_low_risk_apply_preflight_dry_run",
         "cmd": [
           "{python}",
-          "build_fast_lane_low_risk_apply_preflight.py",
+          "build_fast_lane_workflow.py",
+          "low-risk-apply-preflight",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_low_risk_apply_preflight.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -324,11 +335,13 @@
         "label": "fast_lane_non_low_review_dry_run",
         "cmd": [
           "{python}",
-          "build_fast_lane_non_low_review.py",
+          "build_fast_lane_workflow.py",
+          "non-low-review",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_non_low_review.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1114,10 +1127,12 @@
         "label": "fast_lane_approval_preview",
         "cmd": [
           "{python}",
-          "build_fast_lane_approval_preview.py"
+          "build_fast_lane_workflow.py",
+          "approval-preview"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_approval_preview.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1143,10 +1158,12 @@
         "label": "fast_lane_risk_audit",
         "cmd": [
           "{python}",
-          "build_fast_lane_risk_audit.py"
+          "build_fast_lane_workflow.py",
+          "risk-audit"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_risk_audit.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1172,10 +1189,12 @@
         "label": "fast_lane_risk_gated_preview",
         "cmd": [
           "{python}",
-          "build_fast_lane_risk_gated_preview.py"
+          "build_fast_lane_workflow.py",
+          "risk-gated-preview"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_risk_gated_preview.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1202,10 +1221,12 @@
         "label": "fast_lane_low_risk_spot_check",
         "cmd": [
           "{python}",
-          "build_fast_lane_low_risk_spot_check.py"
+          "build_fast_lane_workflow.py",
+          "low-risk-spot-check"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_low_risk_spot_check.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1231,10 +1252,12 @@
         "label": "fast_lane_low_risk_apply_preflight",
         "cmd": [
           "{python}",
-          "build_fast_lane_low_risk_apply_preflight.py"
+          "build_fast_lane_workflow.py",
+          "low-risk-apply-preflight"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_low_risk_apply_preflight.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1261,10 +1284,12 @@
         "label": "fast_lane_non_low_review",
         "cmd": [
           "{python}",
-          "build_fast_lane_non_low_review.py"
+          "build_fast_lane_workflow.py",
+          "non-low-review"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_fast_lane_workflow.py",
           "build_fast_lane_non_low_review.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",

@@ -87,11 +87,12 @@ FAMILY_DEFS = [
     {
         "family_id": "fast_lane_review",
         "title": "Fast lane review pipeline",
-        "phase": "phase3_probe_first",
-        "status": "probe_ready",
+        "phase": "phase3_wrapper_ready",
+        "status": "wrapper_ready",
         "priority": 1,
         "target_entrypoint": "build_fast_lane_workflow.py",
         "scripts": [
+            "build_fast_lane_workflow.py",
             "build_fast_lane_approval_preview.py",
             "build_fast_lane_risk_audit.py",
             "build_fast_lane_risk_gated_preview.py",
@@ -104,11 +105,11 @@ FAMILY_DEFS = [
             "output/fast_lane_risk_audit/",
             "output/fast_lane_risk_gated_preview/",
         ],
-        "rationale": "Linear generated-artifact chain with common review/risk tables; best first consolidation probe.",
-        "consolidation_move": "Extract shared risk-table rendering and keep each old CLI as a thin wrapper until output diffs are byte-stable.",
+        "rationale": "Linear generated-artifact chain now routed through a unified wrapper while old stage scripts remain compatibility entrypoints.",
+        "consolidation_move": "Fold stage implementations behind build_fast_lane_workflow.py, then convert old CLIs into compatibility shims after output diffs stay byte-stable.",
         "risk_level": "medium",
         "blockers": "Must preserve low/medium/high decision gates and confirmation wording.",
-        "verification": "py_compile, targeted affected-path probe, then full refresh and static view validation.",
+        "verification": "Wrapper dry-runs, targeted affected-path probe, then full refresh and static view validation.",
     },
     {
         "family_id": "rag_extract",
@@ -429,13 +430,15 @@ def build_readiness(
     recommended = next((row for row in candidates if row["status"] == "probe_ready"), {})
     relative_output_dir = relative_to_output(output_dir)
     fail_rows = sum(1 for row in probes if not row["selected_label"])
+    active_rows = statuses.get("probe_ready", 0) + statuses.get("wrapper_ready", 0)
     return {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "status": "ready_for_phase3_probe" if fail_rows == 0 and statuses.get("probe_ready") else "blocked",
+        "status": "ready_for_phase3_probe" if fail_rows == 0 and active_rows else "blocked",
         "ready": fail_rows == 0,
         "family_rows": len(families),
         "candidate_rows": len(candidates),
         "probe_rows": len(probes),
+        "wrapper_ready_rows": statuses.get("wrapper_ready", 0),
         "probe_ready_rows": statuses.get("probe_ready", 0),
         "defer_rows": statuses.get("defer", 0),
         "keep_separate_rows": statuses.get("keep_separate", 0),
@@ -486,6 +489,7 @@ def write_report(
         f"- root_scripts: {readiness['root_script_rows']:,}",
         f"- builder_scripts: {readiness['builder_script_rows']:,}",
         f"- families: {readiness['family_rows']:,}",
+        f"- wrapper_ready: {readiness['wrapper_ready_rows']:,}",
         f"- probe_ready: {readiness['probe_ready_rows']:,}",
         f"- recommended_family: `{readiness['recommended_family_id']}`",
         f"- recommended_probe: `{readiness['recommended_probe_command']}`",
