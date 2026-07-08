@@ -159,8 +159,8 @@ FAMILY_DEFS = [
     {
         "family_id": "status_hub",
         "title": "Status, actions, and redline hubs",
-        "phase": "phase3_defer",
-        "status": "defer",
+        "phase": "phase3_probe_next",
+        "status": "probe_ready",
         "priority": 4,
         "target_entrypoint": "build_status_hub.py",
         "scripts": [
@@ -180,20 +180,21 @@ FAMILY_DEFS = [
     {
         "family_id": "catalogue",
         "title": "Catalogue audit and sync preflight",
-        "phase": "phase3_probe_next",
-        "status": "probe_ready",
+        "phase": "phase3_wrapper_ready",
+        "status": "wrapper_ready",
         "priority": 5,
         "target_entrypoint": "build_catalogue_workflow.py",
         "scripts": [
+            "build_catalogue_workflow.py",
             "build_catalogue_audit.py",
             "build_catalogue_sync_preflight.py",
         ],
         "probe_paths": ["output/catalogue_audit/"],
-        "rationale": "Small pair, but one side is pure audit and one side prepares a write to 整理后/.",
-        "consolidation_move": "Share link-plan readers and HTML tables without merging confirmation-gated write planning too early.",
+        "rationale": "Audit and sync preflight now route through a unified wrapper while actual 整理后/ symlink writes remain outside the wrapper.",
+        "consolidation_move": "Keep build_catalogue_workflow.py as the planning entrypoint, then extract shared link-plan readers and HTML helpers.",
         "risk_level": "medium",
         "blockers": "Must preserve symlink guardrails and explicit confirmation boundary.",
-        "verification": "Catalogue audit counts, preflight guard rows, dry-run organize_files comparison.",
+        "verification": "Wrapper dry-runs, catalogue audit counts, preflight guard rows, and affected output probes.",
     },
     {
         "family_id": "global_views",

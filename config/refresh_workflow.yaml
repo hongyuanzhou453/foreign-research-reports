@@ -10,6 +10,7 @@
     "build_artifact_manifest.py",
     "build_architecture_audit.py",
     "build_catalogue_audit.py",
+    "build_catalogue_workflow.py",
     "build_catalogue_sync_preflight.py",
     "build_confirmation_impact.py",
     "build_dashboard.py",
@@ -676,11 +677,13 @@
         "label": "catalogue_audit_dry_run",
         "cmd": [
           "{python}",
-          "build_catalogue_audit.py",
+          "build_catalogue_workflow.py",
+          "audit",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_catalogue_workflow.py",
           "build_catalogue_audit.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -702,11 +705,13 @@
         "label": "catalogue_sync_preflight_dry_run",
         "cmd": [
           "{python}",
-          "build_catalogue_sync_preflight.py",
+          "build_catalogue_workflow.py",
+          "sync-preflight",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_catalogue_workflow.py",
           "build_catalogue_sync_preflight.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1677,10 +1682,12 @@
         "label": "catalogue_audit",
         "cmd": [
           "{python}",
-          "build_catalogue_audit.py"
+          "build_catalogue_workflow.py",
+          "audit"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_catalogue_workflow.py",
           "build_catalogue_audit.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1704,10 +1711,12 @@
         "label": "catalogue_sync_preflight",
         "cmd": [
           "{python}",
-          "build_catalogue_sync_preflight.py"
+          "build_catalogue_workflow.py",
+          "sync-preflight"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_catalogue_workflow.py",
           "build_catalogue_sync_preflight.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
