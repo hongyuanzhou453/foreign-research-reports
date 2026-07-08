@@ -24,6 +24,7 @@
     "build_manual_review_worklist.py",
     "build_next_actions.py",
     "build_project_status.py",
+    "build_status_hub.py",
     "build_rag_extract_workflow.py",
     "build_rag_execution_packet.py",
     "build_rag_extract_plan.py",
@@ -370,11 +371,13 @@
         "label": "manual_review_worklist_dry_run",
         "cmd": [
           "{python}",
-          "build_manual_review_worklist.py",
+          "build_status_hub.py",
+          "manual-review-worklist",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_manual_review_worklist.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -782,11 +785,13 @@
         "label": "next_actions_dry_run",
         "cmd": [
           "{python}",
-          "build_next_actions.py",
+          "build_status_hub.py",
+          "next-actions",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_next_actions.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -808,11 +813,13 @@
         "label": "confirmation_impact_dry_run",
         "cmd": [
           "{python}",
-          "build_confirmation_impact.py",
+          "build_status_hub.py",
+          "confirmation-impact",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_confirmation_impact.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -834,11 +841,13 @@
         "label": "redline_actions_dry_run",
         "cmd": [
           "{python}",
-          "build_redline_actions.py",
+          "build_status_hub.py",
+          "redline-actions",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_redline_actions.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -860,11 +869,13 @@
         "label": "project_status_dry_run",
         "cmd": [
           "{python}",
-          "build_project_status.py",
+          "build_status_hub.py",
+          "project-status",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_project_status.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1341,10 +1352,12 @@
         "label": "manual_review_worklist",
         "cmd": [
           "{python}",
-          "build_manual_review_worklist.py"
+          "build_status_hub.py",
+          "manual-review-worklist"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_manual_review_worklist.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1795,10 +1808,12 @@
         "label": "next_actions",
         "cmd": [
           "{python}",
-          "build_next_actions.py"
+          "build_status_hub.py",
+          "next-actions"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_next_actions.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1837,10 +1852,12 @@
         "label": "confirmation_impact",
         "cmd": [
           "{python}",
-          "build_confirmation_impact.py"
+          "build_status_hub.py",
+          "confirmation-impact"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_confirmation_impact.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1868,10 +1885,12 @@
         "label": "redline_actions",
         "cmd": [
           "{python}",
-          "build_redline_actions.py"
+          "build_status_hub.py",
+          "redline-actions"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_redline_actions.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1897,10 +1916,12 @@
         "label": "project_status",
         "cmd": [
           "{python}",
-          "build_project_status.py"
+          "build_status_hub.py",
+          "project-status"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_project_status.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2100,10 +2121,12 @@
         "label": "manual_review_worklist_after_static_validation",
         "cmd": [
           "{python}",
-          "build_manual_review_worklist.py"
+          "build_status_hub.py",
+          "manual-review-worklist"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_manual_review_worklist.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2132,10 +2155,12 @@
         "label": "confirmation_impact_after_static_validation",
         "cmd": [
           "{python}",
-          "build_confirmation_impact.py"
+          "build_status_hub.py",
+          "confirmation-impact"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_confirmation_impact.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2163,10 +2188,12 @@
         "label": "redline_actions_after_static_validation",
         "cmd": [
           "{python}",
-          "build_redline_actions.py"
+          "build_status_hub.py",
+          "redline-actions"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_redline_actions.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2192,10 +2219,12 @@
         "label": "project_status_after_static_validation",
         "cmd": [
           "{python}",
-          "build_project_status.py"
+          "build_status_hub.py",
+          "project-status"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_project_status.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2351,10 +2380,12 @@
         "label": "next_actions_after_refresh_summary",
         "cmd": [
           "{python}",
-          "build_next_actions.py"
+          "build_status_hub.py",
+          "next-actions"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_next_actions.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2393,10 +2424,12 @@
         "label": "manual_review_worklist_after_refresh_summary",
         "cmd": [
           "{python}",
-          "build_manual_review_worklist.py"
+          "build_status_hub.py",
+          "manual-review-worklist"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_manual_review_worklist.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2425,10 +2458,12 @@
         "label": "confirmation_impact_after_refresh_summary",
         "cmd": [
           "{python}",
-          "build_confirmation_impact.py"
+          "build_status_hub.py",
+          "confirmation-impact"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_confirmation_impact.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2456,10 +2491,12 @@
         "label": "redline_actions_after_refresh_summary",
         "cmd": [
           "{python}",
-          "build_redline_actions.py"
+          "build_status_hub.py",
+          "redline-actions"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_redline_actions.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -2485,10 +2522,12 @@
         "label": "project_status_after_refresh_summary",
         "cmd": [
           "{python}",
-          "build_project_status.py"
+          "build_status_hub.py",
+          "project-status"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_status_hub.py",
           "build_project_status.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",

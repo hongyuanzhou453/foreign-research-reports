@@ -908,6 +908,14 @@ def validate_script_consolidation(checks: list[dict], readiness: dict) -> dict:
     candidates = payload.get("candidates") or []
     probes = payload.get("probes") or []
     recommended_probe = readiness.get("recommended_probe_command")
+    probe_ready_rows = to_int(readiness.get("probe_ready_rows"))
+    recommendation_valid = (
+        recommended_probe
+        and any(row.get("write_probe_command") == recommended_probe for row in probes)
+    ) if probe_ready_rows else (
+        not recommended_probe
+        and readiness.get("status") == "phase3_wrapper_pass_ready_for_shims"
+    )
     add_check(
         checks,
         "script_consolidation_status_matches_json",
@@ -934,8 +942,8 @@ def validate_script_consolidation(checks: list[dict], readiness: dict) -> dict:
     add_check(
         checks,
         "script_consolidation_recommended_probe_present",
-        "ok" if recommended_probe and any(row.get("write_probe_command") == recommended_probe for row in probes) else "fail",
-        f"recommended={recommended_probe}",
+        "ok" if recommendation_valid else "fail",
+        f"recommended={recommended_probe} probe_ready={probe_ready_rows} status={readiness.get('status')}",
         "output/script_consolidation/script_consolidation_probes.csv",
     )
     return payload

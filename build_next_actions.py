@@ -273,25 +273,40 @@ def build_actions(payloads: dict[str, dict]) -> list[dict]:
     recommended_command = clean(script_consolidation.get("recommended_probe_command"))
     probe_ready_rows = to_int(script_consolidation.get("probe_ready_rows"))
     wrapper_ready_rows = to_int(script_consolidation.get("wrapper_ready_rows"))
+    if recommended_command:
+        phase3_status = "ready_for_probe" if script_consolidation.get("ready") else "blocked"
+        phase3_title = f"执行 Phase 3 {recommended_family} 脚本收敛探针"
+        phase3_why = (
+            f"脚本收敛计划已分出 {to_int(script_consolidation.get('family_rows')):,} 个 family，"
+            f"{probe_ready_rows:,} 个可先探针、{wrapper_ready_rows:,} 个已接 wrapper；推荐从 "
+            f"{recommended_family} 开始。"
+        )
+        phase3_next_step = "先跑推荐 affected-path probe，只验证刷新 DAG 和输出边界；通过后再考虑真正合并入口脚本。"
+        phase3_impact = probe_ready_rows
+    else:
+        phase3_status = "ready_for_refactor" if script_consolidation.get("ready") and wrapper_ready_rows else "blocked"
+        phase3_title = "进入 Phase 3 旧入口 shim 瘦身"
+        phase3_why = (
+            f"脚本收敛计划已分出 {to_int(script_consolidation.get('family_rows')):,} 个 family，"
+            f"{wrapper_ready_rows:,} 个已接 wrapper，当前没有剩余 probe-ready family。"
+        )
+        phase3_next_step = "所有可探针 family 已接 wrapper；下一步选一族旧入口改成兼容 shim，并用输出等价 diff 验证。"
+        phase3_impact = wrapper_ready_rows
 
     add_action(
         actions,
         priority=7,
         action_id="PHASE3_SCRIPT_CONSOLIDATION_PROBE",
         lane="architecture",
-        status="ready_for_probe" if script_consolidation.get("ready") and recommended_command else "blocked",
-        title=f"执行 Phase 3 {recommended_family} 脚本收敛探针",
-        why=(
-            f"脚本收敛计划已分出 {to_int(script_consolidation.get('family_rows')):,} 个 family，"
-            f"{probe_ready_rows:,} 个可先探针、{wrapper_ready_rows:,} 个已接 wrapper；推荐从 "
-            f"{recommended_family} 开始。"
-        ),
-        next_step="先跑推荐 affected-path probe，只验证刷新 DAG 和输出边界；通过后再考虑真正合并入口脚本。",
+        status=phase3_status,
+        title=phase3_title,
+        why=phase3_why,
+        next_step=phase3_next_step,
         command=recommended_command,
         requires_confirmation="no",
         writes_target="output/ derived artifacts",
         risk_level="low",
-        impact_count=probe_ready_rows,
+        impact_count=phase3_impact,
         primary_file=clean(script_consolidation.get("html_file")),
         secondary_file=clean(script_consolidation.get("probes_file")),
     )

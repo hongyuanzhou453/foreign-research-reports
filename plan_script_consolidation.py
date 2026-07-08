@@ -159,11 +159,12 @@ FAMILY_DEFS = [
     {
         "family_id": "status_hub",
         "title": "Status, actions, and redline hubs",
-        "phase": "phase3_probe_next",
-        "status": "probe_ready",
+        "phase": "phase3_wrapper_ready",
+        "status": "wrapper_ready",
         "priority": 4,
         "target_entrypoint": "build_status_hub.py",
         "scripts": [
+            "build_status_hub.py",
             "build_next_actions.py",
             "build_manual_review_worklist.py",
             "build_confirmation_impact.py",
@@ -171,11 +172,11 @@ FAMILY_DEFS = [
             "build_project_status.py",
         ],
         "probe_paths": ["output/next_actions/", "output/confirmation_impact/"],
-        "rationale": "Shared card/table rendering exists, but post-summary order and redline semantics are sensitive.",
-        "consolidation_move": "Extract display helpers only; keep redline action generation separate until contract tests expand.",
+        "rationale": "Status, action, and redline views now route through a unified wrapper while preserving post-summary refresh order.",
+        "consolidation_move": "Keep build_status_hub.py as the stable refresh entrypoint, then extract display helpers without changing redline semantics.",
         "risk_level": "high",
         "blockers": "Redline action text and confirmation queue must remain exact and auditable.",
-        "verification": "Static view validation, redline action critical IDs, project status row counts.",
+        "verification": "Wrapper dry-runs, static view validation, redline action critical IDs, project status row counts.",
     },
     {
         "family_id": "catalogue",
@@ -434,9 +435,17 @@ def build_readiness(
     relative_output_dir = relative_to_output(output_dir)
     fail_rows = sum(1 for row in probes if not row["selected_label"])
     active_rows = statuses.get("probe_ready", 0) + statuses.get("wrapper_ready", 0)
+    if fail_rows:
+        status = "blocked"
+    elif statuses.get("probe_ready", 0):
+        status = "ready_for_phase3_probe"
+    elif statuses.get("wrapper_ready", 0):
+        status = "phase3_wrapper_pass_ready_for_shims"
+    else:
+        status = "blocked"
     return {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "status": "ready_for_phase3_probe" if fail_rows == 0 and active_rows else "blocked",
+        "status": status,
         "ready": fail_rows == 0,
         "family_rows": len(families),
         "candidate_rows": len(candidates),
