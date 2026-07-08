@@ -32,6 +32,7 @@
     "build_rule_candidates.py",
     "build_review_evidence.py",
     "build_review_packets.py",
+    "build_review_workflow.py",
     "formalize_p2_output.py",
     "import_review_decisions.py",
     "plan_script_consolidation.py",
@@ -144,11 +145,13 @@
         "label": "rule_candidates_dry_run",
         "cmd": [
           "{python}",
-          "build_rule_candidates.py",
+          "build_review_workflow.py",
+          "rule-candidates",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_review_workflow.py",
           "build_rule_candidates.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -170,11 +173,13 @@
         "label": "review_evidence_dry_run",
         "cmd": [
           "{python}",
-          "build_review_evidence.py",
+          "build_review_workflow.py",
+          "evidence",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_review_workflow.py",
           "build_review_evidence.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -589,11 +594,13 @@
         "label": "review_packets_dry_run",
         "cmd": [
           "{python}",
-          "build_review_packets.py",
+          "build_review_workflow.py",
+          "packets",
           "--dry-run"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_review_workflow.py",
           "build_review_packets.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1081,10 +1088,12 @@
         "label": "rule_candidates",
         "cmd": [
           "{python}",
-          "build_rule_candidates.py"
+          "build_review_workflow.py",
+          "rule-candidates"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_review_workflow.py",
           "build_rule_candidates.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1108,10 +1117,12 @@
         "label": "review_evidence",
         "cmd": [
           "{python}",
-          "build_review_evidence.py"
+          "build_review_workflow.py",
+          "evidence"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_review_workflow.py",
           "build_review_evidence.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",
@@ -1568,10 +1579,12 @@
         "label": "review_packets",
         "cmd": [
           "{python}",
-          "build_review_packets.py"
+          "build_review_workflow.py",
+          "packets"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
+          "build_review_workflow.py",
           "build_review_packets.py",
           "config/brokers.yaml",
           "config/classification_rules.yaml",

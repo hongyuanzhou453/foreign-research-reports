@@ -5,7 +5,7 @@
 
 ## 一句话现状
 
-代码侧重构 Phase 0/1/2 **已完成并提交**；Phase 3 已完成 fast-lane helper 抽取、fast-lane wrapper CLI 接入、RAG planning helper 抽取、RAG planning wrapper CLI 接入，并修复 refresh protected snapshot 的慢 PDF 计数，**旧脚本兼容入口尚未瘦身删除**；**数据侧两件事完全没做**：分类修复未落盘到正式元数据、RAG 正文提取未重启。
+代码侧重构 Phase 0/1/2 **已完成并提交**；Phase 3 已完成 fast-lane helper 抽取、fast-lane wrapper CLI 接入、RAG planning helper 抽取、RAG planning wrapper CLI 接入、review-packet wrapper CLI 接入，并修复 refresh protected snapshot 的慢 PDF 计数，**旧脚本兼容入口尚未瘦身删除**；**数据侧两件事完全没做**：分类修复未落盘到正式元数据、RAG 正文提取未重启。
 
 ## 环境红线（换机器/重插盘必看）
 
@@ -21,9 +21,9 @@
 | Phase 0 止血 | ✅ 已提交 | pipeline.py 路径 bug、短关键词词边界、config 冲突 key、券商映射(CACIB→东方汇理/SocGen→法国兴业)、日期正则 |
 | Phase 1 共享库 | ✅ 已提交 | `lib/`（paths/io_utils/integrity/config_loader/fast_lane）；helper 复制违规=0，由 validate_library 守卫 |
 | Phase 2 config 外置 | ✅ 已提交 | 规则数据 → `config/*.yaml`（brokers/classification_rules/entities）经 `lib/config_loader.py` 加载；刷新 DAG → `config/refresh_workflow.yaml`（84 命令，支持 --group/--from-step/--affected-by/--skip-fresh 选择器） |
-| Phase 3 脚本合并 | ⏸ wrapper 接入中·旧脚本仍保留 | 23 个 builder 脚本仍在，6 个 fast_lane 脚本和 4 个 RAG planning 脚本仍作为兼容入口保留；3B 已抽 `lib/fast_lane.py`，3C 已抽 `lib/rag_planning.py`，3D 已将 PDF 计数改为 `os.walk` 快速路径，3E 已接 `build_fast_lane_workflow.py`，3F 已接 `build_rag_extract_workflow.py`，refresh 中 fast-lane 与 RAG planning 命令均走 wrapper。**下一步推荐 review_packet probe**（见下） |
+| Phase 3 脚本合并 | ⏸ wrapper 接入中·旧脚本仍保留 | 23 个 builder 脚本仍在，6 个 fast_lane 脚本、4 个 RAG planning 脚本、3 个 review-packet 脚本仍作为兼容入口保留；3B 已抽 `lib/fast_lane.py`，3C 已抽 `lib/rag_planning.py`，3D 已将 PDF 计数改为 `os.walk` 快速路径，3E 已接 `build_fast_lane_workflow.py`，3F 已接 `build_rag_extract_workflow.py`，3G 已接 `build_review_workflow.py`，refresh 中 fast-lane、RAG planning 与 review-packet 命令均走 wrapper。**下一步推荐 catalogue probe**（见下） |
 
-数字：根目录 74 个 .py，约 28,517 行。相比重构前 27,792 行略增（新增了自追踪脚本 `build_architecture_audit.py`/`plan_script_consolidation.py` 和 wrapper/config 加载层），但重复样板已大幅收敛；行数下降要等 Phase 3 合并/旧入口瘦身才体现。
+数字：根目录 76 个 .py，约 28,586 行。相比重构前 27,792 行略增（新增了自追踪脚本 `build_architecture_audit.py`/`plan_script_consolidation.py` 和 wrapper/config 加载层），但重复样板已大幅收敛；行数下降要等 Phase 3 合并/旧入口瘦身才体现。
 
 ## 数据侧未完成（最重要——别忘）
 
@@ -43,14 +43,14 @@
 
 ## Phase 3 下一步（若继续代码重构）
 
-计划产物在 `output/script_consolidation/`。fast_lane 和 RAG planning 两个家族已经接入 wrapper，旧脚本先保留为兼容入口。推荐下一步先对 review_packet 家族跑 affected-path probe，**确认无副作用再合并脚本**：
+计划产物在 `output/script_consolidation/`。fast_lane、RAG planning、review_packet 三个家族已经接入 wrapper，旧脚本先保留为兼容入口。推荐下一步先对 catalogue 家族跑 affected-path probe，**确认无副作用再合并脚本**：
 
 ```
 python3 refresh_research_library.py --write --group write \
-  --affected-by output/rule_candidates/ --skip-fresh
+  --affected-by output/catalogue_audit/ --skip-fresh
 ```
 
-probe_ready 家族当前推荐 `review_packet`；fast_lane 已经接入 `build_fast_lane_workflow.py`，RAG planning 已经接入 `build_rag_extract_workflow.py`，但旧脚本仍保留为兼容入口。后续合并顺序建议：fast_lane/RAG 旧脚本瘦身成 shim → review 3→1 wrapper → status 3→1 → dashboard 拆模板。每合并一族重跑全链 diff 验证。
+probe_ready 家族当前推荐 `catalogue`；fast_lane 已经接入 `build_fast_lane_workflow.py`，RAG planning 已经接入 `build_rag_extract_workflow.py`，review_packet 已经接入 `build_review_workflow.py`，但旧脚本仍保留为兼容入口。后续合并顺序建议：catalogue 2→1 wrapper → fast_lane/RAG/review 旧脚本瘦身成 shim → status 5→1 → dashboard 拆模板。每合并一族重跑全链 diff 验证。
 
 ## 安全边界（每次写操作前）
 

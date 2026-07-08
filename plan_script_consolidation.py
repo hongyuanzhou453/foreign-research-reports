@@ -139,21 +139,22 @@ FAMILY_DEFS = [
     {
         "family_id": "review_packet",
         "title": "Rule review evidence and packets",
-        "phase": "phase3_probe_next",
-        "status": "probe_ready",
+        "phase": "phase3_wrapper_ready",
+        "status": "wrapper_ready",
         "priority": 3,
         "target_entrypoint": "build_review_workflow.py",
         "scripts": [
+            "build_review_workflow.py",
             "build_rule_candidates.py",
             "build_review_evidence.py",
             "build_review_packets.py",
         ],
         "probe_paths": ["output/rule_candidates/", "output/review_evidence/"],
-        "rationale": "High-value family, but it owns manual review UX and large evidence samples.",
-        "consolidation_move": "First extract shared evidence/index helpers; merge CLIs only after fast-lane wrapper pattern is proven.",
+        "rationale": "Manual review UX and evidence samples now route through a unified wrapper while old builder scripts remain compatibility entrypoints.",
+        "consolidation_move": "Keep build_review_workflow.py as the stable refresh entrypoint, then extract shared evidence/index helpers before slimming old CLIs.",
         "risk_level": "medium",
         "blockers": "Manual workbench and review packet CSVs are user-facing; output equivalence matters more than script count.",
-        "verification": "Review packet row counts, workbench embedded payload, and affected output probes.",
+        "verification": "Wrapper dry-runs, review packet row counts, workbench embedded payload, and affected output probes.",
     },
     {
         "family_id": "status_hub",
@@ -179,8 +180,8 @@ FAMILY_DEFS = [
     {
         "family_id": "catalogue",
         "title": "Catalogue audit and sync preflight",
-        "phase": "phase3_defer",
-        "status": "defer",
+        "phase": "phase3_probe_next",
+        "status": "probe_ready",
         "priority": 5,
         "target_entrypoint": "build_catalogue_workflow.py",
         "scripts": [
