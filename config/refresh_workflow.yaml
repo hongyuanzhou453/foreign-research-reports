@@ -5,6 +5,8 @@
     "lib/io_utils.py",
     "lib/fast_lane.py",
     "lib/rag_planning.py",
+    "lib/generation.py",
+    "lib/redline_watch.py",
     "lib/integrity.py",
     "lib/config_loader.py",
     "lib/catalogue_audit.py",
@@ -45,6 +47,9 @@
     "validate_static_views.py",
     "validate_config_contracts.py",
     "validate_rag_pipeline_limits.py",
+    "validate_rag_execution_guard.py",
+    "validate_generation_contract.py",
+    "validate_refresh_redline_guard.py",
     "validate_library.py",
     "rag_system/sync_metadata.py"
   ],
@@ -82,6 +87,29 @@
           "config/refresh_workflow.yaml",
           "validate_rag_pipeline_limits.py",
           "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
+        "label": "rag_execution_guard_check",
+        "cmd": [
+          "{python}",
+          "validate_rag_execution_guard.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_rag_execution_guard.py",
+          "build_rag_extract_preflight.py",
+          "build_rag_execution_packet.py",
+          "lib/rag_planning.py"
         ],
         "outputs": [],
         "redline_targets": [
@@ -1009,6 +1037,29 @@
           "config/refresh_workflow.yaml",
           "validate_rag_pipeline_limits.py",
           "rag_data/reports.db"
+        ],
+        "outputs": [],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
+        "label": "rag_execution_guard_check",
+        "cmd": [
+          "{python}",
+          "validate_rag_execution_guard.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_rag_execution_guard.py",
+          "build_rag_extract_preflight.py",
+          "build_rag_execution_packet.py",
+          "lib/rag_planning.py"
         ],
         "outputs": [],
         "redline_targets": [
@@ -2087,7 +2138,8 @@
         "label": "static_view_validation",
         "cmd": [
           "{python}",
-          "validate_static_views.py"
+          "validate_static_views.py",
+          "--allow-incomplete-generation"
         ],
         "inputs": [
           "config/refresh_workflow.yaml",
@@ -2695,6 +2747,42 @@
         ]
       },
       {
+        "label": "project_status_after_health",
+        "cmd": [
+          "{python}",
+          "build_status_hub.py",
+          "project-status"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_status_hub.py",
+          "build_project_status.py",
+          "output/health/",
+          "output/refresh/",
+          "output/next_actions/",
+          "output/confirmation_impact/",
+          "output/redline_actions/",
+          "output/manual_review_worklist/",
+          "output/catalogue_audit/",
+          "output/catalogue_sync_preflight/",
+          "output/architecture_audit/",
+          "output/script_consolidation/",
+          "output/rag_text_coverage/",
+          "output/rag_execution_packet/"
+        ],
+        "outputs": [
+          "output/project_status/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
         "label": "dashboard_after_post_summary",
         "cmd": [
           "{python}",
@@ -2782,6 +2870,59 @@
         "outputs": [
           "output/static_view_validation/"
         ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
+        "label": "artifact_manifest_after_static_validation",
+        "cmd": [
+          "{python}",
+          "build_artifact_manifest.py"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "build_artifact_manifest.py",
+          "output/research_dashboard.html",
+          "output/health/",
+          "output/project_status/",
+          "output/static_view_validation/"
+        ],
+        "outputs": [
+          "output/manifest/"
+        ],
+        "redline_targets": [
+          "2025年/",
+          "2026年/",
+          "整理后/",
+          "rag_data/reports.db",
+          "output/2025_report_meta.jsonl",
+          "output/2026_report_meta.jsonl"
+        ]
+      },
+      {
+        "label": "generation_contract_acceptance",
+        "cmd": [
+          "{python}",
+          "validate_generation_contract.py",
+          "--require-generation"
+        ],
+        "inputs": [
+          "config/refresh_workflow.yaml",
+          "validate_generation_contract.py",
+          "output/refresh/",
+          "output/health/",
+          "output/project_status/",
+          "output/research_dashboard.html",
+          "output/static_view_validation/",
+          "output/manifest/"
+        ],
+        "outputs": [],
         "redline_targets": [
           "2025年/",
           "2026年/",

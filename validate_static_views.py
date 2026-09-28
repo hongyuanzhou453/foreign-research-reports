@@ -20,6 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from lib.generation import current_generation_id, inspect_dashboard_generation, payload_generation_id
 from lib.integrity import protected_summary_stats
 from lib.io_utils import read_json, to_int, write_csv, write_json
 from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR
@@ -62,6 +63,11 @@ CHECKABLE_SUFFIXES = {".csv", ".json", ".md", ".html"}
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate generated static HTML views.")
     parser.add_argument("--dry-run", action="store_true", help="Print validation summary without writing files.")
+    parser.add_argument(
+        "--allow-incomplete-generation",
+        action="store_true",
+        help="Downgrade generation mismatch to warn for an intermediate refresh pass.",
+    )
     return parser.parse_args()
 
 
@@ -83,6 +89,31 @@ def main() -> None:
     catalogue_audit_readiness = read_json(CATALOGUE_AUDIT_READINESS)
     catalogue_sync_readiness = read_json(CATALOGUE_SYNC_READINESS)
 
+    expected_generation = current_generation_id()
+    source_generation_ids = {
+        "health": payload_generation_id(health),
+        "manifest": payload_generation_id(manifest),
+        "rag_execution": payload_generation_id(execution_readiness),
+        "project_status": payload_generation_id(project_status_readiness),
+    }
+    dashboard_generation = inspect_dashboard_generation(DASHBOARD_HTML)
+    generation_mismatches = [
+        name for name, generation_id in source_generation_ids.items()
+        if expected_generation and generation_id != expected_generation
+    ]
+    if expected_generation and dashboard_generation.get("generation_id") != expected_generation:
+        generation_mismatches.append("dashboard")
+    generation_status = "ok" if not generation_mismatches else (
+        "warn" if args.allow_incomplete_generation else "fail"
+    )
+    add_check(
+        checks,
+        "generation_consistency",
+        generation_status,
+        f"expected={expected_generation or 'not_active'} mismatched={','.join(generation_mismatches)}",
+        "output/* status JSON + research_dashboard.html",
+    )
+
     validate_manifest_html(checks, manifest)
     dashboard_payload = validate_dashboard(
         checks,
@@ -94,6 +125,7 @@ def main() -> None:
         manual_review_readiness,
         catalogue_audit_readiness,
         catalogue_sync_readiness,
+        allow_incomplete_generation=args.allow_incomplete_generation,
     )
     execution_payload = validate_rag_execution_packet(checks, execution_readiness)
     preflight_payload = validate_rag_extract_preflight(checks, preflight_readiness)
@@ -131,6 +163,8 @@ def main() -> None:
         "ok_rows": statuses.get("ok", 0),
         "warn_rows": statuses.get("warn", 0),
         "fail_rows": statuses.get("fail", 0),
+        "source_generation_ids": source_generation_ids,
+        "dashboard_generation_id": dashboard_generation.get("generation_id", ""),
         "dashboard_html": "research_dashboard.html",
         "rag_execution_html": "rag_execution_packet/rag_execution_packet.html",
         "rag_extract_preflight_html": "rag_extract_preflight/rag_extract_preflight.html",
@@ -240,6 +274,7 @@ def validate_dashboard(
     manual_review_readiness: dict,
     catalogue_audit_readiness: dict,
     catalogue_sync_readiness: dict,
+    allow_incomplete_generation: bool = False,
 ) -> dict:
     text = read_text(DASHBOARD_HTML)
     add_check(
@@ -300,10 +335,11 @@ def validate_dashboard(
 
     health_counts = health.get("pdf_counts") or {}
     total_matches = int(payload.get("total") or 0) == int(health_counts.get("total") or 0)
+    health_pending = allow_incomplete_generation and not health
     add_check(
         checks,
         "dashboard_total_matches_health",
-        "ok" if total_matches else "fail",
+        "ok" if total_matches else ("warn" if health_pending else "fail"),
         f"dashboard_total={payload.get('total')} health_pdf_total={health_counts.get('total')}",
         "output/research_dashboard.html#build-data",
     )
@@ -351,7 +387,7 @@ def validate_dashboard(
         and to_int(embedded_lib.get("violation_count")) == 0
         and to_int(embedded_lib.get("missing_required_count")) == 0
         and to_int(embedded_lib.get("parse_error_count")) == 0
-        else "fail",
+        else ("warn" if health_pending and embedded_lib else "fail"),
         "dashboard="
         f"violations={embedded_lib.get('violation_count')} "
         f"allowed={embedded_lib.get('allowed_local_helper_count')} "
@@ -543,22 +579,44 @@ def validate_rag_execution_packet(checks: list[dict], readiness: dict) -> dict:
     )
     execute_rows = [row for row in payload.get("commands", []) if row.get("stage") == "execute_extraction"]
     execute = execute_rows[0] if execute_rows else {}
+    safe_runtime_block = is_safe_rag_runtime_block(readiness, "blocked_by_execution_guardrails")
+    normal_guarded_command = (
+        execute.get("writes_db") == "yes"
+        and execute.get("requires_confirmation") == "yes"
+        and "--max-files 100" in str(execute.get("command", ""))
+    )
+    safely_suppressed_command = (
+        safe_runtime_block
+        and execute.get("writes_db") == "yes"
+        and execute.get("requires_confirmation") == "yes"
+        and not str(execute.get("command", "")).strip()
+    )
     add_check(
         checks,
         "rag_execution_command_guarded",
-        "ok"
-        if execute.get("writes_db") == "yes"
-        and execute.get("requires_confirmation") == "yes"
-        and "--max-files 100" in str(execute.get("command", ""))
-        else "fail",
+        "ok" if normal_guarded_command or safely_suppressed_command else "fail",
         f"writes_db={execute.get('writes_db')} requires_confirmation={execute.get('requires_confirmation')} command={execute.get('command')}",
         "output/rag_execution_packet/rag_execution_commands.csv",
     )
     fail_rows = [row for row in payload.get("checklist", []) if row.get("status") == "fail"]
+    runtime_block_fail_names = {
+        "preflight_ready",
+        "preflight_guard_fail_zero",
+        "preflight_python_ready",
+        "rag_python_imports_ready",
+        "default_command_uses_verified_python",
+        "default_command_has_hard_cap",
+    }
+    safe_runtime_fail_rows = (
+        safe_runtime_block
+        and bool(fail_rows)
+        and {str(row.get("name", "")) for row in fail_rows}.issubset(runtime_block_fail_names)
+        and any(row.get("name") == "rag_python_imports_ready" for row in fail_rows)
+    )
     add_check(
         checks,
         "rag_execution_checklist_no_fail",
-        "ok" if not fail_rows else "fail",
+        "ok" if not fail_rows or safe_runtime_fail_rows else "fail",
         f"fail_rows={len(fail_rows)} sample={'; '.join(row.get('name', '') for row in fail_rows[:5])}",
         "output/rag_execution_packet/rag_execution_checklist.csv",
     )
@@ -606,9 +664,16 @@ def validate_rag_extract_preflight(checks: list[dict], readiness: dict) -> dict:
         checks,
         "rag_preflight_ready_no_fail",
         "ok"
-        if embedded.get("ready") is True
-        and int(embedded.get("issue_rows") or 0) == 0
-        and int(embedded.get("guard_fail_rows") or 0) == 0
+        if (
+            embedded.get("ready") is True
+            and int(embedded.get("issue_rows") or 0) == 0
+            and int(embedded.get("guard_fail_rows") or 0) == 0
+        )
+        or (
+            is_safe_rag_runtime_block(readiness, "blocked_by_preflight_guardrails")
+            and not str(embedded.get("default_command", "")).strip()
+            and int(embedded.get("issue_rows") or 0) == 0
+        )
         else "fail",
         f"ready={embedded.get('ready')} issues={embedded.get('issue_rows')} guard_fail={embedded.get('guard_fail_rows')}",
         "output/rag_extract_preflight/rag_extract_preflight_readiness.json",
@@ -709,6 +774,13 @@ def validate_confirmation_impact(checks: list[dict], readiness: dict) -> dict:
     guardrails = payload.get("guardrails") or []
     commands = payload.get("commands") or []
     execute_commands = [row for row in commands if row.get("requires_confirmation") == "yes"]
+    guard_state_consistent = (
+        to_int(readiness.get("guard_fail_rows")) == 0
+        or (
+            readiness.get("ready") is False
+            and readiness.get("status") == "blocked_by_confirmation_guardrails"
+        )
+    )
     add_check(
         checks,
         "confirmation_impact_status_matches_json",
@@ -725,7 +797,7 @@ def validate_confirmation_impact(checks: list[dict], readiness: dict) -> dict:
         and len(guardrails) == to_int(readiness.get("guardrail_rows"))
         and len(commands) == to_int(readiness.get("command_rows"))
         and len(execute_commands) == to_int(readiness.get("execute_command_rows"))
-        and to_int(readiness.get("guard_fail_rows")) == 0
+        and guard_state_consistent
         else "fail",
         "actions="
         f"{len(actions)}/{readiness.get('action_rows')} "
@@ -777,6 +849,17 @@ def validate_redline_actions(checks: list[dict], readiness: dict) -> dict:
         if row.get("requires_confirmation") == "yes"
         or row.get("writes_target") not in {"", "no", "none"}
     ]
+    guard_state_consistent = (
+        (
+            to_int(readiness.get("guard_fail_rows")) == 0
+            and to_int(readiness.get("ready_to_confirm_rows")) == len(actions)
+        )
+        or (
+            readiness.get("ready") is False
+            and readiness.get("status") == "needs_review"
+            and to_int(readiness.get("blocked_rows")) > 0
+        )
+    )
     add_check(
         checks,
         "redline_actions_status_matches_json",
@@ -796,8 +879,7 @@ def validate_redline_actions(checks: list[dict], readiness: dict) -> dict:
             + to_int(readiness.get("guard_fail_rows"))
         )
         and len(write_commands) == to_int(readiness.get("write_command_rows"))
-        and to_int(readiness.get("ready_to_confirm_rows")) == len(actions)
-        and to_int(readiness.get("guard_fail_rows")) == 0
+        and guard_state_consistent
         else "fail",
         "actions="
         f"{len(actions)}/{readiness.get('action_rows')} "
@@ -845,6 +927,13 @@ def validate_project_status(checks: list[dict], readiness: dict) -> dict:
     scorecard = payload.get("scorecard") or []
     roadmap = payload.get("roadmap") or []
     confirmations = payload.get("confirmations") or []
+    fail_state_consistent = (
+        to_int(readiness.get("fail_rows")) == 0
+        or (
+            readiness.get("ready") is False
+            and readiness.get("status") == "blocked"
+        )
+    )
     add_check(
         checks,
         "project_status_status_matches_json",
@@ -859,7 +948,7 @@ def validate_project_status(checks: list[dict], readiness: dict) -> dict:
         if len(scorecard) == to_int(readiness.get("scorecard_rows"))
         and len(roadmap) == to_int(readiness.get("roadmap_rows"))
         and len(confirmations) == to_int(readiness.get("confirmation_rows"))
-        and to_int(readiness.get("fail_rows")) == 0
+        and fail_state_consistent
         else "fail",
         "scorecard="
         f"{len(scorecard)}/{readiness.get('scorecard_rows')} "
@@ -973,6 +1062,13 @@ def validate_manual_review_worklist(checks: list[dict], readiness: dict) -> dict
     actions = payload.get("actions") or []
     worklist = payload.get("worklist") or []
     summary = payload.get("summary") or []
+    fail_state_consistent = (
+        to_int(readiness.get("fail_rows")) == 0
+        or (
+            readiness.get("ready") is False
+            and readiness.get("status") == "blocked_by_manual_review_inputs"
+        )
+    )
     add_check(
         checks,
         "manual_review_status_matches_json",
@@ -987,7 +1083,7 @@ def validate_manual_review_worklist(checks: list[dict], readiness: dict) -> dict
         if len(actions) == to_int(readiness.get("manual_action_rows"))
         and len(worklist) == to_int(readiness.get("worklist_rows"))
         and len(summary) == to_int(readiness.get("summary_rows"))
-        and to_int(readiness.get("fail_rows")) == 0
+        and fail_state_consistent
         else "fail",
         "actions="
         f"{len(actions)}/{readiness.get('manual_action_rows')} "
@@ -1123,6 +1219,18 @@ def validate_catalogue_sync(checks: list[dict], readiness: dict) -> dict:
     return payload
 
 
+def is_safe_rag_runtime_block(readiness: dict, expected_status: str) -> bool:
+    """Accept a deliberately suppressed RAG command when its interpreter probe failed."""
+    return (
+        readiness.get("status") == expected_status
+        and readiness.get("ready") is False
+        and readiness.get("python_ready") is False
+        and to_int(readiness.get("python_probe_returncode")) != 0
+        and bool(str(readiness.get("python_probe_detail", "")).strip())
+        and not str(readiness.get("default_command", "")).strip()
+    )
+
+
 def validate_output_references(checks: list[dict], payloads: dict[str, Any]) -> None:
     references = sorted(collect_references(payloads))
     missing = []
@@ -1214,6 +1322,7 @@ def write_report(path: Path, readiness: dict, checks: list[dict], index_rows: li
         "# Static View Validation",
         "",
         f"- generated_at: {readiness['generated_at']}",
+        f"- generation_id: {readiness.get('generation_id', '')}",
         f"- status: {readiness['status']}",
         f"- checks: {readiness['check_rows']:,}",
         f"- ok/warn/fail: {readiness['ok_rows']:,}/{readiness['warn_rows']:,}/{readiness['fail_rows']:,}",

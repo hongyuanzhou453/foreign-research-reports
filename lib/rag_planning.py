@@ -4,11 +4,21 @@
 from __future__ import annotations
 
 import json
+import os
+import shlex
+import shutil
 import sqlite3
+import subprocess
+import sys
+from functools import lru_cache
 from pathlib import Path
 
 from lib.io_utils import count_pdfs
 from lib.paths import DB_PATH, META_JSONL, PDF_YEAR_DIRS, YEARS
+
+RAG_PYTHON_ENV = "RAG_PYTHON"
+RAG_REQUIRED_IMPORTS = ("pypdf", "requests", "rag_system.pipeline")
+RAG_IMPORT_PROBE_TIMEOUT_SECONDS = 15
 
 
 def connect_readonly_db(db_path: Path = DB_PATH, *, immutable: bool = False) -> sqlite3.Connection:
@@ -93,8 +103,99 @@ def query_unprocessed_reports(db_path: Path, year: str, limit: int | None = None
         return [dict(row) for row in conn.execute(sql, params).fetchall()]
 
 
-def rag_extract_command(year: str, limit: int) -> str:
-    return f"python3 rag_system/pipeline.py --year {year} --step 2 --max-files {limit}"
+def resolve_rag_python(interpreter: str | Path | None = None) -> tuple[str, str]:
+    """Resolve the configured RAG interpreter without guessing user-specific paths."""
+    if interpreter is not None:
+        raw = os.fspath(interpreter).strip()
+        source = "explicit"
+    elif os.environ.get(RAG_PYTHON_ENV, "").strip():
+        raw = os.environ[RAG_PYTHON_ENV].strip()
+        source = f"env:{RAG_PYTHON_ENV}"
+    else:
+        raw = sys.executable
+        source = "sys.executable"
+
+    if not raw:
+        return "", source
+
+    expanded = os.path.expanduser(raw)
+    if os.sep not in expanded and (os.altsep is None or os.altsep not in expanded):
+        resolved = shutil.which(expanded)
+        return (resolved or expanded), source
+
+    path = Path(expanded)
+    if not path.is_absolute():
+        path = Path.cwd() / path
+    return str(path), source
+
+
+@lru_cache(maxsize=16)
+def _probe_rag_python(executable: str, source: str) -> dict:
+    result = {
+        "ready": False,
+        "executable": executable,
+        "source": source,
+        "required_imports": list(RAG_REQUIRED_IMPORTS),
+        "returncode": None,
+        "detail": "",
+    }
+    if not executable:
+        result["detail"] = "no Python interpreter was configured or available"
+        return result
+
+    path = Path(executable)
+    if not path.is_file():
+        result["detail"] = f"interpreter not found: {executable}"
+        return result
+    if not os.access(path, os.X_OK):
+        result["detail"] = f"interpreter is not executable: {executable}"
+        return result
+
+    probe_source = "\n".join(
+        [
+            "import importlib",
+            *(f"importlib.import_module({module!r})" for module in RAG_REQUIRED_IMPORTS),
+        ]
+    )
+    try:
+        completed = subprocess.run(
+            [executable, "-c", probe_source],
+            cwd=Path(__file__).resolve().parent.parent,
+            capture_output=True,
+            text=True,
+            timeout=RAG_IMPORT_PROBE_TIMEOUT_SECONDS,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        result["detail"] = f"interpreter probe failed: {exc}"
+        return result
+
+    result["returncode"] = completed.returncode
+    if completed.returncode == 0:
+        result["ready"] = True
+        result["detail"] = "all required RAG imports succeeded"
+        return result
+
+    output = (completed.stderr or completed.stdout or "import probe failed").strip()
+    result["detail"] = output.splitlines()[-1] if output else "import probe failed"
+    return result
+
+
+def probe_rag_python(interpreter: str | Path | None = None) -> dict:
+    """Verify that one interpreter can import the modules used by RAG Step 2."""
+    executable, source = resolve_rag_python(interpreter)
+    return dict(_probe_rag_python(executable, source))
+
+
+def rag_extract_command(year: str, limit: int, interpreter: str | Path | None = None) -> str:
+    """Build an extraction command only when its interpreter passed the import probe."""
+    runtime = probe_rag_python(interpreter)
+    if not runtime["ready"]:
+        return ""
+    return (
+        f"{shlex.quote(runtime['executable'])} rag_system/pipeline.py "
+        f"--year {shlex.quote(str(year))} --step 2 --max-files {int(limit)}"
+    )
 
 
 def count_raw_pdfs_by_year() -> dict:

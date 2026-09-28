@@ -20,7 +20,13 @@ from pathlib import Path
 
 from lib.io_utils import clean, to_int, write_csv, write_json
 from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, resolve_workspace_path
-from lib.rag_planning import json_for_html, query_unprocessed_reports, rag_extract_command, read_rag_db_snapshot
+from lib.rag_planning import (
+    json_for_html,
+    probe_rag_python,
+    query_unprocessed_reports,
+    rag_extract_command,
+    read_rag_db_snapshot,
+)
 
 PLAN_DIR = OUTPUT_DIR / "rag_extract_plan"
 DEFAULT_OUTPUT_DIR = OUTPUT_DIR / "rag_extract_preflight"
@@ -86,6 +92,7 @@ def main() -> None:
     db_path = resolve_workspace_path(args.db)
     output_dir = resolve_workspace_path(args.output_dir)
     db_snapshot = read_db_snapshot(db_path)
+    rag_runtime = probe_rag_python()
     plan_maps = {batch_id: read_plan_map(BASE_DIR / plan_path) for batch_id, _, _, _, plan_path in BATCH_SPECS}
 
     batch_outputs: dict[str, list[dict]] = {}
@@ -99,8 +106,16 @@ def main() -> None:
         summary_rows.append(summary_for_batch(batch_id, year, limit, filename, rows))
 
     issue_rows = build_issue_rows(all_rows)
-    guardrail_rows = build_guardrails(db_path, db_snapshot, batch_outputs, summary_rows, issue_rows)
-    readiness = build_readiness(output_dir, db_path, db_snapshot, summary_rows, guardrail_rows, issue_rows)
+    guardrail_rows = build_guardrails(db_path, db_snapshot, batch_outputs, summary_rows, issue_rows, rag_runtime)
+    readiness = build_readiness(
+        output_dir,
+        db_path,
+        db_snapshot,
+        summary_rows,
+        guardrail_rows,
+        issue_rows,
+        rag_runtime,
+    )
     index_rows = build_index(batch_outputs, summary_rows, issue_rows, guardrail_rows)
 
     if args.dry_run:
@@ -115,6 +130,12 @@ def main() -> None:
             f"rows={readiness['candidate_rows']} "
             f"guard_fail={readiness['guard_fail_rows']} "
             f"issues={readiness['issue_rows']}"
+        )
+        print(
+            "rag_python="
+            f"ready={readiness['python_ready']} "
+            f"executable={readiness['python_executable']} "
+            f"detail={readiness['python_probe_detail']}"
         )
         for row in summary_rows:
             print(
@@ -277,7 +298,9 @@ def build_guardrails(
     batch_outputs: dict[str, list[dict]],
     summary_rows: list[dict],
     issue_rows: list[dict],
+    rag_runtime: dict | None = None,
 ) -> list[dict]:
+    rag_runtime = rag_runtime or probe_rag_python()
     rows = []
 
     def add(name: str, status: str, detail: str) -> None:
@@ -286,6 +309,20 @@ def build_guardrails(
     total_rows = sum(len(rows) for rows in batch_outputs.values())
     add("db_exists", "ok" if db_path.exists() else "fail", str(db_path))
     add("db_integrity", "ok" if db_snapshot.get("integrity_check") == "ok" else "fail", db_snapshot.get("integrity_check", "missing"))
+    add(
+        "rag_python_imports_ready",
+        "ok" if rag_runtime.get("ready") else "fail",
+        (
+            f"executable={rag_runtime.get('executable', '')} "
+            f"source={rag_runtime.get('source', '')} detail={rag_runtime.get('detail', '')}"
+        ),
+    )
+    generated_commands = {clean(row.get("recommended_command")) for row in summary_rows}
+    add(
+        "extraction_commands_use_verified_python",
+        "ok" if rag_runtime.get("ready") and bool(generated_commands) and "" not in generated_commands else "fail",
+        f"commands={len(generated_commands - {''})} interpreter_ready={rag_runtime.get('ready')}",
+    )
     add("candidate_rows_present", "ok" if total_rows == 1200 else "fail", f"rows={total_rows} expected=1200")
     missing_source = sum(to_int(row["missing_source_rows"]) for row in summary_rows)
     add("all_sources_exist", "ok" if missing_source == 0 else "fail", f"missing_source={missing_source}")
@@ -310,15 +347,18 @@ def build_readiness(
     summary_rows: list[dict],
     guardrail_rows: list[dict],
     issue_rows: list[dict],
+    rag_runtime: dict | None = None,
 ) -> dict:
+    rag_runtime = rag_runtime or probe_rag_python()
     relative_output_dir = output_dir.relative_to(OUTPUT_DIR).as_posix() if output_dir.is_relative_to(OUTPUT_DIR) else str(output_dir)
     statuses = Counter(row["status"] for row in guardrail_rows)
     candidate_rows = sum(to_int(row["candidate_rows"]) for row in summary_rows)
     default_batch = next(row for row in summary_rows if row["batch_id"] == "next_2026_100")
+    ready = statuses.get("fail", 0) == 0 and bool(rag_runtime.get("ready"))
     return {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "status": "ready_for_explicit_extraction_confirmation" if statuses.get("fail", 0) == 0 else "blocked_by_preflight_guardrails",
-        "ready": statuses.get("fail", 0) == 0,
+        "status": "ready_for_explicit_extraction_confirmation" if ready else "blocked_by_preflight_guardrails",
+        "ready": ready,
         "requires_explicit_confirmation": True,
         "applied": False,
         "batch_count": len(summary_rows),
@@ -328,8 +368,14 @@ def build_readiness(
         "guard_warn_rows": statuses.get("warn", 0),
         "guard_fail_rows": statuses.get("fail", 0),
         "default_batch_id": default_batch["batch_id"],
-        "default_command": default_batch["recommended_command"],
+        "default_command": default_batch["recommended_command"] if ready else "",
         "default_batch_rows": default_batch["candidate_rows"],
+        "python_executable": rag_runtime.get("executable", ""),
+        "python_source": rag_runtime.get("source", ""),
+        "python_ready": bool(rag_runtime.get("ready")),
+        "python_required_imports": rag_runtime.get("required_imports", []),
+        "python_probe_returncode": rag_runtime.get("returncode"),
+        "python_probe_detail": rag_runtime.get("detail", ""),
         "db_path": str(db_path),
         "db_mtime_baseline": db_snapshot.get("db_mtime"),
         "db_records": db_snapshot.get("records"),

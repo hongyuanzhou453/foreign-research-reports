@@ -359,6 +359,7 @@ def write_markdown(path: Path, payload: dict) -> None:
         "# 研报库产物清单",
         "",
         f"- 生成时间: {payload['generated_at']}",
+        f"- generation_id: {payload.get('generation_id', '')}",
         f"- 产物数: {payload['artifact_count']:,}",
         f"- 已存在: {payload['existing_count']:,}",
         f"- 缺失: {payload['missing_count']:,}",

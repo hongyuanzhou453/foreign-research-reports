@@ -47,15 +47,18 @@ GOLDEN_CSV = OUTPUT_SUBDIR / "classification_golden_samples.csv"
 INDEX_CSV = OUTPUT_SUBDIR / "config_contracts_index.csv"
 REPORT_MD = OUTPUT_SUBDIR / "config_contracts.md"
 EXPECTED_REFRESH_GROUP_COUNTS = {
-    "dry_run": 34,
-    "write": 39,
+    "dry_run": 35,
+    "write": 40,
     "post_summary": 8,
-    "final_consistency": 3,
+    "final_consistency": 6,
 }
 EXPECTED_REFRESH_SELECTOR_ANCHORS = {
     "dry_run": ["architecture_audit_dry_run", "static_view_validation_dry_run"],
     "write": ["architecture_audit", "dashboard_pass_3"],
-    "final_consistency": ["static_view_validation_after_post_summary"],
+    "final_consistency": [
+        "static_view_validation_after_post_summary",
+        "generation_contract_acceptance",
+    ],
 }
 EXPECTED_REFRESH_POST_SUMMARY_ORDER = [
     "script_consolidation_after_refresh_summary",
@@ -67,7 +70,7 @@ EXPECTED_REFRESH_POST_SUMMARY_ORDER = [
     "project_status_after_refresh_summary",
     "artifact_manifest_after_post_summary",
 ]
-EXPECTED_REFRESH_OUTPUT_ROWS = 48
+EXPECTED_REFRESH_OUTPUT_ROWS = 50
 
 CHECK_FIELDS = ["name", "status", "detail"]
 SHAPE_FIELDS = ["name", "kind", "size", "detail"]
@@ -120,8 +123,8 @@ GOLDEN_SAMPLES = [
         "filename": "/tmp/2026-01-02-Goldman Sachs-China Internet Ecommerce.pdf",
         "broker": "高盛",
         "industry_l1": "科技与互联网",
-        "industry_l2": "",
-        "is_industry_report": True,
+        "industry_l2": "互联网平台",
+        "is_industry_report": False,
     },
     {
         "sample_id": "classification_solar_storage",
@@ -153,8 +156,8 @@ GOLDEN_SAMPLES = [
         "filename": "/tmp/2026-01-02-CACIB-China Banks Outlook.pdf",
         "broker": "东方汇理",
         "industry_l1": "金融",
-        "industry_l2": "",
-        "is_industry_report": True,
+        "industry_l2": "银行",
+        "is_industry_report": False,
     },
     {
         "sample_id": "broker_socgen",
@@ -177,7 +180,7 @@ GOLDEN_SAMPLES = [
         "filename": "/tmp/2026-01-02-J.P. Morgan-Tesla Model Update.pdf",
         "broker": "摩根大通",
         "industry_l1": "汽车与出行",
-        "industry_l2": "",
+        "industry_l2": "整车与零部件",
         "is_industry_report": False,
     },
     {

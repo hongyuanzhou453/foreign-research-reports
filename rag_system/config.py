@@ -9,7 +9,7 @@ import os
 MIMO_API_KEY = os.environ.get("MIMO_API_KEY", "")
 MIMO_BASE_URL = "https://token-plan-cn.xiaomimimo.com/v1"  # Token Plan专属URL（tp-密钥）
 MIMO_MODEL = "mimo-v2.5-pro"       # 旗舰模型，1M上下文
-MIMO_MODEL_CHEAP = "mimo-v2-omni"  # 便宜模型，256K上下文，用于摘要
+MIMO_MODEL_CHEAP = "mimo-v2.5"  # 便宜模型，用于摘要（mimo-v2-omni 已实测 400 Unsupported model）
 
 # ============================================================
 # 路径配置

@@ -95,12 +95,51 @@ def extract_text_from_pdf(pdf_path: str) -> tuple[str, list[dict], bool]:
         })
     
     full_text = "\n".join(text_parts)
-    
+
     # 如果是图片型PDF，过滤掉乱码文本
     if is_image:
         full_text = _filter_garbled(full_text)
-    
+
+    # Fallback: pypdf 抽出空文本时用 pdfplumber 重试。
+    # pypdf 对某些生产工具（如 Cantor Fitzgerald 的 PDF）会在 extract_text 里
+    # 抛 "unsupported operand for +: 'float' and 'IndirectObject'"（未 resolve 间接对象），
+    # 或静默返回空串——但这些文件文字层完好，pdfplumber 能正常抽取。实测救回率高。
+    if len(full_text.strip()) < 50 and not is_image:
+        pb_text, pb_map = _extract_with_pdfplumber(pdf_path)
+        if len(pb_text.strip()) >= 50:
+            return pb_text, pb_map, False
+
     return full_text, page_map, is_image
+
+
+def _extract_with_pdfplumber(pdf_path: str) -> tuple[str, list[dict]]:
+    """pdfplumber 兜底提取。仅在 pypdf 失败/空文本时调用。"""
+    try:
+        import pdfplumber
+    except ImportError:
+        return "", []
+    try:
+        text_parts = []
+        page_map = []
+        current_offset = 0
+        with pdfplumber.open(pdf_path) as pdf:
+            for page_num, page in enumerate(pdf.pages):
+                try:
+                    page_text = _clean_text(page.extract_text() or "")
+                except Exception:
+                    page_text = ""
+                start_offset = current_offset
+                text_parts.append(page_text)
+                current_offset += len(page_text)
+                page_map.append({
+                    "page_num": page_num,
+                    "start_offset": start_offset,
+                    "end_offset": current_offset,
+                })
+        return "\n".join(text_parts), page_map
+    except Exception as e:
+        print(f"  ⚠️ pdfplumber fallback 也失败: {pdf_path} — {e}")
+        return "", []
 
 
 def _clean_text(text: str) -> str:

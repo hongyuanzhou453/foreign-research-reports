@@ -9,8 +9,9 @@ import os
 import sys
 import time
 import argparse
-from pathlib import Path
+from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 
 # 添加项目根目录到路径（与 app.py / run_summaries.py 一致）
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -19,10 +20,23 @@ from rag_system.config import META_FILES, PDF_DIRS, DATA_DIR, SUMMARY_DIR, CHUNK
 from rag_system.database import (
     init_db, import_meta_from_jsonl, get_unprocessed_reports,
     get_unsummarized_reports, update_report_text, update_report_summary,
-    insert_chunks, get_stats
+    insert_chunks, get_stats, mark_report_extraction_failed
 )
 from rag_system.pdf_processor import process_pdf
 from rag_system.mimo_client import batch_generate_summaries, generate_summary
+
+
+@dataclass(frozen=True)
+class Step2Outcome:
+    attempted: int
+    processed: int
+    failed: int
+    total_chunks: int
+    stalled_batch: bool = False
+
+    @property
+    def zero_success_failure(self) -> bool:
+        return self.stalled_batch or self.attempted > 0 and self.processed == 0
 
 
 def step1_import_meta(year: str):
@@ -39,7 +53,7 @@ def step1_import_meta(year: str):
     return import_meta_from_jsonl(year, jsonl_path)
 
 
-def step2_extract_text(year: str, batch_size: int = 100, max_files: int = 0):
+def step2_extract_text(year: str, batch_size: int = 100, max_files: int = 0) -> Step2Outcome:
     """Step 2: 提取PDF文本并分块"""
     print(f"\n{'='*60}")
     print(f"📄 Step 2: 提取 {year} 年PDF文本")
@@ -49,6 +63,7 @@ def step2_extract_text(year: str, batch_size: int = 100, max_files: int = 0):
     failed = 0
     attempted = 0
     total_chunks = 0
+    stalled_batch = False
     
     while True:
         if max_files > 0 and attempted >= max_files:
@@ -58,6 +73,10 @@ def step2_extract_text(year: str, batch_size: int = 100, max_files: int = 0):
         reports = get_unprocessed_reports(year, limit=limit)
         if not reports:
             break
+
+        batch_attempted_before = attempted
+        batch_processed_before = processed
+        batch_failed_before = failed
         
         for r in reports:
             if max_files > 0 and attempted >= max_files:
@@ -85,19 +104,44 @@ def step2_extract_text(year: str, batch_size: int = 100, max_files: int = 0):
                     
                     processed += 1
                 else:
+                    mark_report_extraction_failed(r['id'], reason="empty_text")
                     failed += 1
-                    
+
             except Exception as e:
                 print(f"  ⚠️ 处理失败: {r['filename']} — {e}")
+                mark_report_extraction_failed(r['id'], reason=f"{type(e).__name__}: {e}")
                 failed += 1
             
             # 进度显示
             if attempted % 50 == 0:
                 print(f"  📊 已处理: {processed}, 失败: {failed}, 分块: {total_chunks}")
+
+        # 真·卡死判据：一批取到了报告，但既没成功也没记录失败 → 记录未出队，
+        # 下一次会取回同一批。根因修复（失败写 text_length=-1 出队）后，
+        # 每条报告必落入 processed 或 failed，此条件不再因「整批都是 image PDF」误触发
+        # ——那种批次会全部计入 failed 并出队，队列正常前进。保留作未来回归兜底。
+        batch_made_no_progress = (
+            attempted > batch_attempted_before
+            and processed == batch_processed_before
+            and failed == batch_failed_before
+        )
+        if batch_made_no_progress:
+            stalled_batch = True
+            print(
+                "  ❌ 当前批次既无成功也无失败记录，疑似记录未出队；停止以避免死循环。"
+            )
+            break
     
+    outcome = Step2Outcome(
+        attempted=attempted,
+        processed=processed,
+        failed=failed,
+        total_chunks=total_chunks,
+        stalled_batch=stalled_batch,
+    )
     print(f"\n✅ 文本提取完成:")
     print(f"   尝试: {attempted:,}, 成功: {processed:,}, 失败: {failed:,}, 总分块: {total_chunks:,}")
-    return processed
+    return outcome
 
 
 def step3_generate_summaries(year: str, batch_size: int = 50, max_files: int = 0):
@@ -187,14 +231,31 @@ def main():
     if args.step == 0 or args.step == 1:
         step1_import_meta(year)
     
+    step2_outcome = None
     if args.step == 0 or args.step == 2:
-        step2_extract_text(year, max_files=args.max_files)
+        step2_outcome = step2_extract_text(year, max_files=args.max_files)
     
     if args.step == 0 or args.step == 3:
+        if step2_outcome and step2_outcome.zero_success_failure:
+            show_stats()
+            raise_step2_failure(step2_outcome)
         step3_generate_summaries(year, max_files=args.max_files)
     
     # 显示最终统计
     show_stats()
+
+    if step2_outcome and step2_outcome.zero_success_failure:
+        raise_step2_failure(step2_outcome)
+
+
+def raise_step2_failure(outcome: Step2Outcome) -> None:
+    detail = (
+        "某一批次成功提取数为 0，已停止以避免重复处理。"
+        if outcome.stalled_batch
+        else f"已尝试 {outcome.attempted:,} 份报告，但成功提取数为 0。"
+    )
+    print(f"\n❌ RAG Step 2 失败: {detail}")
+    raise SystemExit(1)
 
 
 if __name__ == "__main__":

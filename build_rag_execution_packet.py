@@ -23,7 +23,13 @@ from lib.paths import (
     relative_to_output,
     resolve_workspace_path,
 )
-from lib.rag_planning import count_metadata_rows_by_year, count_raw_pdfs_by_year, json_for_html, read_rag_db_snapshot
+from lib.rag_planning import (
+    count_metadata_rows_by_year,
+    count_raw_pdfs_by_year,
+    json_for_html,
+    probe_rag_python,
+    read_rag_db_snapshot,
+)
 
 PREFLIGHT_READINESS = OUTPUT_DIR / "rag_extract_preflight" / "rag_extract_preflight_readiness.json"
 PREFLIGHT_SUMMARY = OUTPUT_DIR / "rag_extract_preflight" / "rag_extract_preflight_summary.csv"
@@ -72,10 +78,29 @@ def main() -> None:
     db_snapshot = read_db_snapshot(DB_PATH)
     pdf_counts = count_pdfs()
     metadata_counts = count_metadata()
+    command_python = python_from_command(str(preflight.get("default_command") or ""))
+    rag_runtime = probe_rag_python(command_python or str(preflight.get("python_executable") or "") or None)
 
-    checklist = build_checklist(preflight, preflight_summary, preflight_guardrails, db_snapshot, pdf_counts, metadata_counts)
-    commands = build_commands(preflight)
-    readiness = build_readiness(output_dir, preflight, checklist, commands, db_snapshot, pdf_counts, metadata_counts)
+    checklist = build_checklist(
+        preflight,
+        preflight_summary,
+        preflight_guardrails,
+        db_snapshot,
+        pdf_counts,
+        metadata_counts,
+        rag_runtime,
+    )
+    commands = build_commands(preflight, checklist, rag_runtime)
+    readiness = build_readiness(
+        output_dir,
+        preflight,
+        checklist,
+        commands,
+        db_snapshot,
+        pdf_counts,
+        metadata_counts,
+        rag_runtime,
+    )
     index_rows = build_index(commands, checklist)
 
     if args.dry_run:
@@ -87,6 +112,12 @@ def main() -> None:
             f"command={readiness['default_command']} "
             f"guard_fail={readiness['guard_fail_rows']} "
             f"expected_attempt_rows={readiness['expected_attempt_rows']}"
+        )
+        print(
+            "rag_python="
+            f"ready={readiness['python_ready']} "
+            f"executable={readiness['python_executable']} "
+            f"detail={readiness['python_probe_detail']}"
         )
         return
 
@@ -128,6 +159,7 @@ def build_checklist(
     db_snapshot: dict,
     pdf_counts: dict,
     metadata_counts: dict,
+    rag_runtime: dict | None = None,
 ) -> list[dict]:
     rows = []
 
@@ -136,6 +168,10 @@ def build_checklist(
 
     default_rows = int(preflight.get("default_batch_rows") or 0)
     command = str(preflight.get("default_command") or "")
+    command_python = python_from_command(command)
+    rag_runtime = rag_runtime or probe_rag_python(
+        command_python or str(preflight.get("python_executable") or "") or None
+    )
     max_files = max_files_from_command(command)
     current_mtime = db_snapshot.get("mtime")
     preflight_mtime = preflight.get("db_mtime_baseline")
@@ -158,6 +194,36 @@ def build_checklist(
         "ok" if int(preflight.get("guard_fail_rows") or 0) == 0 and preflight_fail_count == 0 else "fail",
         f"readiness_guard_fail={preflight.get('guard_fail_rows', 'missing')} guardrail_fail_rows={preflight_fail_count}",
         "rag_extract_preflight_guardrails.csv",
+    )
+    add(
+        "preflight_python_ready",
+        "ok"
+        if preflight.get("python_ready") is True
+        and preflight.get("python_executable") == rag_runtime.get("executable")
+        else "fail",
+        (
+            f"preflight_ready={preflight.get('python_ready')} "
+            f"preflight={preflight.get('python_executable', '')} "
+            f"current={rag_runtime.get('executable', '')}"
+        ),
+        "rag_extract_preflight_readiness.json",
+    )
+    add(
+        "rag_python_imports_ready",
+        "ok" if rag_runtime.get("ready") else "fail",
+        (
+            f"executable={rag_runtime.get('executable', '')} "
+            f"source={rag_runtime.get('source', '')} detail={rag_runtime.get('detail', '')}"
+        ),
+        "RAG interpreter import probe",
+    )
+    add(
+        "default_command_uses_verified_python",
+        "ok"
+        if rag_runtime.get("ready") and command_python and command_python == rag_runtime.get("executable")
+        else "fail",
+        f"command_python={command_python} verified_python={rag_runtime.get('executable', '')}",
+        "rag_extract_preflight_readiness.json",
     )
     add(
         "db_exists",
@@ -222,12 +288,34 @@ def build_checklist(
     return rows
 
 
-def build_commands(preflight: dict) -> list[dict]:
-    default_command = str(preflight.get("default_command") or "")
+def build_commands(
+    preflight: dict,
+    checklist: list[dict] | None = None,
+    rag_runtime: dict | None = None,
+) -> list[dict]:
+    candidate_command = str(preflight.get("default_command") or "")
+    rag_runtime = rag_runtime or probe_rag_python(
+        python_from_command(candidate_command) or str(preflight.get("python_executable") or "") or None
+    )
+    checklist = checklist or []
+    command_verified = (
+        preflight.get("ready") is True
+        and preflight.get("python_ready") is True
+        and rag_runtime.get("ready") is True
+        and preflight.get("python_executable") == rag_runtime.get("executable")
+        and python_from_command(candidate_command) == rag_runtime.get("executable")
+        and not any(row.get("status") == "fail" for row in checklist)
+    )
+    default_command = candidate_command if command_verified else ""
+    python_command = (
+        shlex.quote(str(preflight.get("python_executable")))
+        if preflight.get("python_ready") is True and preflight.get("python_executable")
+        else "python3"
+    )
     rows = [
         {
             "stage": "precheck_limits",
-            "command": "python3 validate_rag_pipeline_limits.py",
+            "command": f"{python_command} validate_rag_pipeline_limits.py",
             "writes_db": "no",
             "requires_confirmation": "no",
             "run_when": "before any DB-writing extraction",
@@ -235,7 +323,10 @@ def build_commands(preflight: dict) -> list[dict]:
         },
         {
             "stage": "refresh_preflight",
-            "command": "python3 build_rag_extract_plan.py && python3 build_rag_extract_preflight.py",
+            "command": (
+                f"{python_command} build_rag_extract_plan.py && "
+                f"{python_command} build_rag_extract_preflight.py"
+            ),
             "writes_db": "no",
             "requires_confirmation": "no",
             "run_when": "immediately before asking for execution confirmation",
@@ -251,6 +342,8 @@ def build_commands(preflight: dict) -> list[dict]:
         },
     ]
     for stage, command, effect in POST_RUN_COMMANDS:
+        if command.startswith("python3 "):
+            command = f"{python_command} {command.removeprefix('python3 ')}"
         rows.append(
             {
                 "stage": stage,
@@ -272,11 +365,27 @@ def build_readiness(
     db_snapshot: dict,
     pdf_counts: dict,
     metadata_counts: dict,
+    rag_runtime: dict | None = None,
 ) -> dict:
+    command = str(preflight.get("default_command") or "")
+    rag_runtime = rag_runtime or probe_rag_python(
+        python_from_command(command) or str(preflight.get("python_executable") or "") or None
+    )
     statuses = Counter(row["status"] for row in checklist)
     relative_output_dir = relative_to_output(output_dir)
     expected_attempt_rows = int(preflight.get("default_batch_rows") or 0)
-    ready = statuses.get("fail", 0) == 0 and bool(preflight.get("ready")) and expected_attempt_rows > 0
+    command_verified = (
+        rag_runtime.get("ready") is True
+        and preflight.get("python_ready") is True
+        and preflight.get("python_executable") == rag_runtime.get("executable")
+        and python_from_command(command) == rag_runtime.get("executable")
+    )
+    ready = (
+        statuses.get("fail", 0) == 0
+        and bool(preflight.get("ready"))
+        and expected_attempt_rows > 0
+        and command_verified
+    )
     return {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "status": "ready_for_user_confirmation" if ready else "blocked_by_execution_guardrails",
@@ -286,8 +395,14 @@ def build_readiness(
         "guard_ok_rows": statuses.get("ok", 0),
         "guard_warn_rows": statuses.get("warn", 0),
         "guard_fail_rows": statuses.get("fail", 0),
-        "default_command": str(preflight.get("default_command") or ""),
+        "default_command": command if ready else "",
         "default_batch_id": str(preflight.get("default_batch_id") or ""),
+        "python_executable": rag_runtime.get("executable", ""),
+        "python_source": rag_runtime.get("source", ""),
+        "python_ready": bool(rag_runtime.get("ready")),
+        "python_required_imports": rag_runtime.get("required_imports", []),
+        "python_probe_returncode": rag_runtime.get("returncode"),
+        "python_probe_detail": rag_runtime.get("detail", ""),
         "expected_attempt_rows": expected_attempt_rows,
         "expected_text_rows_before": db_snapshot.get("has_text"),
         "expected_text_rows_after_min": db_snapshot.get("has_text"),
@@ -315,11 +430,14 @@ def build_readiness(
         "confirmation_prompt": (
             "确认执行 RAG Step2 正文抽取，使用 output/rag_execution_packet/"
             "rag_execution_packet_readiness.json 中 default_command，允许写入 rag_data/reports.db。"
+            if ready
+            else ""
         ),
         "abort_if": [
             "rag_execution_packet_readiness.status is not ready_for_user_confirmation",
             "rag_data/reports.db mtime differs from db_mtime_baseline before execution",
             "rag_extract_preflight has guard_fail_rows > 0 or issue_rows > 0",
+            "the command interpreter cannot import all required RAG modules",
             "the requested command does not include the expected --max-files hard cap",
         ],
         "no_write_targets": [
@@ -355,6 +473,14 @@ def max_files_from_command(command: str) -> int:
         if part.startswith("--max-files="):
             return to_int(part.split("=", 1)[1])
     return 0
+
+
+def python_from_command(command: str) -> str:
+    try:
+        parts = shlex.split(command)
+    except ValueError:
+        return ""
+    return parts[0] if parts else ""
 
 
 def write_report(path: Path, readiness: dict, commands: list[dict], checklist: list[dict], index_rows: list[dict]) -> None:

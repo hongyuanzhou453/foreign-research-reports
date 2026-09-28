@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from lib.generation import current_generation_id
 from lib.io_utils import load_meta_jsonl, read_csv_rows, write_csv
 from lib.paths import BASE_DIR, OUTPUT_DIR
 
@@ -433,6 +434,7 @@ def load_artifact_manifest() -> dict:
     return {
         "available": True,
         "path": relative_path,
+        "generationId": clean_text(payload.get("generation_id")),
         "artifactCount": int(payload.get("artifact_count") or 0),
         "existingCount": int(payload.get("existing_count") or 0),
         "missingCount": int(payload.get("missing_count") or 0),
@@ -470,6 +472,7 @@ def load_static_view_validation() -> dict:
     return {
         "available": True,
         "path": relative_path,
+        "generationId": clean_text(payload.get("generation_id")),
         "status": clean_text(payload.get("status")),
         "ready": bool(payload.get("ready")),
         "checkRows": int(payload.get("check_rows") or 0),
@@ -516,6 +519,7 @@ def load_project_status() -> dict:
     return {
         "available": True,
         "path": relative_path,
+        "generationId": clean_text(payload.get("generation_id")),
         "status": clean_text(payload.get("status")),
         "ready": bool(payload.get("ready")),
         "scorecardRows": int(payload.get("scorecard_rows") or 0),
@@ -1714,6 +1718,13 @@ def build_meta(
     by_year = Counter(report["year"] for report in reports)
     source_exists = sum(1 for report in reports if report["sourceExists"])
     return {
+        "generationId": current_generation_id(),
+        "sourceGenerationIds": {
+            "health": clean_text((health or {}).get("generation_id")),
+            "project_status": clean_text((project_status or {}).get("generationId")),
+            "static_view_validation": clean_text((static_view_validation or {}).get("generationId")),
+            "artifact_manifest": clean_text((artifact_manifest or {}).get("generationId")),
+        },
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "total": total,
         "classified": classified,
@@ -4178,7 +4189,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     }
 
     function boot() {
-      $("buildMeta").textContent = `生成时间 ${BUILD.generatedAt} · 全库 ${fmt(BUILD.total)} 篇 · 已分类 ${fmt(BUILD.classified)} 篇 · 未分类 ${fmt(BUILD.unclassified)} 篇 · PDF存在 ${fmt(BUILD.sourceExists)} 篇 · RAG入库 ${fmt(BUILD.inRag)} 篇 · 摘要 ${fmt(BUILD.withSummary)} 篇`;
+      $("buildMeta").textContent = `生成时间 ${BUILD.generatedAt} · generation ${BUILD.generationId || "legacy"} · 全库 ${fmt(BUILD.total)} 篇 · 已分类 ${fmt(BUILD.classified)} 篇 · 未分类 ${fmt(BUILD.unclassified)} 篇 · PDF存在 ${fmt(BUILD.sourceExists)} 篇 · RAG入库 ${fmt(BUILD.inRag)} 篇 · 摘要 ${fmt(BUILD.withSummary)} 篇`;
       initFilters();
       bindEvents();
       render();

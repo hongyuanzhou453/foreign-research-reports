@@ -45,6 +45,8 @@ class Chunk:
 def main() -> None:
     checks = [
         validate_step2_extract_text_limit(),
+        validate_step2_zero_success_cli_failure(),
+        validate_step2_unbounded_zero_success_stops(),
         validate_step3_pipeline_summary_limit(),
         validate_run_summaries_limit(),
     ]
@@ -84,12 +86,12 @@ def validate_step2_extract_text_limit() -> tuple[str, bool]:
         },
     )
     try:
-        processed = pipeline.step2_extract_text("2026", batch_size=100, max_files=3)
+        outcome = pipeline.step2_extract_text("2026", batch_size=100, max_files=3)
     finally:
         restore_attrs(pipeline, originals)
 
     ok = (
-        processed == 3
+        outcome == pipeline.Step2Outcome(attempted=3, processed=3, failed=0, total_chunks=3)
         and calls["fetch_limits"] == [3]
         and len(calls["process_ids"]) == 3
         and len(calls["text_updates"]) == 3
@@ -97,6 +99,100 @@ def validate_step2_extract_text_limit() -> tuple[str, bool]:
     )
     print(f"step2_extract_text_limit={'ok' if ok else 'fail'} details={calls}")
     return "step2_extract_text_limit", ok
+
+
+def validate_step2_zero_success_cli_failure() -> tuple[str, bool]:
+    calls = {"fetch_limits": [], "process_ids": [], "stats": 0, "step3": 0}
+
+    def fake_get_unprocessed_reports(year: str, limit: int) -> list[dict]:
+        calls["fetch_limits"].append(limit)
+        return [
+            {"id": idx, "filepath": f"/tmp/empty-{idx}.pdf", "filename": f"empty-{idx}.pdf"}
+            for idx in range(limit)
+        ]
+
+    def fake_process_pdf(filepath: str, chunk_size: int, overlap: int):
+        calls["process_ids"].append(filepath)
+        return "", [], False
+
+    def fake_show_stats() -> None:
+        calls["stats"] += 1
+
+    def fake_step3(*_args, **_kwargs) -> None:
+        calls["step3"] += 1
+
+    originals = patch_attrs(
+        pipeline,
+        {
+            "init_db": lambda: None,
+            "step1_import_meta": lambda *_args, **_kwargs: 0,
+            "show_stats": fake_show_stats,
+            "step3_generate_summaries": fake_step3,
+            "get_unprocessed_reports": fake_get_unprocessed_reports,
+            "process_pdf": fake_process_pdf,
+        },
+    )
+    argv_original = sys.argv
+    makedirs_original = pipeline.os.makedirs
+    pipeline.os.makedirs = lambda *_args, **_kwargs: None
+    sys.argv = ["rag_system/pipeline.py", "--year", "2026", "--step", "0", "--max-files", "2"]
+    exit_code = 0
+    try:
+        try:
+            pipeline.main()
+        except SystemExit as exc:
+            exit_code = exc.code
+    finally:
+        sys.argv = argv_original
+        pipeline.os.makedirs = makedirs_original
+        restore_attrs(pipeline, originals)
+
+    ok = (
+        exit_code == 1
+        and calls["fetch_limits"] == [2]
+        and len(calls["process_ids"]) == 2
+        and calls["stats"] == 1
+        and calls["step3"] == 0
+    )
+    print(f"step2_zero_success_cli_failure={'ok' if ok else 'fail'} exit_code={exit_code} details={calls}")
+    return "step2_zero_success_cli_failure", ok
+
+
+def validate_step2_unbounded_zero_success_stops() -> tuple[str, bool]:
+    calls = {"fetches": 0, "processes": 0}
+
+    def fake_get_unprocessed_reports(year: str, limit: int) -> list[dict]:
+        calls["fetches"] += 1
+        return [
+            {"id": idx, "filepath": f"/tmp/stalled-{idx}.pdf", "filename": f"stalled-{idx}.pdf"}
+            for idx in range(2)
+        ]
+
+    def fake_process_pdf(filepath: str, chunk_size: int, overlap: int):
+        calls["processes"] += 1
+        return "", [], False
+
+    originals = patch_attrs(
+        pipeline,
+        {
+            "get_unprocessed_reports": fake_get_unprocessed_reports,
+            "process_pdf": fake_process_pdf,
+        },
+    )
+    try:
+        outcome = pipeline.step2_extract_text("2026", batch_size=2, max_files=0)
+    finally:
+        restore_attrs(pipeline, originals)
+
+    ok = (
+        calls == {"fetches": 1, "processes": 2}
+        and outcome.stalled_batch is True
+        and outcome.zero_success_failure is True
+        and outcome.attempted == 2
+        and outcome.processed == 0
+    )
+    print(f"step2_unbounded_zero_success_stops={'ok' if ok else 'fail'} details={calls} outcome={outcome}")
+    return "step2_unbounded_zero_success_stops", ok
 
 
 def validate_step3_pipeline_summary_limit() -> tuple[str, bool]:

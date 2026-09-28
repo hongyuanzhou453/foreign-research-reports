@@ -18,12 +18,18 @@ import csv
 import json
 import os
 import sqlite3
+import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parents[1]
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from lib.io_utils import write_json as write_status_json
+
+
 DEFAULT_META_DIR = BASE_DIR / "output"
 DEFAULT_DB_PATH = BASE_DIR / "rag_data" / "reports.db"
 DEFAULT_PLAN_DIR = BASE_DIR / "output" / "rag_sync_plan"
@@ -318,10 +324,7 @@ def write_plan(plan_dir: Path, source: dict[str, dict], db_rows: dict[str, dict]
     readiness = build_readiness(plan_dir, source, db_rows, plan)
     index_rows = build_index(plan_dir, readiness)
     write_csv(plan_dir / INDEX_FILENAME, index_rows, ["file", "rows", "description"])
-    (plan_dir / READINESS_FILENAME).write_text(
-        json.dumps(readiness, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    write_status_json(plan_dir / READINESS_FILENAME, readiness)
     write_report(plan_dir / REPORT_FILENAME, readiness, index_rows)
     return readiness
 

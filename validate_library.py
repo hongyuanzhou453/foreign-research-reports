@@ -17,6 +17,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.generation import current_generation_id, inspect_generation_contract
 from lib.integrity import protected_summary_stats
 from lib.io_utils import count_pdfs as count_pdfs_under
 from lib.io_utils import read_csv_rows, write_csv, write_json
@@ -479,6 +480,25 @@ def main() -> None:
         dashboard,
         lib_adoption,
     )
+    generation_contract = inspect_generation_contract(
+        OUTPUT_DIR,
+        expected_generation_id=current_generation_id(),
+        exclude_paths=(HEALTH_DIR / "library_health.json",),
+    )
+    generation_status = generation_contract["status"]
+    add_check(
+        checks,
+        "generation_consistency",
+        "ok" if generation_status == "ok" else (
+            "warn" if generation_status == "legacy_without_generation" else "fail"
+        ),
+        "expected="
+        f"{generation_contract['expected_generation_id'] or 'legacy'} "
+        f"artifacts={generation_contract['artifact_rows']} "
+        f"missing={generation_contract['missing_generation_rows']} "
+        f"mismatched={generation_contract['mismatched_generation_rows']} "
+        f"unreadable={generation_contract['unreadable_rows']}",
+    )
     check_statuses = Counter(check["status"] for check in checks)
     payload = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -857,6 +877,7 @@ def main() -> None:
         "output_vs_db": consistency,
         "dashboard": dashboard,
         "lib_adoption": lib_adoption,
+        "generation_contract": generation_contract,
         "checks": checks,
     }
 
@@ -2351,6 +2372,7 @@ def write_markdown(path: Path, payload: dict) -> None:
         "# 外资研报库健康检查",
         "",
         f"- 生成时间: {payload['generated_at']}",
+        f"- generation_id: {payload.get('generation_id', '')}",
         f"- Health checks: {payload.get('ok_rows', 0):,} ok / {payload.get('warn_rows', 0):,} warn / {payload.get('fail_rows', 0):,} fail / {payload.get('check_rows', 0):,} total",
         f"- PDF: {payload['pdf_counts'].get('total', 0):,}",
         f"- Metadata: {sum(payload['metadata_counts'].get(year, 0) for year in YEARS):,}",

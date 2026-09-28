@@ -62,6 +62,7 @@ GROUP_FIELDS = [
     "scope",
     "key",
     "total",
+    "extraction_failed",
     "with_text",
     "without_text",
     "with_summary",
@@ -178,6 +179,9 @@ def annotate_rows(rows: list[dict]) -> None:
         row["has_summary"] = 1 if row.get("has_summary") else 0
         row["is_image_pdf"] = 1 if row.get("is_image_pdf") else 0
         row["has_text_bool"] = row["text_length"] > 0
+        # text_length = -1 是提取失败哨兵（见 rag_system/database.py:mark_report_extraction_failed）。
+        # 失败记录已退出待提取队列，与「从未尝试」(0) 必须分开统计，否则失败会伪装成待办。
+        row["extraction_failed_bool"] = row["text_length"] < 0
         row["is_image_pdf_bool"] = bool(row["is_image_pdf"])
         row["source_exists_bool"] = bool(row.get("filepath") and Path(row["filepath"]).exists())
         score, reason = priority(row)
@@ -237,7 +241,11 @@ def format_report_row(row: dict, rank: int = 0) -> dict:
         "priority_rank": rank or "",
         "priority_score": row.get("priority_score", 0),
         "priority_reason": row.get("priority_reason", ""),
-        "coverage_status": "with_text" if row["has_text_bool"] else "missing_text",
+        "coverage_status": (
+            "with_text" if row["has_text_bool"]
+            else "extraction_failed" if row["extraction_failed_bool"]
+            else "missing_text"
+        ),
         "id": row.get("id", ""),
         "year": row.get("year", ""),
         "date": row.get("date", ""),
@@ -275,10 +283,12 @@ def group_summary(scope: str, key: str, rows: list[dict]) -> dict:
     with_summary = sum(1 for row in rows if row.get("has_summary"))
     image_pdf = sum(1 for row in rows if row["is_image_pdf_bool"])
     source_missing = sum(1 for row in rows if not row["source_exists_bool"])
+    extraction_failed = sum(1 for row in rows if row["extraction_failed_bool"])
     return {
         "scope": scope,
         "key": key,
         "total": total,
+        "extraction_failed": extraction_failed,
         "with_text": with_text,
         "without_text": total - with_text,
         "with_summary": with_summary,
@@ -352,7 +362,7 @@ def build_readiness(
 
 def build_index(readiness: dict, output_rows: dict[str, list[dict]]) -> list[dict]:
     descriptions = {
-        MISSING_FILENAME: "All DB records with text_length = 0.",
+        MISSING_FILENAME: "DB records without text: text_length = 0 (never attempted) or -1 (extraction failed); see coverage_status.",
         EXISTING_FILENAME: "DB records that already have extracted text.",
         PRIORITY_FILENAME: "Top source-existing, non-image reports to consider for future extraction batches.",
         IMAGE_FILENAME: "Missing-text records already flagged as image PDFs; likely OCR path.",

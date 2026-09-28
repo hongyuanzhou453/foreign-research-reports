@@ -1,27 +1,28 @@
-# HANDOFF — 外资研报库架构重构
+# HANDOFF — 外资研报库与投研英语生态架构
 
-> 最后更新：2026-07-08 · 工作目录在 U 盘 `/Volumes/NAMEZY/外资研报`（可能已拔出）
-> 接手第一步：`pwd` 确认在项目根 → 读本文件 → 读 `AGENTS.md` → `git log --oneline -20`
+> 最后更新：2026-09-28 · 工作目录：`/Volumes/NAMEZY/外资研报`
+> GitHub 私有仓库：`https://github.com/hongyuanzhou453/foreign-research-reports`
+> 接手第一步：`pwd` 确认在项目根 → 读本文件 → 读 `AGENTS.md` → 读 `README.md`
 
 ## 一句话现状
 
-代码侧重构 Phase 0/1/2 **已完成并提交**；Phase 3 已完成 fast-lane helper 抽取、fast-lane wrapper CLI 接入、RAG planning helper 抽取、RAG planning wrapper CLI 接入、review-packet wrapper CLI 接入、catalogue wrapper CLI 接入、status-hub wrapper CLI 接入，并修复 refresh protected snapshot 的慢 PDF 计数；catalogue 旧入口已瘦身为 shim，其余旧脚本兼容入口尚未瘦身；**数据侧两件事完全没做**：分类修复未落盘到正式元数据、RAG 正文提取未重启。
+外资研报智能浏览器 v2.0 已稳定运行在 `http://127.0.0.1:8765`，秒级挂载 34,229 篇研报元数据与全库结构化摘要；**已与「English 精读工坊（Reading Card Studio）」全面双向打通**，支持原汁原味研报英文正文一键抽取、Slicer 智能切片及 AI 精读训练对练；生态提供统一协同启动器 `start_learning_ecosystem.sh`。
 
-## 环境红线（换机器/重插盘必看）
+## 环境红线（换机器必看）
 
-- **Python 解释器**：默认 `python3`（homebrew 3.14）**没装 pypdf**。任何碰 `rag_system/pdf_processor` 的命令必须用 `/opt/anaconda3/bin/python3`（或 `/usr/bin/python3`）。纯分类/build 脚本用哪个都行。
-- **工作目录在 U 盘**，路径含中文与空格，命令里务必用引号包裹绝对路径。
-- **不是 GitHub 仓库**，只有本地 `master` 分支。没有 remote，`git push` 不适用。
-- 本机记忆在 `~/.claude/projects/-Volumes-NAMEZY-----/memory/`（**不在盘上**，换机器读不到）。
+- **Python 解释器**：默认 `python3`（homebrew）未包含 `pypdf`。任何碰 `rag_system/pdf_processor` 或 `lib/english_study_extractor.py` 的命令必须使用 `/opt/anaconda3/bin/python3`。
+- **工作目录在外部卷**：路径含中文字符，所有命令务必用引号包裹路径。
+- **原始数据绝对不可动**：`2025年/`、`2026年/` 原始 PDF（54GB）与 `rag_data/reports.db` 结构严格只读，不入 Git，不执行破坏性批处理。
 
 ## 阶段进度（项目自带追踪：`output/architecture_audit/architecture_audit.md`）
 
 | 阶段 | 状态 | 说明 |
 |---|---|---|
-| Phase 0 止血 | ✅ 已提交 | pipeline.py 路径 bug、短关键词词边界、config 冲突 key、券商映射(CACIB→东方汇理/SocGen→法国兴业)、日期正则 |
-| Phase 1 共享库 | ✅ 已提交 | `lib/`（paths/io_utils/integrity/config_loader/fast_lane）；helper 复制违规=0，由 validate_library 守卫 |
-| Phase 2 config 外置 | ✅ 已提交 | 规则数据 → `config/*.yaml`（brokers/classification_rules/entities）经 `lib/config_loader.py` 加载；刷新 DAG → `config/refresh_workflow.yaml`（84 命令，支持 --group/--from-step/--affected-by/--skip-fresh 选择器） |
-| Phase 3 脚本合并 | ⏸ wrapper 接入完成·旧脚本分批瘦身 | 23 个 builder 脚本仍在，6 个 fast_lane 脚本、4 个 RAG planning 脚本、3 个 review-packet 脚本、5 个 status-hub 脚本仍作为完整兼容入口保留；2 个 catalogue 脚本已改为 shim，完整实现迁到 `lib/catalogue_audit.py` / `lib/catalogue_sync_preflight.py`。3B 已抽 `lib/fast_lane.py`，3C 已抽 `lib/rag_planning.py`，3D 已将 PDF 计数改为 `os.walk` 快速路径，3E-3I 已接入五个 wrapper。**下一步继续旧入口 shim 瘦身**（见下） |
+| Phase 0 止血 | ✅ 已完成 | pipeline.py 路径修复、短关键词词边界、券商映射规则完善 |
+| Phase 1 共享库 | ✅ 已完成 | `lib/`（paths/io_utils/integrity/config_loader/fast_lane/multidim_views）模块化抽取 |
+| Phase 2 config 外置 | ✅ 已完成 | 规则数据统一抽取至 `config/*.yaml`，支持配置热加载与 DAG 调度 |
+| Phase 3 智能投研浏览器 | ✅ 已完成 | `launch_report_browser.py` 提供多维行业树、公司共识、多空立场信号及原生 PDF 唤起 |
+| Phase 4 英语精读生态打通 | ✅ 已完成 | `lib/english_study_extractor.py` 纯净正文抽取；前端双向交互抽屉；协同启动脚本 `start_learning_ecosystem.sh` |
 
 数字：根目录 80 个 .py，约 27,650 行。catalogue shim 后根目录代码量已低于重构前 27,792 行；完整实现转入 `lib/` 后，后续还要继续瘦身 fast_lane/RAG/review/status 旧入口。
 

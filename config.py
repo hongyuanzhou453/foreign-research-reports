@@ -51,3 +51,5 @@ NON_COMPANY_TICKERS = _entities.non_company_tickers
 GENERIC_TICKER_CONTEXT_PATTERNS = _entities.generic_ticker_context_patterns
 TICKER_COMPANY_ALIASES = _entities.ticker_company_aliases
 COMPANY_ALIAS_CANONICAL = _entities.company_alias_canonical
+COMPANY_SUB_INDUSTRY = _entities.company_sub_industry or {}
+

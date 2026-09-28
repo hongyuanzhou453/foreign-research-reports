@@ -20,7 +20,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from lib.io_utils import write_csv
+from lib.io_utils import write_csv, write_json
 from lib.paths import DB_PATH, OUTPUT_DIR, YEARS
 
 DEFAULT_SOURCE_DIR = OUTPUT_DIR / "p2_tmp"
@@ -415,10 +415,7 @@ def write_plan(plan_dir: Path, readiness: dict, file_plan: list[dict], compariso
     )
     index_rows = build_index(readiness)
     write_csv(plan_dir / INDEX_FILENAME, index_rows, ["file", "rows", "description"])
-    (plan_dir / READINESS_FILENAME).write_text(
-        json.dumps(readiness, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    write_json(plan_dir / READINESS_FILENAME, readiness)
     write_report(plan_dir / REPORT_FILENAME, readiness, index_rows)
 
 

@@ -14,6 +14,8 @@ import json
 import os
 from pathlib import Path
 
+from lib.generation import attach_generation_id, payload_matches_active_generation
+
 
 # ---------- JSON ----------
 
@@ -23,12 +25,15 @@ def read_json(path: Path) -> dict:
         return {}
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
-    return payload if isinstance(payload, dict) else {}
+    if not isinstance(payload, dict):
+        return {}
+    return payload if payload_matches_active_generation(payload) else {}
 
 
 def write_json(path: Path, payload: dict) -> None:
+    attach_generation_id(payload)
     path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

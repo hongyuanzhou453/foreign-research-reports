@@ -17,6 +17,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from lib.generation import current_generation_id, payload_generation_id
 from lib.io_utils import clean, read_csv_rows, read_json, to_int, write_csv, write_json
 from lib.paths import DB_PATH, OUTPUT_DIR, relative_to_output, resolve_workspace_path
 
@@ -52,6 +53,27 @@ LOW_RISK_APPLY_JSON = OUTPUT_DIR / "fast_lane_low_risk_apply_preflight" / "low_r
 NON_LOW_REVIEW_JSON = OUTPUT_DIR / "fast_lane_non_low_review" / "non_low_review_readiness.json"
 DIAGNOSTICS_INDEX = OUTPUT_DIR / "diagnostics" / "diagnostics_index.csv"
 RULE_REVIEW_SUMMARY = OUTPUT_DIR / "rule_candidates" / "rule_review_summary.csv"
+
+GENERATION_SOURCE_KEYS = (
+    "health",
+    "next_actions",
+    "confirmation_impact",
+    "redline_actions",
+    "manual_review",
+    "manifest",
+    "refresh",
+    "static",
+    "catalogue_audit",
+    "catalogue_sync",
+    "architecture_audit",
+    "script_consolidation",
+    "rag_coverage",
+    "rag_execution",
+    "p2_plan",
+    "p2_fast_lane",
+    "low_risk_apply",
+    "non_low_review",
+)
 
 SCORECARD_FIELDS = ["area", "status", "metric", "value", "detail", "primary_file"]
 ROADMAP_FIELDS = [
@@ -221,6 +243,21 @@ def build_scorecard(sources: dict) -> list[dict]:
     add_score(rows, "static", "ok" if static.get("ready") and to_int(static.get("fail_rows")) == 0 else "warn", "static_views", to_int(static.get("check_rows")), f"fail={static.get('fail_rows', 0)}", "static_view_validation/static_view_validation_report.md")
     add_score(rows, "refresh", "ok" if refresh_safe(refresh) else "warn", "last_refresh", refresh.get("status", "missing"), f"db_changed={refresh.get('db_mtime_changed')} pdf_changed={refresh.get('pdf_count_changed')} metadata_changed={refresh.get('metadata_count_changed')} protected_changed={refresh.get('protected_file_changed', False)}", "refresh/last_refresh.md")
     add_score(rows, "health", "warn" if check_statuses.get("warn") else ("fail" if check_statuses.get("fail") else "ok"), "health_checks", len(checks), f"ok={check_statuses.get('ok', 0)} warn={check_statuses.get('warn', 0)} fail={check_statuses.get('fail', 0)}", "health/library_health.md")
+    expected_generation = current_generation_id()
+    source_generations = source_generation_ids(sources)
+    mismatched_sources = [
+        name for name, generation_id in source_generations.items()
+        if expected_generation and generation_id != expected_generation
+    ]
+    add_score(
+        rows,
+        "workflow",
+        "fail" if mismatched_sources else ("ok" if expected_generation else "warn"),
+        "generation_consistency",
+        len(source_generations) - len(mismatched_sources),
+        f"expected={expected_generation or 'not_active'} mismatched={','.join(mismatched_sources)}",
+        "refresh/last_refresh.json",
+    )
     return rows
 
 
@@ -263,6 +300,7 @@ def build_readiness(output_dir: Path, sources: dict, scorecard: list[dict], road
         "health_generated_at": health.get("generated_at"),
         "refresh_generated_at": refresh.get("generated_at"),
         "refresh_status": refresh.get("status"),
+        "source_generation_ids": source_generation_ids(sources),
         "output_dir": relative_output_dir,
         "readiness_file": f"{relative_output_dir}/{READINESS_FILENAME}",
         "scorecard_file": f"{relative_output_dir}/{SCORECARD_FILENAME}",
@@ -279,6 +317,13 @@ def build_readiness(output_dir: Path, sources: dict, scorecard: list[dict], road
             "output/2025_report_meta.jsonl",
             "output/2026_report_meta.jsonl",
         ],
+    }
+
+
+def source_generation_ids(sources: dict) -> dict[str, str]:
+    return {
+        name: payload_generation_id(sources.get(name))
+        for name in GENERATION_SOURCE_KEYS
     }
 
 
@@ -301,6 +346,7 @@ def write_report(path: Path, readiness: dict, scorecard: list[dict], roadmap: li
         "",
         f"- generated_at: {readiness['generated_at']}",
         f"- status: {readiness['status']}",
+        f"- generation_id: {readiness.get('generation_id', '')}",
         f"- scorecard: {readiness['scorecard_rows']:,}",
         f"- roadmap: {readiness['roadmap_rows']:,}",
         f"- confirmations: {readiness['confirmation_rows']:,}",

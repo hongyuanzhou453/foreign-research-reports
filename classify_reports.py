@@ -27,7 +27,9 @@ from config import (
     INDUSTRY_ORDER, EXCLUDE_KEYWORDS,
     COMPANY_NOISE_PREFIXES, COMPANY_ALIAS_CANONICAL, TICKER_COMPANY_ALIASES,
     AMBIGUOUS_TEXT_TICKERS, NON_COMPANY_TICKERS, GENERIC_TICKER_CONTEXT_PATTERNS,
+    COMPANY_SUB_INDUSTRY,
 )
+from lib.summary_classifier import load_summaries_index, enhance_report_meta_with_summary
 
 
 # ============================================================
@@ -499,6 +501,20 @@ def _find_known_ticker(text: str) -> str:
 
 def infer_l2_from_company(topic: str, company_name: str, l1: str) -> str:
     """根据公司名和主题推断二级子行业"""
+    # 1. 优先查公司与二级子行业直映映射表
+    if company_name and COMPANY_SUB_INDUSTRY and l1 in INDUSTRY_TAXONOMY:
+        valid_subcats = INDUSTRY_TAXONOMY[l1]["sub_categories"]
+        if company_name in COMPANY_SUB_INDUSTRY:
+            mapped_l2 = COMPANY_SUB_INDUSTRY[company_name]
+            if mapped_l2 in valid_subcats:
+                return mapped_l2
+
+        for comp, mapped_l2 in COMPANY_SUB_INDUSTRY.items():
+            if _matches_known_name(comp, company_name) or _matches_known_name(company_name, comp):
+                if mapped_l2 in valid_subcats:
+                    return mapped_l2
+
+    # 2. 匹配主题关键词
     if l1 not in INDUSTRY_TAXONOMY:
         return ""
     config = INDUSTRY_TAXONOMY[l1]
@@ -951,6 +967,8 @@ def main():
     parser.add_argument("--year", default="2026", help="年份（默认2026）")
     parser.add_argument("--input", default=None, help="输入目录（默认 /Volumes/NAMEZY/外资研报/{year}年/）")
     parser.add_argument("--output", default=None, help="输出目录（默认 ./output/）")
+    parser.add_argument("--no-summary", action="store_true", help="禁用大模型摘要增强（纯文件名基线模式）")
+    parser.add_argument("--summary-path", default=None, help="自定义摘要 JSONL 路径（默认自动发现）")
     args = parser.parse_args()
 
     # 设置路径
@@ -965,12 +983,48 @@ def main():
     pdf_files = scan_pdf_files(input_dir)
     print(f"📄 发现 PDF 文件: {len(pdf_files):,} 个")
 
-    # Step 2: 解析与分类
+    # Step 2: 载入摘要索引（若开启）
+    summaries_index = {}
+    if not args.no_summary:
+        summaries_index = load_summaries_index(args.summary_path)
+        if summaries_index:
+            print(f"🧠 载入大模型结构化摘要: {len(summaries_index):,} 篇")
+        else:
+            print("ℹ️ 未发现摘要文件或摘要为空，回退至纯文件名模式")
+
+    # Step 3: 解析与分类
     reports = []
     parse_errors = 0
+    summary_hits = 0
+    enhanced_other_count = 0
+    enhanced_comp_count = 0
+    enhanced_rate_count = 0
+
     for fp in pdf_files:
         try:
             r = parse_filename(fp)
+            if summaries_index:
+                fn = os.path.basename(fp)
+                s_entry = summaries_index.get(fn) or summaries_index.get(fp) or summaries_index.get(Path(fn).stem)
+                if s_entry:
+                    summary_hits += 1
+                    was_other = (r.industry_l1 == "其他")
+                    had_comp = bool(r.company_name)
+                    had_rate = bool(r.rating)
+
+                    r, reasons = enhance_report_meta_with_summary(
+                        r,
+                        s_entry,
+                        normalize_comp_fn=normalize_company_name,
+                        infer_l2_fn=infer_l2_from_company,
+                    )
+                    if was_other and r.industry_l1 != "其他":
+                        enhanced_other_count += 1
+                    if not had_comp and r.company_name:
+                        enhanced_comp_count += 1
+                    if not had_rate and r.rating:
+                        enhanced_rate_count += 1
+
             reports.append(r)
         except Exception as e:
             parse_errors += 1
@@ -981,21 +1035,32 @@ def main():
         print(f"⚠️ 共 {parse_errors} 个文件解析失败")
 
     print(f"✅ 解析完成: {len(reports):,} 条记录")
+    if summaries_index:
+        print(f"   摘要命中: {summary_hits:,} 篇 ({summary_hits/len(reports)*100:.1f}%)" if reports else "")
+        print(f"   消除未分类(其他): +{enhanced_other_count:,} 篇")
+        print(f"   补全公司名称: +{enhanced_comp_count:,} 篇")
+        print(f"   补全投资评级: +{enhanced_rate_count:,} 篇")
 
-    # Step 3: 保存中间数据
+    # Step 4: 保存中间数据
     jsonl_path = os.path.join(output_dir, f"{args.year}_report_meta.jsonl")
     save_jsonl(reports, jsonl_path)
 
-    # Step 4: 生成Markdown
+    # Step 5: 生成Markdown
     md_path = os.path.join(output_dir, f"{args.year}_report_index.md")
     generate_markdown(reports, md_path, args.year)
 
-    # Step 5: 快速统计
+    # Step 6: 快速统计
     print("\n📊 快速统计:")
+    total = len(reports)
     l1_counter = Counter(r.industry_l1 for r in reports)
     for l1, cnt in l1_counter.most_common():
-        pct = cnt / len(reports) * 100
+        pct = cnt / total * 100 if total > 0 else 0
         print(f"   {l1}: {cnt:,} ({pct:.1f}%)")
+
+    comp_count = sum(1 for r in reports if r.company_name)
+    rate_count = sum(1 for r in reports if r.rating)
+    print(f"\n   公司覆盖率: {comp_count:,}/{total:,} ({comp_count/total*100:.1f}%)" if total else "")
+    print(f"   评级覆盖率: {rate_count:,}/{total:,} ({rate_count/total*100:.1f}%)" if total else "")
 
     broker_counter = Counter(r.broker for r in reports)
     print(f"\n   Top 5 券商:")

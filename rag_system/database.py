@@ -174,6 +174,56 @@ def update_report_text(report_id: int, full_text: str, page_count: int,
         conn.commit()
 
 
+def mark_report_extraction_failed(report_id: int, reason: str = ""):
+    """标记报告文本提取失败。
+
+    text_length = -1 是失败哨兵：让 get_unprocessed_reports 的
+    `text_length = 0` 队列不再反复取回同一批失败记录。
+    全仓「已完成」统计一律用 `text_length > 0`，不受 -1 影响。
+    失败记录通过 get_failed_reports 查询，不会静默消失。
+    """
+    with get_connection() as conn:
+        conn.execute("""
+            UPDATE reports
+            SET text_length = -1, processed_at = datetime('now')
+            WHERE id = ?
+        """, (report_id,))
+        conn.commit()
+
+
+def get_failed_reports(year: str = "", limit: int = 0) -> list[dict]:
+    """获取文本提取失败的报告（text_length = -1）"""
+    sql = """
+        SELECT id, filepath, filename, year, broker, date, topic,
+               company_name, industry_l1, industry_l2, processed_at
+        FROM reports
+        WHERE text_length = -1
+    """
+    params: list = []
+    if year:
+        sql += " AND year = ?"
+        params.append(year)
+    sql += " ORDER BY date DESC"
+    if limit > 0:
+        sql += " LIMIT ?"
+        params.append(limit)
+    with get_connection() as conn:
+        return [dict(row) for row in conn.execute(sql, params)]
+
+
+def reset_failed_reports(year: str = "") -> int:
+    """把失败记录放回待处理队列（-1 → 0）。修好提取器后重试用。"""
+    sql = "UPDATE reports SET text_length = 0 WHERE text_length = -1"
+    params: list = []
+    if year:
+        sql += " AND year = ?"
+        params.append(year)
+    with get_connection() as conn:
+        cursor = conn.execute(sql, params)
+        conn.commit()
+        return cursor.rowcount
+
+
 def update_report_summary(report_id: int, summary: str):
     """更新报告摘要"""
     with get_connection() as conn:

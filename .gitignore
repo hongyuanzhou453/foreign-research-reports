@@ -13,6 +13,9 @@ rag_data/
 .DS_Store
 __pycache__/
 *.pyc
+*.bak
 .accelerate/
 .workbuddy/
 .playwright-cli/
+.idea/
+.vscode/

@@ -44,6 +44,7 @@ class EntitiesConfig:
     generic_ticker_context_patterns: list[str]
     ticker_company_aliases: dict[str, str]
     company_alias_canonical: dict[str, str]
+    company_sub_industry: dict[str, str] = None
 
 
 @dataclass(frozen=True)
@@ -94,6 +95,7 @@ def entities_config(path: Path = ENTITIES_CONFIG_PATH) -> EntitiesConfig:
         generic_ticker_context_patterns=string_list(payload, "generic_ticker_context_patterns", path),
         ticker_company_aliases=string_value_dict(payload, "ticker_company_aliases", path),
         company_alias_canonical=string_value_dict(payload, "company_alias_canonical", path),
+        company_sub_industry=string_value_dict(payload, "company_sub_industry", path) if "company_sub_industry" in payload else {},
     )
 
 

@@ -13,6 +13,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import os
+import stat
 import subprocess
 import sys
 from collections import Counter
@@ -20,8 +23,15 @@ from datetime import datetime
 from pathlib import Path
 
 from lib.config_loader import refresh_workflow_config
+from lib.generation import (
+    GENERATION_ID_ENV,
+    create_generation_id,
+    current_generation_id,
+    inspect_generation_contract,
+)
 from lib.io_utils import count_pdfs, write_json
 from lib.paths import BASE_DIR, DB_PATH, OUTPUT_DIR, YEARS
+from lib.redline_watch import RedlineWatcher, current_event_id, watcher_supported
 
 REFRESH_DIR = OUTPUT_DIR / "refresh"
 SUMMARY_JSON = REFRESH_DIR / "last_refresh.json"
@@ -32,6 +42,8 @@ REFRESH_WORKFLOW_EXTERNALIZED = True
 REFRESH_SELECTIVE_CONTROLS = True
 REFRESH_AFFECTED_CONTROLS = True
 REFRESH_STALE_OUTPUT_PLANNING = True
+REDLINE_VIOLATION_EXIT_CODE = 86
+GENERATION_CONTRACT_EXIT_CODE = 87
 WORKFLOW_GROUPS = ("dry_run", "write", "post_summary", "final_consistency")
 PROTECTED_FILES = [
     BASE_DIR / "config.py",
@@ -87,6 +99,10 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Skip leading selected commands whose declared outputs are newer than their declared inputs.",
     )
+    parser.add_argument(
+        "--generation-id",
+        help="Reuse an explicit generation id for a confirmed write-run resume.",
+    )
     args = parser.parse_args()
     group = selected_group(args)
     if args.group and group != "dry_run" and not args.write:
@@ -95,6 +111,8 @@ def parse_args() -> argparse.Namespace:
         parser.error("--write cannot be combined with --group dry_run")
     if args.from_step and (args.affected_by or args.changed_since):
         parser.error("--from-step cannot be combined with --affected-by or --changed-since")
+    if args.generation_id and not args.write:
+        parser.error("--generation-id requires --write")
     return args
 
 
@@ -118,21 +136,61 @@ def main() -> None:
     if args.skip_fresh:
         commands, stale_skipped_command_labels, stale_plan = select_stale_commands(commands, stale_plan)
         skipped_command_labels = skipped_command_labels + stale_skipped_command_labels
+    if commands and (not redline_sandbox_supported() or not watcher_supported()):
+        print("redline=blocked scope=group phase=readiness error=sandbox-exec or FSEvents unavailable")
+        raise SystemExit(REDLINE_VIOLATION_EXIT_CODE)
+    pending_resume = is_pending_generation_resume(args)
     run_default_followups = (
         args.write
         and args.group is None
-        and args.from_step is None
+        and (args.from_step is None or pending_resume)
         and not affected_selector_requested
         and not args.skip_fresh
     )
+    if args.write:
+        requested_generation_id = (
+            getattr(args, "generation_id", None)
+            or current_generation_id()
+        ).strip()
+        if not run_default_followups and not requested_generation_id:
+            raise SystemExit(
+                "error: partial write requires --generation-id and an already consistent generation"
+            )
+        generation_id = requested_generation_id or create_generation_id()
+        os.environ[GENERATION_ID_ENV] = generation_id
+        if not run_default_followups:
+            contract = inspect_generation_contract(
+                OUTPUT_DIR,
+                expected_generation_id=generation_id,
+            )
+            if contract["status"] != "ok":
+                print(
+                    "generation=blocked phase=partial_preflight "
+                    f"expected={generation_id} "
+                    f"missing={contract['missing_generation_rows']} "
+                    f"mismatched={contract['mismatched_generation_rows']} "
+                    f"unreadable={contract['unreadable_rows']}"
+                )
+                raise SystemExit(GENERATION_CONTRACT_EXIT_CODE)
     started_at = datetime.now().isoformat(timespec="seconds")
-    before = snapshot_state()
+    guarded_commands = list(commands)
+    if run_default_followups:
+        guarded_commands.extend(post_summary_commands())
+        guarded_commands.extend(final_consistency_commands())
+    group_redline_targets = command_redline_targets(guarded_commands)
+    redline_event_boundary = current_event_id() if guarded_commands else None
+    before = checked_group_snapshot(group_redline_targets, "before")
     results = []
 
     for item in commands:
-        result = run_command(item["label"], item["cmd"])
+        result = run_guarded_command(item, since_event_id=redline_event_boundary)
         results.append(result)
-        if result["returncode"] != 0:
+        if result.get("redline_event_boundary") is not None:
+            redline_event_boundary = int(result["redline_event_boundary"])
+        if result.get("redline_violation") or result["returncode"] != 0:
+            failure_after = checked_group_snapshot(group_redline_targets, "command_failure")
+            group_redline_violation = protected_files_changed(before, failure_after)
+            redline_violation = bool(result.get("redline_violation") or group_redline_violation)
             summary = build_summary(
                 started_at,
                 args.write,
@@ -149,17 +207,24 @@ def main() -> None:
                 skipped_command_labels,
                 run_default_followups,
                 before,
-                snapshot_state(),
+                failure_after,
                 results,
-                "failed",
+                "redline_violation" if redline_violation else "failed",
             )
             if args.write:
                 write_summary(summary)
             print_summary(summary)
-            raise SystemExit(result["returncode"])
+            if group_redline_violation:
+                print_group_redline_violation(before, failure_after)
+            raise SystemExit(REDLINE_VIOLATION_EXIT_CODE if redline_violation else result["returncode"])
 
-    after = snapshot_state()
-    status = refresh_status(args.write, group_name, args.from_step, selection_mode, len(commands))
+    after = checked_group_snapshot(group_redline_targets, "after")
+    group_redline_violation = group_snapshots_changed(before, after)
+    status = (
+        "redline_violation"
+        if group_redline_violation
+        else refresh_status(args.write, group_name, args.from_step, selection_mode, len(commands))
+    )
     summary = build_summary(
         started_at,
         args.write,
@@ -182,21 +247,87 @@ def main() -> None:
     )
     if args.write and results:
         write_summary(summary)
+    if group_redline_violation:
+        print_summary(summary)
+        print_group_redline_violation(before, after)
+        raise SystemExit(REDLINE_VIOLATION_EXIT_CODE)
     if run_default_followups:
+        post_group_before = checked_group_snapshot(group_redline_targets, "post_before")
         post_results = []
         for item in post_summary_commands():
-            result = run_command(item["label"], item["cmd"])
+            result = run_guarded_command(item, since_event_id=redline_event_boundary)
             post_results.append(result)
-            if result["returncode"] != 0:
-                write_post_summary(started_at, summary, post_results, "failed")
-                raise SystemExit(result["returncode"])
+            if result.get("redline_event_boundary") is not None:
+                redline_event_boundary = int(result["redline_event_boundary"])
+            if result.get("redline_violation") or result["returncode"] != 0:
+                post_group_after = checked_group_snapshot(group_redline_targets, "post_failure")
+                post_group_redline_violation = group_snapshots_changed(post_group_before, post_group_after)
+                redline_violation = bool(result.get("redline_violation") or post_group_redline_violation)
+                write_post_summary(
+                    started_at,
+                    summary,
+                    post_results,
+                    "redline_violation" if redline_violation else "failed",
+                )
+                if post_group_redline_violation:
+                    print_group_redline_violation(post_group_before, post_group_after)
+                raise SystemExit(REDLINE_VIOLATION_EXIT_CODE if redline_violation else result["returncode"])
             write_post_summary(started_at, summary, post_results, "running")
         write_post_summary(started_at, summary, post_results, "ok")
+        post_group_after = checked_group_snapshot(group_redline_targets, "post_after")
+        if group_snapshots_changed(post_group_before, post_group_after):
+            write_post_summary(started_at, summary, post_results, "redline_violation")
+            print_group_redline_violation(post_group_before, post_group_after)
+            raise SystemExit(REDLINE_VIOLATION_EXIT_CODE)
+        final_group_before = post_group_after
         for item in final_consistency_commands():
-            result = run_command(item["label"], item["cmd"])
-            if result["returncode"] != 0:
-                raise SystemExit(result["returncode"])
+            result = run_guarded_command(item, since_event_id=redline_event_boundary)
+            if result.get("redline_event_boundary") is not None:
+                redline_event_boundary = int(result["redline_event_boundary"])
+            if result.get("redline_violation") or result["returncode"] != 0:
+                final_group_after = checked_group_snapshot(group_redline_targets, "final_failure")
+                final_group_redline_violation = group_snapshots_changed(final_group_before, final_group_after)
+                if final_group_redline_violation:
+                    print_group_redline_violation(final_group_before, final_group_after)
+                redline_violation = bool(result.get("redline_violation") or final_group_redline_violation)
+                raise SystemExit(REDLINE_VIOLATION_EXIT_CODE if redline_violation else result["returncode"])
+        final_group_after = checked_group_snapshot(group_redline_targets, "final_after")
+        if group_snapshots_changed(final_group_before, final_group_after):
+            print_group_redline_violation(final_group_before, final_group_after)
+            raise SystemExit(REDLINE_VIOLATION_EXIT_CODE)
+        summary["generation_closure_status"] = "complete"
+        write_summary(summary)
+    elif args.write:
+        contract = inspect_generation_contract(
+            OUTPUT_DIR,
+            expected_generation_id=current_generation_id(),
+        )
+        if contract["status"] != "ok":
+            print(
+                "generation=violation phase=partial_acceptance "
+                f"expected={current_generation_id()} "
+                f"missing={contract['missing_generation_rows']} "
+                f"mismatched={contract['mismatched_generation_rows']} "
+                f"unreadable={contract['unreadable_rows']}"
+            )
+            raise SystemExit(GENERATION_CONTRACT_EXIT_CODE)
     print_summary(summary)
+
+
+def is_pending_generation_resume(args: argparse.Namespace) -> bool:
+    generation_id = str(getattr(args, "generation_id", None) or "").strip()
+    if not (args.write and args.group is None and args.from_step and generation_id):
+        return False
+    try:
+        payload = json.loads(SUMMARY_JSON.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    return (
+        isinstance(payload, dict)
+        and str(payload.get("generation_id") or "") == generation_id
+        and payload.get("generation_closure_status") == "pending"
+        and payload.get("write_mode") is True
+    )
 
 
 def selected_group(args: argparse.Namespace) -> str:
@@ -518,6 +649,463 @@ def run_command(label: str, cmd: list[str]) -> dict:
     }
 
 
+def command_redline_targets(commands: list[dict]) -> list[str]:
+    targets: list[str] = []
+    seen: set[str] = set()
+    for command in commands:
+        for value in command.get("redline_targets", []):
+            target = str(value)
+            if target not in seen:
+                targets.append(target)
+                seen.add(target)
+    for path in PROTECTED_FILES:
+        target = relative_path(path)
+        if target not in seen:
+            targets.append(target)
+            seen.add(target)
+    return targets
+
+
+def run_guarded_command(
+    command: dict,
+    base_dir: Path | None = None,
+    use_sandbox: bool | None = None,
+    since_event_id: int | None = None,
+) -> dict:
+    """Run one command with sandbox, FSEvents, and fingerprint enforcement."""
+    label = str(command["label"])
+    cmd = list(command["cmd"])
+    targets = list(command.get("redline_targets", []))
+    if base_dir is None:
+        for path in PROTECTED_FILES:
+            target = relative_path(path)
+            if target not in targets:
+                targets.append(target)
+    root = Path(base_dir) if base_dir is not None else BASE_DIR
+    sandbox_enabled = redline_sandbox_supported() if use_sandbox is None else use_sandbox
+    if use_sandbox is None and (not sandbox_enabled or not watcher_supported()):
+        message = "sandbox-exec or FSEvents unavailable; refusing to run without both hard guards"
+        print(f"redline=blocked label={label} phase=readiness error={message}")
+        return redline_block_result(label, cmd, targets, message, "guard_unavailable")
+    execution_cmd = redline_sandbox_command(cmd, targets, root) if sandbox_enabled else cmd
+    recursive_directories = not sandbox_enabled
+
+    if sandbox_enabled:
+        try:
+            with RedlineWatcher(targets, root, since_event_id=since_event_id) as watcher:
+                return run_guarded_command_body(
+                    label,
+                    cmd,
+                    execution_cmd,
+                    targets,
+                    root,
+                    recursive_directories,
+                    watcher,
+                    reset_watcher=since_event_id is None,
+                )
+        except (OSError, RuntimeError, ValueError) as exc:
+            message = f"FSEvents redline guard failed for {label}: {exc}"
+            print(f"redline=blocked label={label} phase=watcher error={exc}")
+            return redline_block_result(label, cmd, targets, message, "watcher_error")
+
+    return run_guarded_command_body(
+        label,
+        cmd,
+        execution_cmd,
+        targets,
+        root,
+        recursive_directories,
+        watcher=None,
+        reset_watcher=False,
+    )
+
+
+def run_guarded_command_body(
+    label: str,
+    cmd: list[str],
+    execution_cmd: list[str],
+    targets: list[str],
+    root: Path,
+    recursive_directories: bool,
+    watcher: RedlineWatcher | None,
+    reset_watcher: bool,
+) -> dict:
+    enforcement = "sandbox_fsevents_and_fingerprint" if watcher else "recursive_fingerprint"
+    if watcher and not reset_watcher:
+        raw_event_paths, _ = watcher.settled_snapshot()
+        event_paths = redline_event_labels(raw_event_paths, root)
+        if event_paths:
+            message = "protected target changed before command execution"
+            print(
+                f"redline=violation label={label} phase=before "
+                f"changed_count={len(event_paths)} sample={format_changed_path_sample(event_paths)}"
+            )
+            return redline_block_result(
+                label,
+                cmd,
+                targets,
+                message,
+                "violation",
+                changed_targets=event_paths,
+                enforcement=enforcement,
+            )
+
+    try:
+        before = snapshot_redline_targets(
+            targets,
+            base_dir=root,
+            recursive_directories=recursive_directories,
+        )
+    except OSError as exc:
+        message = f"redline snapshot failed before {label}: {exc}"
+        print(f"redline=blocked label={label} phase=before error={exc}")
+        return redline_block_result(label, cmd, targets, message, "snapshot_error", enforcement=enforcement)
+
+    if watcher and reset_watcher:
+        watcher.reset()
+
+    result = run_command(label, execution_cmd)
+    result["cmd"] = cmd
+    if execution_cmd != cmd:
+        result["execution_cmd"] = execution_cmd
+    child_returncode = result["returncode"]
+    try:
+        after = snapshot_redline_targets(
+            targets,
+            base_dir=root,
+            recursive_directories=recursive_directories,
+        )
+    except OSError as exc:
+        message = f"redline snapshot failed after {label}: {exc}"
+        print(f"redline=violation label={label} phase=after error={exc}")
+        result.update(
+            {
+                "returncode": REDLINE_VIOLATION_EXIT_CODE,
+                "child_returncode": child_returncode,
+                "output_tail": f"{result.get('output_tail', '')}\n{message}"[-4000:],
+                "redline_check_status": "snapshot_error",
+                "redline_targets": targets,
+                "redline_before": before,
+                "redline_after": {},
+                "redline_changed_targets": [],
+                "redline_violation": True,
+                "redline_error": str(exc),
+                "redline_event_paths": [],
+                "redline_enforcement": enforcement,
+            }
+        )
+        return result
+
+    event_boundary = None
+    if watcher:
+        raw_event_paths, event_boundary = watcher.settled_snapshot()
+        observed_event_paths = redline_event_labels(raw_event_paths, root)
+    else:
+        observed_event_paths = []
+    event_paths = [
+        path
+        for path in observed_event_paths
+        if path not in before or before.get(path) != after.get(path)
+    ]
+    fingerprint_changed_targets = changed_fingerprint_paths(before, after)
+    # sandbox-exec may emit a write event for a denied open/write attempt.  A
+    # non-zero child with no fingerprint change is not itself a redline
+    # mutation; real external changes still produce a fingerprint delta or a
+    # zero-return child and are retained.
+    if child_returncode != 0 and not fingerprint_changed_targets:
+        event_paths = []
+    changed_targets = sorted(set(fingerprint_changed_targets) | set(event_paths))
+    violation = bool(changed_targets)
+    if violation:
+        print(
+            f"redline=violation label={label} changed_count={len(changed_targets)} "
+            f"sample={format_changed_path_sample(changed_targets)}"
+        )
+        result["returncode"] = REDLINE_VIOLATION_EXIT_CODE
+    result.update(
+        {
+            "child_returncode": child_returncode,
+            "redline_check_status": "violation" if violation else "ok",
+            "redline_targets": targets,
+            "redline_before": before,
+            "redline_after": after,
+            "redline_changed_targets": changed_targets,
+            "redline_violation": violation,
+            "redline_error": "",
+            "redline_event_paths": event_paths,
+            "redline_observed_event_paths": observed_event_paths,
+            "redline_event_boundary": event_boundary,
+            "redline_enforcement": enforcement,
+        }
+    )
+    return result
+
+
+def redline_block_result(
+    label: str,
+    cmd: list[str],
+    targets: list[str],
+    message: str,
+    status: str,
+    *,
+    before: dict | None = None,
+    after: dict | None = None,
+    changed_targets: list[str] | None = None,
+    enforcement: str = "unavailable",
+) -> dict:
+    changed_targets = changed_targets or []
+    return {
+        "label": label,
+        "cmd": cmd,
+        "returncode": REDLINE_VIOLATION_EXIT_CODE,
+        "child_returncode": None,
+        "output_tail": message[-4000:],
+        "redline_check_status": status,
+        "redline_targets": targets,
+        "redline_before": before or {},
+        "redline_after": after or {},
+        "redline_changed_targets": changed_targets,
+        "redline_violation": True,
+        "redline_error": message,
+        "redline_event_paths": changed_targets,
+        "redline_enforcement": enforcement,
+    }
+
+
+def redline_event_labels(paths: list[str], base_dir: Path) -> list[str]:
+    root = Path(os.path.realpath(base_dir))
+    labels = []
+    for value in paths:
+        path = Path(value)
+        try:
+            label = path.relative_to(root).as_posix()
+        except ValueError:
+            label = path.as_posix()
+        labels.append(label)
+    return sorted(set(labels))
+
+
+def format_changed_path_sample(paths: list[str], limit: int = 8) -> str:
+    sample = paths[:limit]
+    suffix = f",...(+{len(paths) - limit})" if len(paths) > limit else ""
+    return ",".join(sample) + suffix
+
+
+def redline_sandbox_supported() -> bool:
+    sandbox_exec = Path("/usr/bin/sandbox-exec")
+    return sys.platform == "darwin" and sandbox_exec.is_file() and os.access(sandbox_exec, os.X_OK)
+
+
+def redline_sandbox_command(cmd: list[str], targets: list[str], base_dir: Path) -> list[str]:
+    rules = ["(version 1)", "(allow default)"]
+    for value in targets:
+        path = Path(value)
+        if not path.is_absolute():
+            path = base_dir / path
+        canonical = Path(os.path.realpath(path))
+        path_filter = "subpath" if path.is_dir() or str(value).endswith("/") else "literal"
+        rules.append(f"(deny file-write* ({path_filter} {sandbox_string(canonical.as_posix())}))")
+    profile = " ".join(rules)
+    return ["/usr/bin/sandbox-exec", "-p", profile, *cmd]
+
+
+def sandbox_string(value: str) -> str:
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def snapshot_redline_targets(
+    targets: list[str],
+    base_dir: Path | None = None,
+    recursive_directories: bool = True,
+) -> dict:
+    root = Path(base_dir) if base_dir is not None else BASE_DIR
+    snapshots: dict[str, dict] = {}
+    for value in targets:
+        path = Path(value)
+        if not path.is_absolute():
+            path = root / path
+        key = redline_path_label(path, root)
+        snapshots[key] = redline_path_fingerprint(path, recursive_directories=recursive_directories)
+    return snapshots
+
+
+def redline_path_label(path: Path, base_dir: Path) -> str:
+    try:
+        return path.relative_to(base_dir).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def redline_path_fingerprint(path: Path, recursive_directories: bool = True) -> dict:
+    try:
+        path_stat = path.lstat()
+    except FileNotFoundError:
+        return {
+            "exists": False,
+            "type": "missing",
+            "size": 0,
+            "mtime_ns": None,
+            "entry_count": 0,
+            "sha256": None,
+        }
+    if stat.S_ISDIR(path_stat.st_mode):
+        if recursive_directories:
+            return redline_directory_fingerprint(path, path_stat)
+        return {
+            "exists": True,
+            "type": "directory",
+            "size": None,
+            "mtime_ns": None,
+            "mode": path_stat.st_mode,
+            "entry_count": None,
+            "sha256": None,
+            "fingerprint_mode": "root_lstat_with_sandbox",
+        }
+    if stat.S_ISREG(path_stat.st_mode):
+        return {
+            "exists": True,
+            "type": "file",
+            "size": path_stat.st_size,
+            "mtime_ns": path_stat.st_mtime_ns,
+            "entry_count": 1,
+            "sha256": None,
+            "fingerprint_mode": "lstat_metadata",
+        }
+    if stat.S_ISLNK(path_stat.st_mode):
+        target = os.readlink(path)
+        return {
+            "exists": True,
+            "type": "symlink",
+            "size": path_stat.st_size,
+            "mtime_ns": path_stat.st_mtime_ns,
+            "entry_count": 1,
+            "sha256": hashlib.sha256(os.fsencode(target)).hexdigest(),
+            "link_target": target,
+        }
+    return {
+        "exists": True,
+        "type": "other",
+        "size": path_stat.st_size,
+        "mtime_ns": path_stat.st_mtime_ns,
+        "entry_count": 1,
+        "sha256": None,
+    }
+
+
+def redline_directory_fingerprint(path: Path, root_stat: os.stat_result | None = None) -> dict:
+    """Fingerprint a tree from lstat metadata without reading large PDF bodies."""
+    root_stat = root_stat or path.lstat()
+    digest = hashlib.sha256()
+    entry_count = 0
+    total_file_bytes = 0
+
+    def visit(directory: Path, relative_dir: Path) -> None:
+        nonlocal entry_count, total_file_bytes
+        with os.scandir(directory) as iterator:
+            entries = sorted(iterator, key=lambda entry: entry.name)
+        for entry in entries:
+            if ignored_runtime_entry(entry.name):
+                continue
+            entry_path = Path(entry.path)
+            relative_path_value = relative_dir / entry.name
+            entry_stat = entry.stat(follow_symlinks=False)
+            kind = redline_entry_kind(entry_stat.st_mode)
+            link_target = os.readlink(entry_path) if kind == "symlink" else ""
+            update_tree_digest(
+                digest,
+                (
+                    relative_path_value.as_posix(),
+                    kind,
+                    entry_stat.st_mode,
+                    entry_stat.st_size,
+                    entry_stat.st_mtime_ns,
+                    link_target,
+                ),
+            )
+            entry_count += 1
+            if kind == "file":
+                total_file_bytes += entry_stat.st_size
+            elif kind == "directory":
+                visit(entry_path, relative_path_value)
+
+    update_tree_digest(
+        digest,
+        (".", "directory", root_stat.st_mode, ""),
+    )
+    visit(path, Path())
+    return {
+        "exists": True,
+        "type": "directory",
+        "size": total_file_bytes,
+        "mtime_ns": None,
+        "mode": root_stat.st_mode,
+        "entry_count": entry_count,
+        "total_file_bytes": total_file_bytes,
+        "sha256": digest.hexdigest(),
+        "fingerprint_mode": "recursive_content_identity",
+    }
+
+
+def ignored_runtime_entry(name: str) -> bool:
+    return name.startswith("._") or name in {
+        ".DS_Store",
+        "__pycache__",
+        ".accelerate",
+        ".workbuddy",
+    }
+
+
+def redline_entry_kind(mode: int) -> str:
+    if stat.S_ISDIR(mode):
+        return "directory"
+    if stat.S_ISREG(mode):
+        return "file"
+    if stat.S_ISLNK(mode):
+        return "symlink"
+    return "other"
+
+
+def update_tree_digest(digest: object, values: tuple[object, ...]) -> None:
+    encoded = "\0".join(str(value) for value in values).encode("utf-8", errors="surrogateescape")
+    digest.update(len(encoded).to_bytes(8, byteorder="big"))
+    digest.update(encoded)
+
+
+def changed_fingerprint_paths(before: dict, after: dict) -> list[str]:
+    return [path for path in sorted(set(before) | set(after)) if before.get(path) != after.get(path)]
+
+
+def protected_files_changed(before: dict, after: dict) -> bool:
+    return bool(
+        changed_fingerprint_paths(
+            before.get("protected_files", {}),
+            after.get("protected_files", {}),
+        )
+    )
+
+
+def group_snapshots_changed(before: dict, after: dict) -> bool:
+    return protected_files_changed(before, after) or bool(
+        changed_fingerprint_paths(
+            before.get("redline_targets", {}),
+            after.get("redline_targets", {}),
+        )
+    )
+
+
+def print_group_redline_violation(before: dict, after: dict) -> None:
+    protected_changed = changed_fingerprint_paths(
+        before.get("protected_files", {}),
+        after.get("protected_files", {}),
+    )
+    target_changed = changed_fingerprint_paths(
+        before.get("redline_targets", {}),
+        after.get("redline_targets", {}),
+    )
+    changed = [*(f"protected:{path}" for path in protected_changed), *(f"target:{path}" for path in target_changed)]
+    print(f"redline=violation scope=group changed={','.join(changed)}")
+
+
 def snapshot_state() -> dict:
     return {
         "pdf_counts": pdf_counts(),
@@ -527,6 +1115,18 @@ def snapshot_state() -> dict:
         "dashboard_bytes": file_size(OUTPUT_DIR / "research_dashboard.html"),
         "health_bytes": file_size(OUTPUT_DIR / "health" / "library_health.json"),
     }
+
+
+def checked_group_snapshot(targets: list[str], phase: str) -> dict:
+    """Take the state and complete redline snapshot, mapping I/O loss to 86."""
+
+    try:
+        state = snapshot_state()
+        state["redline_targets"] = snapshot_redline_targets(targets)
+        return state
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"redline=violation scope=group phase={phase} error={exc}")
+        raise SystemExit(REDLINE_VIOLATION_EXIT_CODE) from None
 
 
 def protected_file_stats() -> dict:
@@ -611,6 +1211,9 @@ def build_summary(
     final_commands = final_consistency_commands() if include_followup_commands else []
     return {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "generation_id": current_generation_id(),
+        "generation_closure_required": include_followup_commands,
+        "generation_closure_status": "pending" if include_followup_commands else "partial",
         "started_at": started_at,
         "status": status,
         "write_mode": write_mode,
@@ -646,6 +1249,7 @@ def build_summary(
         "pdf_count_changed": before.get("pdf_counts") != after.get("pdf_counts"),
         "metadata_count_changed": before.get("metadata_counts") != after.get("metadata_counts"),
         "protected_file_changed": before.get("protected_files") != after.get("protected_files"),
+        "redline_target_changed": before.get("redline_targets", {}) != after.get("redline_targets", {}),
         "commands": results,
         "stale_plan": stale_plan,
         "no_write_targets": [
@@ -671,6 +1275,7 @@ def write_post_summary(started_at: str, refresh_summary: dict, results: list[dic
     command_fail_rows = command_count - command_ok_rows
     payload = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "generation_id": current_generation_id(),
         "started_at": started_at,
         "status": status,
         "main_summary_file": relative_path(SUMMARY_JSON),
@@ -699,6 +1304,7 @@ def write_post_summary(started_at: str, refresh_summary: dict, results: list[dic
         "# Post-Summary Commands",
         "",
         f"- generated_at: {payload['generated_at']}",
+        f"- generation_id: {payload.get('generation_id', '')}",
         f"- status: {payload['status']}",
         f"- main_summary_file: {payload['main_summary_file']}",
         f"- commands: {command_ok_rows:,}/{command_count:,} ok / {command_fail_rows:,} fail",
@@ -718,6 +1324,8 @@ def write_summary(summary: dict) -> None:
         "# Research Library Refresh",
         "",
         f"- generated_at: {summary['generated_at']}",
+        f"- generation_id: {summary.get('generation_id', '')}",
+        f"- generation_closure_status: {summary.get('generation_closure_status', '')}",
         f"- status: {summary['status']}",
         f"- write_mode: {summary['write_mode']}",
         f"- decisions_file: {summary['decisions_file']}",
@@ -738,6 +1346,7 @@ def write_summary(summary: dict) -> None:
         f"- pdf_count_changed: {summary['pdf_count_changed']}",
         f"- metadata_count_changed: {summary['metadata_count_changed']}",
         f"- protected_file_changed: {summary['protected_file_changed']}",
+        f"- redline_target_changed: {summary.get('redline_target_changed', False)}",
         "",
         "## Protected Files",
         "",
@@ -793,6 +1402,8 @@ def print_summary(summary: dict) -> None:
     print(
         "refresh="
         f"status={summary['status']} "
+        f"generation={summary.get('generation_id', '')} "
+        f"closure={summary.get('generation_closure_status', '')} "
         f"write={summary['write_mode']} "
         f"group={summary.get('selected_command_group', '')} "
         f"selection={summary.get('selection_mode', '')} "
@@ -808,7 +1419,8 @@ def print_summary(summary: dict) -> None:
         f"db_mtime_changed={summary['db_mtime_changed']} "
         f"pdf_count_changed={summary['pdf_count_changed']} "
         f"metadata_count_changed={summary['metadata_count_changed']} "
-        f"protected_file_changed={summary['protected_file_changed']}"
+        f"protected_file_changed={summary['protected_file_changed']} "
+        f"redline_target_changed={summary.get('redline_target_changed', False)}"
     )
     if summary.get("summary_file"):
         print(f"summary={BASE_DIR / summary['summary_file']}")
