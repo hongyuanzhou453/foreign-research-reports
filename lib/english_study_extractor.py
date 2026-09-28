@@ -277,3 +277,74 @@ def get_curated_study_reports(reports: list[dict[str, Any]], limit_per_cat: int 
                 continue
 
     return categories
+
+
+def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12) -> list[dict[str, Any]]:
+    """
+    从研报库中提取针对同一核心标的（如英伟达、苹果、微软、特斯拉、美联储等）的两家不同顶级投行研报对，
+    专供多篇宏观对比精读模式（Comparative Reading）使用。
+    """
+    target_configs = [
+        {"name": "英伟达 (NVIDIA)", "keys": ["英伟达", "NVDA", "Nvidia"], "theme": "AI 算力与终端生态预期差"},
+        {"name": "苹果 (Apple)", "keys": ["苹果", "AAPL", "Apple"], "theme": "端侧智能与生态变现预期差"},
+        {"name": "微软 (Microsoft)", "keys": ["微软", "MSFT", "Microsoft"], "theme": "云资本开支与算力产能瓶颈"},
+        {"name": "特斯拉 (Tesla)", "keys": ["特斯拉", "TSLA", "Tesla"], "theme": "交付预期与自动驾驶商业化"},
+        {"name": "台积电 (TSMC)", "keys": ["台积电", "TSM", "TSMC"], "theme": "先进制程稼动率与产能扩张"},
+        {"name": "谷歌 (Alphabet/Google)", "keys": ["谷歌", "GOOGL", "GOOG", "Alphabet"], "theme": "搜索护城河与大模型变现"},
+        {"name": "亚马逊 (Amazon)", "keys": ["亚马逊", "AMZN", "Amazon"], "theme": "AWS 增速与零售利润率复苏"},
+        {"name": "美联储与宏观降息", "keys": ["美联储", "降息", "Fed", "Rates", "FOMC", "Inflation"], "theme": "宏观利率路径与中性利率分歧"},
+        {"name": "腾讯控股 (Tencent)", "keys": ["腾讯", "00700", "Tencent"], "theme": "游戏复苏与海外出海动能"},
+        {"name": "阿里巴巴 (Alibaba)", "keys": ["阿里巴巴", "BABA", "Alibaba"], "theme": "淘天市场份额与云业务重估"},
+    ]
+
+    tier1_brokers = ["高盛", "摩根士丹利", "摩根大通", "瑞银", "花旗", "伯恩斯坦", "汇丰", "野村"]
+
+    pairs: list[dict[str, Any]] = []
+
+    for cfg in target_configs:
+        if len(pairs) >= limit:
+            break
+
+        keys = [k.lower() for k in cfg["keys"]]
+        matched = []
+        for r in reports:
+            comp = (r.get("company_name", "") or "").lower()
+            code = (r.get("stock_code", "") or "").lower()
+            topic = (r.get("topic", "") or "").lower()
+            b = r.get("broker", "")
+            if b in tier1_brokers and any(k in comp or k in code or k in topic for k in keys):
+                matched.append(r)
+
+        by_broker: dict[str, dict[str, Any]] = {}
+        for m in matched:
+            b = m.get("broker", "")
+            if b not in by_broker:
+                by_broker[b] = m
+
+        if len(by_broker) >= 2:
+            brokers = list(by_broker.keys())
+            r_a = by_broker[brokers[0]]
+            r_b = by_broker[brokers[1]]
+            pairs.append({
+                "pair_id": f"pair_{len(pairs)+1}",
+                "target": cfg["name"],
+                "theme": cfg["theme"],
+                "report_a": {
+                    "filename": r_a.get("filename"),
+                    "broker": r_a.get("broker"),
+                    "topic": r_a.get("topic"),
+                    "date": r_a.get("date"),
+                    "company_name": r_a.get("company_name"),
+                    "rating": r_a.get("rating"),
+                },
+                "report_b": {
+                    "filename": r_b.get("filename"),
+                    "broker": r_b.get("broker"),
+                    "topic": r_b.get("topic"),
+                    "date": r_b.get("date"),
+                    "company_name": r_b.get("company_name"),
+                    "rating": r_b.get("rating"),
+                },
+            })
+
+    return pairs

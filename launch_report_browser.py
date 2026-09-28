@@ -44,6 +44,7 @@ from lib.multidim_views import (
 )
 from lib.english_study_extractor import (
     extract_study_text_from_pdf,
+    get_curated_comparative_pairs,
     get_curated_study_reports,
 )
 from lib.paths import (
@@ -216,8 +217,9 @@ class ReportDataManager:
             "top_brokers": top_brokers,
         }
 
-        # 4. 预计算英语精读推荐流
+        # 4. 预计算英语精读推荐流与机构对比研报对
         self.curated_study = get_curated_study_reports(self.reports, limit_per_cat=25)
+        self.curated_pairs = get_curated_comparative_pairs(self.reports, limit=16)
 
         t1 = time.time()
         print(f"✅ 数据中枢就绪: 加载 {len(self.reports):,} 篇研报，索引 {len(self.summary_index):,} 条结构化摘要（全库 100% 覆盖），耗时 {t1-t0:.2f} 秒", flush=True)
@@ -529,6 +531,10 @@ class ReportBrowserHandler(BaseHTTPRequestHandler):
 
         if path == "/api/study-curated":
             self._send_json(DATA_MGR.curated_study)
+            return
+
+        if path == "/api/study-pairs":
+            self._send_json({"status": "success", "pairs": DATA_MGR.curated_pairs})
             return
 
         if path == "/api/extract-study-text":
