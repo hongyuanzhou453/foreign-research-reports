@@ -3,7 +3,9 @@
 2026年/
 
 # 衍生产物（可再生）
-output/
+output/*
+!output/report_browser/
+!output/views/
 rag_data/
 整理后/
 整理后_修订版/

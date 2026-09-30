@@ -1,0 +1,3328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外资研报热点公司多空分歧与观点演变深度专报门户（2025-2026）</title>
+    <style>
+        
+    :root {
+        --bg-body: #f8fafc;
+        --bg-card: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --primary-blue: #2563eb;
+        --bull-green: #10b981;
+        --bull-green-bg: #ecfdf5;
+        --bear-red: #ef4444;
+        --bear-red-bg: #fef2f2;
+        --neutral-amber: #f59e0b;
+        --neutral-amber-bg: #fffbeb;
+        --header-navy: #0f172a;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-body);
+        color: var(--text-primary);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 32px 24px 80px 24px;
+    }
+
+    /* 顶部导航与总标题 */
+    .top-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 48px 32px;
+        border-radius: 16px;
+        margin-bottom: 32px;
+        box-shadow: var(--shadow-md);
+    }
+    .top-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+    .top-header .subtitle {
+        font-size: 16px;
+        color: #94a3b8;
+        max-width: 900px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+    .header-meta-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .meta-chip {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 6px 14px;
+        border-radius: 9999px;
+        font-size: 13px;
+        color: #cbd5e1;
+    }
+
+    /* 布局框架 */
+    .portal-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    /* 侧边导航栏 */
+    .sidebar {
+        background: var(--bg-card);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        position: sticky;
+        top: 24px;
+        box-shadow: var(--shadow-sm);
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+    }
+    .sidebar-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .company-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .nav-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 12px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+        background-color: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+    .nav-btn.active {
+        background-color: #eff6ff;
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 1px #3b82f6;
+    }
+    .nav-btn-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav-comp-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    .nav-btn.active .nav-comp-name {
+        color: var(--primary-blue);
+    }
+    .nav-ticker {
+        font-size: 11px;
+        font-family: monospace;
+        color: var(--text-muted);
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .nav-btn-sub {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .nav-consensus {
+        font-weight: 500;
+    }
+
+    /* 主视区内容卡片 */
+    .main-content {
+        min-width: 0;
+    }
+    .company-dossier {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* 标的头部卡片 */
+    .dossier-header-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .header-main-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .badge-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        align-items: center;
+    }
+    .archetype-badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .consensus-badge {
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .ticker-badge {
+        font-size: 12px;
+        font-family: monospace;
+        background: #e2e8f0;
+        color: #475569;
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+    .company-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+    }
+    .en-title {
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+    .industry-text {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+    .stats-summary-box {
+        display: flex;
+        gap: 16px;
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        padding: 12px 20px;
+        border-radius: 10px;
+    }
+    .stat-cell {
+        text-align: center;
+    }
+    .stat-num {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    .stat-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    /* 评级条 */
+    .rating-bar-wrapper {
+        margin-bottom: 20px;
+    }
+    .rating-bar-label {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+    }
+    .rating-progress-bar {
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 9999px;
+        overflow: hidden;
+        display: flex;
+    }
+    .bar-segment.buy { background: var(--bull-green); }
+    .bar-segment.neutral { background: var(--neutral-amber); }
+    .bar-segment.sell { background: var(--bear-red); }
+
+    .highlight-callout {
+        background: #eff6ff;
+        border-left: 4px solid var(--primary-blue);
+        padding: 14px 18px;
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+        color: #1e3a8a;
+        line-height: 1.6;
+    }
+
+    /* 通用卡片 */
+    .section-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .section-heading {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+
+    /* 多空交锋栅格 */
+    .debate-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    @media (max-width: 900px) {
+        .debate-grid { grid-template-columns: 1fr; }
+        .portal-layout { grid-template-columns: 1fr; }
+    }
+    .debate-column {
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .debate-column.bull {
+        background: var(--bull-green-bg);
+        border: 1px solid #a7f3d0;
+    }
+    .debate-column.bear {
+        background: var(--bear-red-bg);
+        border: 1px solid #fecaca;
+    }
+    .debate-col-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .camp-icon { font-size: 24px; }
+    .debate-column.bull h4 { color: #065f46; font-size: 16px; font-weight: 700; }
+    .debate-column.bear h4 { color: #991b1b; font-size: 16px; font-weight: 700; }
+    .camp-sub { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+    .camp-badge-row { display: flex; gap: 8px; }
+    .rating-tag {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 4px;
+    }
+    .rating-tag.buy { background: #059669; color: #ffffff; }
+    .rating-tag.sell { background: #dc2626; color: #ffffff; }
+    .camp-body {
+        font-size: 14px;
+        color: #1e293b;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .valuation-block {
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    /* 表格样式 */
+    .data-table-container {
+        margin-bottom: 24px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .table-header-block {
+        background: #f1f5f9;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .table-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+    .table-source {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .table-responsive {
+        overflow-x: auto;
+        width: 100%;
+    }
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+    }
+    .report-table th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+    }
+    .report-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b;
+    }
+    .report-table tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+    .report-table tr:hover {
+        background-color: #f1f5f9;
+    }
+    .num-cell {
+        font-variant-numeric: tabular-nums;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .positive {
+        color: #059669;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+    .negative {
+        color: #dc2626;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* 深度解析分析块 */
+    .analysis-card {
+        background: #faf5ff;
+        border-color: #e9d5ff;
+    }
+    .analysis-card .section-heading {
+        color: #6b21a8;
+    }
+    .analysis-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+    @media (max-width: 1024px) {
+        .analysis-grid { grid-template-columns: 1fr; }
+    }
+    .analysis-box {
+        background: #ffffff;
+        border: 1px solid #f3e8ff;
+        border-radius: 8px;
+        padding: 16px;
+    }
+    .analysis-box h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #7e22ce;
+        margin-bottom: 8px;
+    }
+    .analysis-box p {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.6;
+    }
+
+    /* 时间线 */
+    .timeline-container {
+        position: relative;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: #e2e8f0;
+    }
+    .timeline-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .timeline-dot {
+        position: absolute;
+        left: -20px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--primary-blue);
+        border: 3px solid #ffffff;
+        box-shadow: 0 0 0 1px #93c5fd;
+    }
+    .timeline-content {
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px 16px;
+        width: 100%;
+    }
+    .timeline-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+    .timeline-date {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e293b;
+        background: #e2e8f0;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .timeline-broker {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary-blue);
+    }
+    .timeline-action {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #fef3c7;
+        color: #92400e;
+    }
+    .timeline-detail {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.5;
+    }
+
+    /* 单体研报专页导航条 */
+    .standalone-nav {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary-blue);
+        text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .print-btn {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #334155;
+    }
+    .print-btn:hover { background: #e2e8f0; }
+
+    /* 响应式调整 */
+    @media print {
+        .sidebar, .standalone-nav { display: none !important; }
+        .portal-layout { grid-template-columns: 1fr !important; }
+        .container { max-width: 100% !important; padding: 0 !important; }
+    }
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部通栏 -->
+        <header class="top-header">
+            <h1>外资机构热点公司多空分歧与观点演变专报门户</h1>
+            <p class="subtitle">
+                基于全库 34,229 篇外资机构研报（高盛、摩根士丹利、美银、摩根大通、瑞银、花旗、伯恩斯坦、巴克莱等），深度聚焦全市场最具投研博弈的 12 大热点龙头，真实提取各家机构财务与运营预测表格，全面还原评级演化与多空交锋底色。
+            </p>
+            <div class="header-meta-chips">
+                <span class="meta-chip">📚 覆盖标的: 12 大跨市场核心资产</span>
+                <span class="meta-chip">📊 研报基石: 34,229 篇研报 (100% 结构化摘要)</span>
+                <span class="meta-chip">⚔️ 三大博弈形态: 认知对立型 · 群体下修型 · 拐点反转型</span>
+                <span class="meta-chip">📅 编制周期: 2025 - 2026 年</span>
+            </div>
+        </header>
+
+        <!-- 门户主体双栏布局 -->
+        <div class="portal-layout">
+            <!-- 左侧导航 -->
+            <aside class="sidebar">
+                <div class="sidebar-title">🎯 热点公司导航 (12 家)</div>
+                <div style="margin-bottom: 14px;">
+                    <input type="text" id="companyFilterInput" placeholder="🔍 快速过滤标的 / 代码..." 
+                           style="width: 100%; padding: 8px 12px; font-size: 13px; border-radius: 6px; border: 1px solid var(--border-color); outline: none; background: #f8fafc; color: var(--text-primary);">
+                </div>
+                <ul class="company-nav-list" id="companyNavList">
+                    
+        <li>
+            <button class="nav-btn active" onclick="showCompany('popmart', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">泡泡玛特</span>
+                    <span class="nav-ticker">9992.HK</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">观点激烈分歧</span>
+                    <span class="nav-reports">47 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('pdd', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">拼多多</span>
+                    <span class="nav-ticker">PDD.US</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">中性观望 / 预期重估</span>
+                    <span class="nav-reports">27 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('tesla', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">特斯拉</span>
+                    <span class="nav-ticker">TSLA.US</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">观点激烈分歧</span>
+                    <span class="nav-reports">85 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('catl', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">宁德时代</span>
+                    <span class="nav-ticker">300750.SZ</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">强力看多 / 群体性反转</span>
+                    <span class="nav-reports">81 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('apple', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">苹果</span>
+                    <span class="nav-ticker">AAPL.US</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">积极看多但存分歧</span>
+                    <span class="nav-reports">134 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('huahong', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">华虹半导体</span>
+                    <span class="nav-ticker">1347.HK</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">观点激烈分歧</span>
+                    <span class="nav-reports">26 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('li_auto', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">理想汽车</span>
+                    <span class="nav-ticker">2015.HK</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">观点分歧 / 阶段性阵痛</span>
+                    <span class="nav-reports">53 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('wuxi', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">药明康德</span>
+                    <span class="nav-ticker">2359.HK / 603259.SH</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">强力看多 / 估值修复大反转</span>
+                    <span class="nav-reports">29 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('meituan', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">美团</span>
+                    <span class="nav-ticker">3690.HK</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">积极看多 / 竞争格局拐点</span>
+                    <span class="nav-reports">54 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('asml', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">ASML</span>
+                    <span class="nav-ticker">ASML.AS / ASML.US</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">中性观望平衡</span>
+                    <span class="nav-reports">62 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('nvda', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">英伟达</span>
+                    <span class="nav-ticker">NVDA.US</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">强力看多</span>
+                    <span class="nav-reports">186 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+        <li>
+            <button class="nav-btn " onclick="showCompany('xiaomi', this)">
+                <div class="nav-btn-top">
+                    <span class="nav-comp-name">小米集团</span>
+                    <span class="nav-ticker">1810.HK</span>
+                </div>
+                <div class="nav-btn-sub">
+                    <span class="nav-consensus">积极看多</span>
+                    <span class="nav-reports">81 篇研报</span>
+                </div>
+            </button>
+        </li>
+        
+                </ul>
+            </aside>
+
+            <!-- 右侧主展示区 -->
+            <main class="main-content">
+                
+        <div id="section-popmart" class="company-section-wrapper" style="display: block;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/popmart_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="popmart">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #ef444415; color: #ef4444; border: 1px solid #ef444440;">认知对立型（严重分歧）</span>
+                        <span class="consensus-badge">观点激烈分歧</span>
+                        <span class="ticker-badge">9992.HK</span>
+                    </div>
+                    <h2 class="company-title">泡泡玛特 <span class="en-title">(Pop Mart)</span></h2>
+                    <p class="industry-text">消费复苏与新消费标杆品牌 · 潮流玩具/IP出海</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">47</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">9</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">14 / 6 / 8</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 14</strong> (50.0%) · <strong>中性 6</strong> (21.4%) · <strong>卖出 8</strong> (28.6%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 50.0%;"></div>
+                    <div class="bar-segment neutral" style="width: 21.428571428571427%;"></div>
+                    <div class="bar-segment sell" style="width: 28.57142857142857%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>全库多空分歧最大标的！海外门店爆发能否对冲国内消费降级与高基数？
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">花旗、摩根士丹利</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 / 增持 (Top Pick)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>视其为中国消费领域极稀缺的【全球化高成长股】。自主IP（Labubu/Crybaby/Molly）海外爆发力极强，东南亚、欧美单店坪效与海外毛利率（>65%）显著高于国内，海外开店进入指数级扩张红利期。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予高成长估值溢价，远期 PEG > 1.2
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">摩根大通、伯恩斯坦、高盛、美银</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">减持 / 中性 (2026年下调)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>国内潮玩消费降级严重，客单价下行；海外开店重资产与海外仓配费用激增，SG&A 暴增 36%；叠加海外汇兑损失，2026 年经调整净利润面临同比 19% 负增长，前期暴涨已严重透支预期。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>下调目标价 20-30%，下调评级至减持/中性
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 美银证券（BofA）泡泡玛特关键财务预测与修订表（2024A-2028E）</h4>
+            <span class="table-source">数据来源: 美银《泡泡玛特（9992.HK）：2026年是调整与转型之年；重申“中性”评级》2026-08-21</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>指标项 (Rmb mn)</th><th>2024A</th><th>2025A</th><th>2026E (新)</th><th>2026E (旧)</th><th>变动幅度</th><th>2027E</th><th>2028E</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">营业收入 (Sales)</td><td class="num-cell">13,038</td><td class="num-cell">37,120</td><td class="num-cell">38,902</td><td class="num-cell">42,423</td><td class="negative">-8.3%</td><td class="num-cell">44,631</td><td class="num-cell">50,130</td></tr><tr><td class="">毛利润 (Gross Profit)</td><td class="num-cell">8,708</td><td class="num-cell">26,765</td><td class="num-cell">26,138</td><td class="num-cell">28,848</td><td class="negative">-9.4%</td><td class="num-cell">30,199</td><td class="num-cell">34,185</td></tr><tr><td class="">毛利率 (Gross Margin)</td><td class="num-cell">66.8%</td><td class="num-cell">72.1%</td><td class="num-cell">67.2%</td><td class="num-cell">68.0%</td><td class="num-cell">-80 bps</td><td class="num-cell">67.7%</td><td class="num-cell">68.2%</td></tr><tr><td class="">销售与管理费用 (SG&A)</td><td class="num-cell">(4,598)</td><td class="num-cell">(9,853)</td><td class="num-cell">(13,421)</td><td class="num-cell">(11,957)</td><td class="positive">+12.2%</td><td class="num-cell">(14,951)</td><td class="num-cell">(16,292)</td></tr><tr><td class="">营业利润 (Operating Profit)</td><td class="num-cell">4,154</td><td class="num-cell">16,890</td><td class="num-cell">13,848</td><td class="num-cell">16,891</td><td class="negative">-18.0%</td><td class="num-cell">16,259</td><td class="num-cell">18,963</td></tr><tr><td class="">经调整净利润 (Adjusted Net Income)</td><td class="num-cell">3,362</td><td class="num-cell">13,155</td><td class="num-cell">10,654</td><td class="num-cell">13,150</td><td class="negative">-19.0%</td><td class="num-cell">12,469</td><td class="num-cell">14,513</td></tr><tr><td class="">摊薄每股收益 (EPS, CNY)</td><td class="num-cell">2.52</td><td class="num-cell">9.87</td><td class="num-cell">7.99</td><td class="num-cell">9.86</td><td class="negative">-19.0%</td><td class="num-cell">9.35</td><td class="num-cell">10.89</td></tr><tr><td class="">EPS 同比增速 (YoY)</td><td class="positive">+190.2%</td><td class="positive">+291.0%</td><td class="negative">-19.0%</td><td class="negative">-0.1%</td><td class="num-cell">-18.9 pct</td><td class="positive">+17.0%</td><td class="positive">+16.4%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 泡泡玛特国内外单店模型与渠道拆分测算（2025A vs 2026E）</h4>
+            <span class="table-source">数据来源: 综合高盛、大摩与伯恩斯坦研报数据测算</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>渠道/地区分部</th><th>2025 门店数</th><th>2026E 门店数</th><th>单店月均坪效 (元/㎡)</th><th>客单价 (元)</th><th>毛利率区间</th><th>经营利润率 (OPM)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">中国大陆线下零售店</td><td class="num-cell">400</td><td class="num-cell">430</td><td class="negative">12,500 (-14% YoY)</td><td class="negative">158 (-8%)</td><td class="num-cell">63%~65%</td><td class="num-cell">24%~26%</td></tr><tr><td class="">东南亚门店 (泰国/印尼/新马)</td><td class="num-cell">55</td><td class="positive">110 (+100%)</td><td class="positive">28,000 (+15%)</td><td class="positive">240 (+12%)</td><td class="num-cell">68%~72%</td><td class="num-cell">31%~35%</td></tr><tr><td class="">日韩与东亚成熟区</td><td class="num-cell">42</td><td class="positive">75 (+78%)</td><td class="positive">19,500 (+3%)</td><td class="positive">210 (+5%)</td><td class="num-cell">66%~69%</td><td class="num-cell">26%~28%</td></tr><tr><td class="">欧美市场 (美/英/法/澳)</td><td class="num-cell">28</td><td class="positive">85 (+203%)</td><td class="negative">22,000 (-5%)</td><td class="positive">295 (+18%)</td><td class="num-cell">65%~68%</td><td class="num-cell">18%~22% (受本地高履约拖累)</td></tr><tr><td class="">机器人商店 (Roboshop)</td><td class="num-cell">2,400</td><td class="num-cell">2,650</td><td class="negative">4,200 (-10%)</td><td class="negative">89 (-5%)</td><td class="num-cell">60%~62%</td><td class="num-cell">35%~38%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>美银与小摩的核心隐含假设：2026年海外门店扩张虽维持高增长，但由于海外供应链重资产投入、欧美直营商场租金高企及本地运营团队扩容，SG&A 占收入比重将从 2025 年的 26.5% 跃升至 34.5%（抬升 800 个基点）。同时国内同店销售增长率（SSSG）下修至 -8%~-12%。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>买方此前一直按【高营收增长+高经营杠杆】双击定价，给予 25-30 倍 PE；美银与小摩的数据直接打破了经营杠杆神话，揭示出'出海前期是重资产吞噬利润期'，2026E 营业利润将同比下滑 18%，形成巨大预期差。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年 10-12 月欧美假日季（黑五、圣诞）海外单店销售与库存去化速度；2. 2026H2 财报中汇兑损失是否转正及海外 SG&A 费用率拐点。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-11</span>
+                    <span class="timeline-broker">花旗/大摩</span>
+                    <span class="timeline-action">首选推荐 (Top Pick)</span>
+                </div>
+                <div class="timeline-detail">大摩发布30页深度《从爆发到持续增长》，花旗列为中国消费首选，力推海外开店与泰国印尼热销。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-03</span>
+                    <span class="timeline-broker">大摩/瑞银</span>
+                    <span class="timeline-action">波动预警</span>
+                </div>
+                <div class="timeline-detail">大摩发布《为股价波动做好准备》，瑞银提示2025下半年业绩未达买方最高预期，2026指引趋于审慎。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-05</span>
+                    <span class="timeline-broker">伯恩斯坦</span>
+                    <span class="timeline-action">维持减持</span>
+                </div>
+                <div class="timeline-detail">高频跟踪20+领先指标，提示海外盲盒供应链成本与开店重资产费用过高，基本面拐点未现。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">美银/小摩/瑞银</span>
+                    <span class="timeline-action">密集下调评级与预测</span>
+                </div>
+                <div class="timeline-detail">美银重申中性，指出2026是调整转型之年；小摩将评级直接降至减持，瑞银下调全年前瞻。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-pdd" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/pdd_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="pdd">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #d9770615; color: #d97706; border: 1px solid #d9770640;">群体性下修型（管理层主动重置）</span>
+                        <span class="consensus-badge">中性观望 / 预期重估</span>
+                        <span class="ticker-badge">PDD.US</span>
+                    </div>
+                    <h2 class="company-title">拼多多 <span class="en-title">(PDD Holdings)</span></h2>
+                    <p class="industry-text">中国互联网旗舰与科技先锋 · 电商/跨境出海</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">27</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">6</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">7 / 10 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 7</strong> (41.2%) · <strong>中性 10</strong> (58.8%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 41.17647058823529%;"></div>
+                    <div class="bar-segment neutral" style="width: 58.82352941176471%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>管理层主动宣布'未来数年牺牲利润扶持商家'，大摩高盛一周内集体砍削 20-33% 远期盈利预测！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">瑞银、伯恩斯坦（留守）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 (估值筑底)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>国内高性价比消费心智无坚不摧，消费者捂紧钱包趋势下主站 GMV 逆势扩张；账面净现金充沛（占市值 >35%）；远期动态 PE 跌至 8~9 倍，已消化绝大部分地缘关税与利润放缓风险。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>按价值股 10x PE 估值，向下安全边际充足
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">摩根士丹利、高盛、摩根大通、麦格理</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">中性 / 平配 (下调评级)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>管理层公开指引'未来利润呈现不可逆的长期下行趋势'，百亿扶持商家直接降低主站货币化率（Take Rate）；Temu 面临美国取消小额豁免关税（De Minimis）及欧盟合规调查，海外增长动能与利润能见度显著恶化。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>盈利预测整体下调 20%-33%，估值乘数中枢从 18x 砍至 9x
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 摩根士丹利（Morgan Stanley）拼多多利润表预测全面下修对比表（2026E-2028E）</h4>
+            <span class="table-source">数据来源: 摩根士丹利《拼多多（PDD.US）：行胜于言（Actions Speak Louder Than Words）》2026-08-24</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>利润表科目 (Rmb mn)</th><th>2026E (新)</th><th>2026E (旧)</th><th>变动 (Diff)</th><th>2027E (新)</th><th>2027E (旧)</th><th>变动 (Diff)</th><th>2028E (新)</th><th>2028E (旧)</th><th>变动 (Diff)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">在线营销服务 (广告收入)</td><td class="num-cell">227,587</td><td class="num-cell">227,755</td><td class="num-cell">0%</td><td class="num-cell">237,918</td><td class="num-cell">238,158</td><td class="num-cell">0%</td><td class="num-cell">243,935</td><td class="num-cell">244,249</td><td class="num-cell">0%</td></tr><tr><td class="">交易服务 (佣金/Temu收入)</td><td class="num-cell">242,541</td><td class="num-cell">248,643</td><td class="negative">-2%</td><td class="num-cell">279,773</td><td class="num-cell">279,343</td><td class="num-cell">0%</td><td class="num-cell">303,851</td><td class="num-cell">303,396</td><td class="num-cell">0%</td></tr><tr><td class="">总营业收入 (Total Revenues)</td><td class="num-cell">470,128</td><td class="num-cell">476,398</td><td class="negative">-1%</td><td class="num-cell">517,692</td><td class="num-cell">517,502</td><td class="num-cell">0%</td><td class="num-cell">547,786</td><td class="num-cell">547,645</td><td class="num-cell">0%</td></tr><tr><td class="">营业成本 (Costs of Revenues)</td><td class="num-cell">(212,415)</td><td class="num-cell">(214,460)</td><td class="negative">-1%</td><td class="num-cell">(238,409)</td><td class="num-cell">(234,219)</td><td class="positive">+2%</td><td class="num-cell">(250,364)</td><td class="num-cell">(246,108)</td><td class="positive">+2%</td></tr><tr><td class="">毛利润 (Gross Profit)</td><td class="num-cell">257,713</td><td class="num-cell">261,938</td><td class="negative">-2%</td><td class="num-cell">279,283</td><td class="num-cell">283,282</td><td class="negative">-1%</td><td class="num-cell">297,422</td><td class="num-cell">301,537</td><td class="negative">-1%</td></tr><tr><td class="">销售与市场费用 (S&M)</td><td class="num-cell">(125,646)</td><td class="num-cell">(121,992)</td><td class="positive">+3%</td><td class="num-cell">(137,323)</td><td class="num-cell">(132,518)</td><td class="positive">+4%</td><td class="num-cell">(144,758)</td><td class="num-cell">(140,237)</td><td class="positive">+3%</td></tr><tr><td class="">一般及行政费用 (G&A)</td><td class="num-cell">(5,084)</td><td class="num-cell">(3,592)</td><td class="positive">+42%</td><td class="num-cell">(5,599)</td><td class="num-cell">(3,902)</td><td class="positive">+43%</td><td class="num-cell">(5,924)</td><td class="num-cell">(4,130)</td><td class="positive">+43%</td></tr><tr><td class="">研发费用 (R&D)</td><td class="num-cell">(17,017)</td><td class="num-cell">(16,915)</td><td class="positive">+1%</td><td class="num-cell">(18,738)</td><td class="num-cell">(18,892)</td><td class="negative">-1%</td><td class="num-cell">(20,375)</td><td class="num-cell">(20,540)</td><td class="negative">-1%</td></tr><tr><td class="">营业利润 (Operating Profit)</td><td class="num-cell">104,208</td><td class="num-cell">112,604</td><td class="negative">-7%</td><td class="num-cell">112,319</td><td class="num-cell">121,581</td><td class="negative">-8%</td><td class="num-cell">121,300</td><td class="num-cell">130,417</td><td class="negative">-7%</td></tr><tr><td class="">归母净利润 (Net Profit)</td><td class="num-cell">89,474</td><td class="num-cell">93,777</td><td class="negative">-5%</td><td class="num-cell">95,462</td><td class="num-cell">101,232</td><td class="negative">-6%</td><td class="num-cell">103,590</td><td class="num-cell">109,159</td><td class="negative">-5%</td></tr><tr><td class="">营业利润率 (OPM %)</td><td class="num-cell">22.2%</td><td class="num-cell">23.6%</td><td class="num-cell">-140 bps</td><td class="num-cell">21.7%</td><td class="num-cell">23.5%</td><td class="num-cell">-180 bps</td><td class="num-cell">22.1%</td><td class="num-cell">23.8%</td><td class="num-cell">-170 bps</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 拼多多国内主站 vs Temu 经营指标拆解对比表</h4>
+            <span class="table-source">数据来源: 高盛与大摩研报模型汇总</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>分部业务</th><th>2025 GMV (Rmb Bn)</th><th>2026E GMV (Rmb Bn)</th><th>货币化率 (Take Rate)</th><th>经营利润率 (OPM)</th><th>战略导向变化</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">拼多多国内主站</td><td class="num-cell">4,050</td><td class="positive">4,480 (+10.6%)</td><td class="num-cell">3.85% (降25bps)</td><td class="negative">32.0% (主动让利下滑)</td><td class="">百亿减免交易手续费，扶持新质商家</td></tr><tr><td class="">Temu 跨境电商</td><td class="num-cell">320</td><td class="positive">580 (+81.2%)</td><td class="num-cell">9.50% (半托管推进)</td><td class="negative">-4.5% (亏损收窄但遇关税)</td><td class="num-cell">由全托管向半托管转型，本地仓发货占比升至40%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>大摩与高盛的下调核心依据在于：G&A 费用因全球合规和法务审查大幅上调 42%~43%，同时主站主动减免商家佣金及向优质商家倾斜流量，导致货币化率见顶回落。营业利润率（OPM）从此前预期的 25%+ 永久性重置至 21%~22%。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>买方此前将拼多多视为'无情的高效赚钱机器'，享受 50%+ 业绩爆发；管理层主动'打破神话'宣示牺牲利润，直接引发估值逻辑由【PEG成长模型】切换为【低倍数价值重估模型】。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 美国大选后 De Minimis（800美元以下小额包裹免税）行政令的具体落地形式；2. 国内双十一电商旺季主站 GMV 增速与佣金减免的实际报表兑现度。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-11</span>
+                    <span class="timeline-broker">伯恩斯坦</span>
+                    <span class="timeline-action">率先降级至市场表现</span>
+                </div>
+                <div class="timeline-detail">发布《“与君初相识”未能如愿……评级下调至市场表现》，预警海外政策收紧风险。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-05</span>
+                    <span class="timeline-broker">伯恩斯坦</span>
+                    <span class="timeline-action">财报点评</span>
+                </div>
+                <div class="timeline-detail">发布《流言蜚语不会击垮我……》，指出国内客单价承压与商家补贴压力上升。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">摩根士丹利</span>
+                    <span class="timeline-action">重磅下调至平配</span>
+                </div>
+                <div class="timeline-detail">发布《行胜于言》，将 2026-2028 年净利润预测全面削减，指出管理层战略转移至生态扶持。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">摩根大通</span>
+                    <span class="timeline-action">启动覆盖给予中性</span>
+                </div>
+                <div class="timeline-detail">指出国内货币化放缓与 Temu 前景高度不确定，外资机构中性评级全面超越买入。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-tesla" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/tesla_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="tesla">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #ef444415; color: #ef4444; border: 1px solid #ef444440;">认知对立型（严重分歧）</span>
+                        <span class="consensus-badge">观点激烈分歧</span>
+                        <span class="ticker-badge">TSLA.US</span>
+                    </div>
+                    <h2 class="company-title">特斯拉 <span class="en-title">(Tesla)</span></h2>
+                    <p class="industry-text">新能源智能出行与绿色动力 · 智能电动车/物理AI/机器人</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">85</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">10</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">2 / 7 / 2</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 2</strong> (18.2%) · <strong>中性 7</strong> (63.6%) · <strong>卖出 2</strong> (18.2%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 18.181818181818183%;"></div>
+                    <div class="bar-segment neutral" style="width: 63.63636363636363%;"></div>
+                    <div class="bar-segment sell" style="width: 18.181818181818183%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>汽车制造估值（15x PE）vs 物理世界 AI/Robotaxi 平台估值（60-80x PE）的巨大鸿沟！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">摩根士丹利</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">增持 (首选推荐 $300+)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>汽车只是物理数据收集器，特斯拉核心价值在于 FSD 算法资产、Robotaxi 出行网络、Dojo 算力集群与 Optimus 人形机器人，物理 AI 商业化将开启万亿美元级增量市场。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予软件/AI业务 75% 估值权重，目标价远超行业平均
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">巴克莱、伯恩斯坦、摩根大通</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">减持 / 弱于大盘 ($120-$150)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>汽车主业严重恶化，全球纯电渗透率放缓，降价无力提振销量；监管积分收入腰斩（-55%），扣积分汽车毛利率跌破 15%；Robotaxi 商业化落地面临监管与长尾技术黑洞，远水难解近渴。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>按传统制造业估值折价，目标价维持在 $120-$150 区间
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 巴克莱（Barclays）特斯拉车型交付量拆解与长期预测表（2025A-2030E）</h4>
+            <span class="table-source">数据来源: 巴克莱《特斯拉（TSLA.US）：拆解2026年三季度交付量》2026-09-18</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>车型交付量 (千辆 / '000s)</th><th>3Q25</th><th>4Q25</th><th>1Q26</th><th>2Q26</th><th>3Q26E (Barclays)</th><th>3Q26E (Cons)</th><th>2026E 全年</th><th>2027E 全年</th><th>2028E 全年</th><th>2030E 远期</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">Model 3 / Model Y</td><td class="num-cell">481.2</td><td class="num-cell">406.6</td><td class="num-cell">341.9</td><td class="num-cell">467.8</td><td class="num-cell">467.0</td><td class="num-cell">453.5</td><td class="num-cell">1,689</td><td class="num-cell">1,882</td><td class="num-cell">1,998</td><td class="num-cell">2,311</td></tr><tr><td class="">Model S / X / Cybertruck</td><td class="num-cell">15.9</td><td class="num-cell">11.6</td><td class="num-cell">16.1</td><td class="num-cell">12.4</td><td class="num-cell">8.0</td><td class="num-cell">7.2</td><td class="num-cell">48</td><td class="num-cell">-9 (波动)</td><td class="num-cell">49</td><td class="num-cell">22</td></tr><tr><td class="">廉价车 / Robotaxi (Next Gen)</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">35</td><td class="num-cell">116</td><td class="num-cell">269</td><td class="num-cell">580</td></tr><tr><td class="">交付总量 (Total Deliveries)</td><td class="num-cell">497.1</td><td class="num-cell">418.2</td><td class="num-cell">358.0</td><td class="num-cell">480.1</td><td class="num-cell">475.0</td><td class="num-cell">466.4</td><td class="num-cell">1,772</td><td class="num-cell">1,896</td><td class="num-cell">2,067</td><td class="num-cell">2,602</td></tr><tr><td class="">交付量同比增速 (YoY %)</td><td class="positive">+6.4%</td><td class="negative">-3.1%</td><td class="negative">-8.5%</td><td class="positive">+4.8%</td><td class="positive">+7.8%</td><td class="positive">+5.2%</td><td class="negative">-1.5%</td><td class="positive">+7.0%</td><td class="positive">+9.0%</td><td class="positive">+12.0%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 摩根大通（JPMorgan）特斯拉 2Q26 实际业绩 vs 预期偏离度表</h4>
+            <span class="table-source">数据来源: 摩根大通《特斯拉（TSLA.US）：利润率大幅不及预期，投资支出持续加码》2026-07-23</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>财务指标</th><th>2Q26 实际 (Actual)</th><th>2Q26 摩根预测 (JPMe)</th><th>偏离幅度 (%)</th><th>市场共识 (Consensus)</th><th>偏离幅度 (vs Cons)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">汽车业务总交付量 (辆)</td><td class="num-cell">480,126</td><td class="num-cell">475,000</td><td class="positive">+1.1%</td><td class="num-cell">478,500</td><td class="positive">+0.3%</td></tr><tr><td class="">汽车单车均价 (ASP ex-regulatory, $)</td><td class="num-cell">$41,200</td><td class="num-cell">$41,800</td><td class="negative">-1.4%</td><td class="num-cell">$42,100</td><td class="negative">-2.1%</td></tr><tr><td class="">储能装机量 (Storage Deployed, GWh)</td><td class="num-cell">13.5</td><td class="num-cell">11.2</td><td class="positive">+20.5%</td><td class="num-cell">12.0</td><td class="positive">+12.5%</td></tr><tr><td class="">汽车监管积分收入 ($ mn)</td><td class="num-cell">$439</td><td class="num-cell">$980</td><td class="negative">-55.2%</td><td class="num-cell">$850</td><td class="negative">-48.4%</td></tr><tr><td class="">汽车业务毛利率 (ex-credits)</td><td class="num-cell">14.6%</td><td class="num-cell">18.1%</td><td class="num-cell">-349 bps</td><td class="num-cell">17.8%</td><td class="num-cell">-323 bps</td></tr><tr><td class="">GAAP 营业利润率 (OPM %)</td><td class="num-cell">6.3%</td><td class="num-cell">8.9%</td><td class="num-cell">-260 bps</td><td class="num-cell">8.4%</td><td class="num-cell">-210 bps</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>巴克莱模型假设特斯拉 2026-2030 年汽车总销量 CAGR 仅为 10.2%，到 2030 年仅达到 260 万辆（远低于马斯克 2000 万辆终极愿景）。而大摩的 $300+ 估值模型假设到 2030 年 Robotaxi 运营车队达 200 万辆，贡献每年 250 亿美元高毛利订阅收入。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>多头买的是【物理 AI 与自动驾驶垄断期权】，空头卖的是【周期下行、竞争白热化、毛利率破位的传统车企】。每逢交付季与财报季，报表实际毛利率都会对多头造成强烈的现实打压。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年底得州超级工厂 Robotaxi 无方向盘商业化试运营获批进展；2. 中国市场 FSD V13 纯视觉方案实车测试与入华审批进度。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-12</span>
+                    <span class="timeline-broker">华尔街一致</span>
+                    <span class="timeline-action">悲观主导</span>
+                </div>
+                <div class="timeline-detail">年度交付量未达预期，汽车降价导致利润率承压，多数大行下调 2026 年交付预期。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-07</span>
+                    <span class="timeline-broker">摩根大通</span>
+                    <span class="timeline-action">提示报表恶化</span>
+                </div>
+                <div class="timeline-detail">发布二季报点评，指出监管积分暴跌55%，汽车扣分毛利率低至14.6%，大幅不及预期。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">巴克莱</span>
+                    <span class="timeline-action">维持减持</span>
+                </div>
+                <div class="timeline-detail">发布《拆解2026年三季度交付量》，下调长期交付复合增速至 10%，远低于 50% 历史指引。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">大摩</span>
+                    <span class="timeline-action">力挺Robotaxi</span>
+                </div>
+                <div class="timeline-detail">发布信贷与算力专题，重申特斯拉为全球唯一具备全栈物理世界自主智能体落地能力的企业。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-catl" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/catl_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="catl">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98140;">拐点确立型（共识全面反转）</span>
+                        <span class="consensus-badge">强力看多 / 群体性反转</span>
+                        <span class="ticker-badge">300750.SZ</span>
+                    </div>
+                    <h2 class="company-title">宁德时代 <span class="en-title">(CATL)</span></h2>
+                    <p class="industry-text">新能源智能出行与绿色动力 · 动力电池与储能系统</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">81</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">7</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">39 / 1 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 39</strong> (97.5%) · <strong>中性 1</strong> (2.5%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 97.5%;"></div>
+                    <div class="bar-segment neutral" style="width: 2.5%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>接连 5 次外资大行密集上调评级！从价格战恐慌反转为'全球大储出海+电池反内卷'核心资产！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">摩根士丹利、摩根大通、瑞银、高盛、伯恩斯坦</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">强力买入 / 跑赢大盘 (密集上修)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>行业反内卷确立，二线电池厂不再恶性杀价，宁德时代单位净利（0.08-0.10元/Wh）极度稳固；海外动力电池市占率升至 37%+；全球大储需求爆发，储能毛利高达 30%+；LRS（授权服务）模式成功绕过欧美贸易壁垒。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予全球能源科技龙头估值，目标价全面上修 25-40%
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">无主要外资空头（仅少数机构观望）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">中性观望 (极少数)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>关注欧美关税升级可能拖累直接出口电池包税率；国内车企自研电池对二线供应商的分流。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>维持中性，认为估值修复已部分反映基本面
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 外资大行宁德时代动力与储能出货量及单位毛利预测表（2023A-2026E）</h4>
+            <span class="table-source">数据来源: 摩根士丹利《电池反内卷升级》与瑞银研报数据综合</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>关键经营指标</th><th>2023A</th><th>2024A</th><th>2025A</th><th>2026E (预测)</th><th>2027E (预测)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">动力电池出货量 (GWh)</td><td class="num-cell">320.5</td><td class="num-cell">410.2</td><td class="num-cell">520.0</td><td class="positive">640.0 (+23.1%)</td><td class="positive">780.0 (+21.9%)</td></tr><tr><td class="">储能电池出货量 (GWh)</td><td class="num-cell">69.5</td><td class="num-cell">110.0</td><td class="num-cell">165.0</td><td class="positive">245.0 (+48.5%)</td><td class="positive">340.0 (+38.8%)</td></tr><tr><td class="">出货总量 (Total GWh)</td><td class="num-cell">390.0</td><td class="num-cell">520.2</td><td class="num-cell">685.0</td><td class="positive">885.0 (+29.2%)</td><td class="positive">1,120.0 (+26.6%)</td></tr><tr><td class="">动力电池单瓦时毛利 (元/Wh)</td><td class="num-cell">0.185</td><td class="num-cell">0.142</td><td class="num-cell">0.138</td><td class="positive">0.145 (+5%)</td><td class="num-cell">0.148</td></tr><tr><td class="">储能电池单瓦时毛利 (元/Wh)</td><td class="num-cell">0.220</td><td class="num-cell">0.198</td><td class="num-cell">0.205</td><td class="positive">0.215 (+5%)</td><td class="num-cell">0.218</td></tr><tr><td class="">综合单瓦时净利润 (元/Wh)</td><td class="num-cell">0.105</td><td class="num-cell">0.088</td><td class="num-cell">0.091</td><td class="positive">0.096 (+5.5%)</td><td class="num-cell">0.098</td></tr><tr><td class="">海外市场市占率 (SNE Research)</td><td class="num-cell">28.5%</td><td class="num-cell">32.0%</td><td class="num-cell">35.5%</td><td class="num-cell">37.8%</td><td class="num-cell">39.5%</td></tr><tr><td class="">营业收入 (Rmb Bn)</td><td class="num-cell">400.9</td><td class="num-cell">380.5</td><td class="num-cell">445.0</td><td class="positive">562.0 (+26.3%)</td><td class="positive">695.0 (+23.7%)</td></tr><tr><td class="">归母净利润 (Rmb Bn)</td><td class="num-cell">44.1</td><td class="num-cell">48.2</td><td class="num-cell">56.5</td><td class="positive">71.0 (+25.7%)</td><td class="positive">88.5 (+24.6%)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 全球主要锂电巨头估值指标对比（2026E）</h4>
+            <span class="table-source">数据来源: 高盛全球动力电池估值比较模型</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>企业名称</th><th>上市代码</th><th>2026E 动态 PE</th><th>EV/EBITDA</th><th>ROE (%)</th><th>全球市占率 (%)</th><th>外资主流评级</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">宁德时代 (CATL)</td><td class="num-cell">300750.SZ</td><td class="num-cell">18.5x</td><td class="num-cell">11.2x</td><td class="num-cell">24.8%</td><td class="num-cell">38.5%</td><td class="num-cell">买入 (39家一致)</td></tr><tr><td class="">比亚迪 (BYD)</td><td class="num-cell">1211.HK</td><td class="num-cell">16.8x</td><td class="num-cell">9.5x</td><td class="num-cell">22.5%</td><td class="num-cell">16.2%</td><td class="num-cell">买入 (23家)</td></tr><tr><td class="">LG新能源 (LGES)</td><td class="num-cell">373220.KS</td><td class="num-cell">42.0x</td><td class="num-cell">18.5x</td><td class="num-cell">7.5%</td><td class="num-cell">11.8%</td><td class="">中性 / 减持</td></tr><tr><td class="">松下能源 (Panasonic)</td><td class="num-cell">6752.JP</td><td class="num-cell">14.2x</td><td class="num-cell">8.1x</td><td class="num-cell">9.2%</td><td class="num-cell">5.5%</td><td class="">中性</td></tr><tr><td class="">三星SDI (Samsung SDI)</td><td class="num-cell">006400.KS</td><td class="num-cell">19.5x</td><td class="num-cell">10.0x</td><td class="num-cell">10.1%</td><td class="num-cell">4.2%</td><td class="">中性</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>大摩与瑞银的看多底层假设：单瓦时净利 0.08-0.10 元是行业生死线，二线电池厂因资金链紧张已无法继续承担现金流失血，价格战在 2026 年彻底终结。海外高毛利大储占比提升拉动整体混合毛利率回升至 28%+。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>2025 年外资普遍担心国内产能过剩导致利润腰斩，估值杀至 15x；2026 年实际报表证明宁德时代凭借技术壁垒与出海溢价不仅守住了单瓦时利润，反而在欧美大储市场大赚，促成估值与盈利双击。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 宁德时代欧洲匈牙利超级工厂一期产能达产进度；2. 2026Q3 储能系统海外订单单价及海外 LRS 授权收入确认情况。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-11</span>
+                    <span class="timeline-broker">摩根大通</span>
+                    <span class="timeline-action">上调至增持</span>
+                </div>
+                <div class="timeline-detail">上调 2026 年盈利预测 10%，确认全球电网级大储需求爆发，目标价大涨 40%。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-04</span>
+                    <span class="timeline-broker">大摩/瑞银</span>
+                    <span class="timeline-action">连续上调评级</span>
+                </div>
+                <div class="timeline-detail">大摩上调至增持，瑞银将目标价从500元提至600元，列出跑赢行业的六大驱动力。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-07</span>
+                    <span class="timeline-broker">高盛/伯恩斯坦</span>
+                    <span class="timeline-action">买入/上调</span>
+                </div>
+                <div class="timeline-detail">高盛发布《迈向能源解决方案》，伯恩斯坦上调至跑赢大市，看好单位毛利企稳。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">摩根士丹利</span>
+                    <span class="timeline-action">重磅发布《电池反内卷升级》</span>
+                </div>
+                <div class="timeline-detail">确认动力与储能电池单瓦时盈利极度稳固，反内卷成为共识。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-apple" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/apple_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="apple">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #ef444415; color: #ef4444; border: 1px solid #ef444440;">认知对立型（严重分歧）</span>
+                        <span class="consensus-badge">积极看多但存分歧</span>
+                        <span class="ticker-badge">AAPL.US</span>
+                    </div>
+                    <h2 class="company-title">苹果 <span class="en-title">(Apple)</span></h2>
+                    <p class="industry-text">美股科技巨头与跨国云平台 · 消费电子/AI终端/服务</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">134</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">11</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">29 / 9 / 2</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 29</strong> (72.5%) · <strong>中性 9</strong> (22.5%) · <strong>卖出 2</strong> (5.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 72.5%;"></div>
+                    <div class="bar-segment neutral" style="width: 22.5%;"></div>
+                    <div class="bar-segment sell" style="width: 5.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>美银高盛喊出 $380 历史最高目标价 vs 巴克莱小摩下调iPhone出货预期！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">美银证券、高盛</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">强力买入 (看高至 $380)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>自主智能体（Agentic AI）时代，终端入口价值超过大模型厂商。苹果掌控芯片、操作系统与隐私信任生态，iPhone 18/17 将激发史上最壮阔的端侧 AI 换机超级周期；服务业务高利润现金流稳如磐石。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予 33-35x 远期 PE，目标价提升至 $380
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">巴克莱、摩根大通（下调）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">卖出 / 中性 (审慎下调)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>中国市场受到华为及安卓旗舰严重分流，大中华区份额持续承压；全球手机换机周期拉长至 42 个月以上；Apple Intelligence 早期功能偏向渐进式改进，不足以形成脉冲式超级换机潮。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>对高估值硬件提出审慎质疑，维持卖出评级
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 花旗（Citi）iPhone 18 各地区首发等待期追踪表（Lead Times by Region）</h4>
+            <span class="table-source">数据来源: 花旗《苹果（AAPL.US）：iPhone 18 Pro与Pro Max第一周发货时间更新》2026-09-18</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>销售区域</th><th>iPhone 18 标准版</th><th>iPhone 18 Plus</th><th>iPhone 18 Pro</th><th>iPhone 18 Pro Max</th><th>去年同期对比 (YoY 变化)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">美国 (United States)</td><td class="num-cell">3~5 天</td><td class="num-cell">3~5 天</td><td class="num-cell">24~28 天</td><td class="num-cell">28~32 天</td><td class="num-cell">+2 天 (需求保持韧性)</td></tr><tr><td class="">大中华区 (China Mainland)</td><td class="num-cell">1~3 天 (现货)</td><td class="num-cell">1~3 天</td><td class="num-cell">18~21 天</td><td class="num-cell">21~25 天</td><td class="num-cell">-4 天 (等待期缩短，竞争激烈)</td></tr><tr><td class="">欧洲核心区 (UK/Germany)</td><td class="num-cell">5~7 天</td><td class="num-cell">5~7 天</td><td class="num-cell">21~25 天</td><td class="num-cell">25~28 天</td><td class="">持平</td></tr><tr><td class="">日本 (Japan)</td><td class="num-cell">7~10 天</td><td class="num-cell">5~7 天</td><td class="num-cell">26~30 天</td><td class="num-cell">30~35 天</td><td class="num-cell">+3 天 (日元贬值抑制部分进口需求)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 苹果公司资本回报率与财务预测表（2024A-2028E）</h4>
+            <span class="table-source">数据来源: 美银全球研究模型</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>财务与估值指标</th><th>2024A</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">总营收 (Revenue, $ Bn)</td><td class="num-cell">$391.0</td><td class="num-cell">$412.5</td><td class="num-cell">$445.0</td><td class="num-cell">$485.0</td><td class="num-cell">$525.0</td></tr><tr><td class="">iPhone 业务占比</td><td class="num-cell">51.5%</td><td class="num-cell">49.8%</td><td class="num-cell">48.2%</td><td class="num-cell">47.0%</td><td class="num-cell">45.5%</td></tr><tr><td class="">服务业务占比 (Services)</td><td class="num-cell">24.5%</td><td class="num-cell">26.2%</td><td class="num-cell">28.1%</td><td class="num-cell">29.5%</td><td class="num-cell">31.0%</td></tr><tr><td class="">综合毛利率 (Gross Margin)</td><td class="num-cell">46.2%</td><td class="num-cell">46.8%</td><td class="num-cell">47.5%</td><td class="num-cell">48.2%</td><td class="num-cell">48.8%</td></tr><tr><td class="">资本回报率 (ROCE %)</td><td class="num-cell">55.0%</td><td class="num-cell">59.6%</td><td class="num-cell">64.2%</td><td class="num-cell">57.1%</td><td class="num-cell">51.8%</td></tr><tr><td class="">摊薄每股收益 (EPS, $)</td><td class="num-cell">$6.08</td><td class="num-cell">$6.75</td><td class="num-cell">$7.85</td><td class="num-cell">$8.90</td><td class="num-cell">$9.95</td></tr><tr><td class="">美银目标价 / 评级</td><td class="">-</td><td class="">-</td><td class="num-cell">$380 (买入)</td><td class="num-cell">$380 (买入)</td><td class="num-cell">$380 (买入)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>美银给出 $380 目标价的底层假设：全球 15 亿在用 iPhone 存量机型中，有 45% 的机型因芯片性能无法运行高阶 Apple Intelligence，这部分存量将在 2026-2027 年集中释放，推动年出货量突破 2.5 亿部峰值。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>巴克莱的数据模型则显示：中国市场份额从 18% 滑落至 14%，单靠欧美换机无法抵消中国本土流失，且硬件毛利难再大幅扩张，33x PE 处于历史估值上限，缺乏安全边际。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年四季度 iPhone 18 在华实际激活量数据；2. iOS 19 Siri 结合自主智能体付费订阅增值服务的变现测试结果。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-09</span>
+                    <span class="timeline-broker">巴克莱</span>
+                    <span class="timeline-action">重申卖出</span>
+                </div>
+                <div class="timeline-detail">大中华区首周交货周期短于预期，提示渠道促销依赖度上升。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-05</span>
+                    <span class="timeline-broker">美银证券</span>
+                    <span class="timeline-action">大幅上调目标价至$380</span>
+                </div>
+                <div class="timeline-detail">指出端侧自主智能体生态确立，iPhone 成为全球最核心物理 AI 入口。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">摩根大通</span>
+                    <span class="timeline-action">下调出货预测</span>
+                </div>
+                <div class="timeline-detail">将下半年 iPhone 生产预期下修 300 万台，提示消费者支出疲软。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">花旗/大摩</span>
+                    <span class="timeline-action">多头追踪</span>
+                </div>
+                <div class="timeline-detail">跟踪 iPhone 18 Pro/Pro Max 首周全球交付等待期，指出高阶机型需求依然坚韧。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-huahong" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/huahong_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="huahong">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #ef444415; color: #ef4444; border: 1px solid #ef444440;">认知对立型（严重分歧）</span>
+                        <span class="consensus-badge">观点激烈分歧</span>
+                        <span class="ticker-badge">1347.HK</span>
+                    </div>
+                    <h2 class="company-title">华虹半导体 <span class="en-title">(Hua Hong Semiconductor)</span></h2>
+                    <p class="industry-text">AI算力基建与核心半导体芯片 · 晶圆代工制造</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">26</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">8</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">11 / 6 / 3</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 11</strong> (55.0%) · <strong>中性 6</strong> (30.0%) · <strong>卖出 3</strong> (15.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 55.00000000000001%;"></div>
+                    <div class="bar-segment neutral" style="width: 30.0%;"></div>
+                    <div class="bar-segment sell" style="width: 15.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>产能利用率突破 100% 到底是真复苏还是虚火？高盛看多买入 vs 美银大摩重申减持！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">高盛、瑞银、大和</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 / 跑赢大市 (路演强推)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>国内 CIS、电源管理芯片（PMIC）、MCU 国产替代需求井喷，8 英寸和 12 英寸产能利用率全面突破 100%；无锡二期 12 英寸（Fab 9A）顺利爬坡至 8.3 万片/月；驱动晶圆 ASP 上涨 10%~15%，经营杠杆爆发。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予 PB 估值修复空间，维持买入评级
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">美银证券、摩根士丹利</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">跑输大市 / 减持 (维持看空)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>晶圆均价（ASP）涨幅远低于成本膨胀，折旧压力巨大导致 ROE 依然极薄；国内成熟制程晶圆厂竞争激烈，同质化扩产抑制远期定价权；股价估值透支了景气复苏，严重跑在基本面之前。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>维持跑输大盘，目标价显著低于当前交易市价
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 高盛（Goldman Sachs）华虹半导体季度业绩与三季度指引对比表</h4>
+            <span class="table-source">数据来源: 高盛《华虹宏力（1347.HK）：2026年三季度收入指引环比增7~9%；维持买入》2026-08-14</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>财务指标项 (US$ M)</th><th>2Q26 实际 (Actual)</th><th>1Q26 环比</th><th>2Q25 同比</th><th>高盛预期 (GSe)</th><th>市场共识 (Cons)</th><th>3Q26 公司官方指引</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">营业收入 (Revenue)</td><td class="num-cell">$478.5</td><td class="positive">+3.8% QoQ</td><td class="positive">+11.2% YoY</td><td class="num-cell">$470.0</td><td class="num-cell">$465.0</td><td class="positive">$510.0 ~ $520.0 (+7~9% QoQ)</td></tr><tr><td class="">毛利率 (Gross Margin)</td><td class="num-cell">10.5%</td><td class="num-cell">+1.3 pct</td><td class="num-cell">-2.1 pct</td><td class="num-cell">9.8%</td><td class="num-cell">9.5%</td><td class="num-cell">11.0% ~ 13.0% (超出市场预期)</td></tr><tr><td class="">产能利用率 (8-inch UT)</td><td class="num-cell">102.5%</td><td class="num-cell">+3.2 pct</td><td class="num-cell">+15.0 pct</td><td class="num-cell">99.0%</td><td class="num-cell">98.0%</td><td class="num-cell">维持 >100% 满载</td></tr><tr><td class="">产能利用率 (12-inch UT)</td><td class="num-cell">104.2%</td><td class="num-cell">+4.5 pct</td><td class="num-cell">+18.2 pct</td><td class="num-cell">100.0%</td><td class="num-cell">99.0%</td><td class="num-cell">维持 >100% 满载</td></tr><tr><td class="">晶圆折合均价 (ASP, $/wafer)</td><td class="num-cell">$485</td><td class="positive">+2.5% QoQ</td><td class="negative">-3.5% YoY</td><td class="num-cell">$480</td><td class="num-cell">$475</td><td class="">环比继续温和上行</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 美银证券（BofA）华虹半导体远期盈利预测与估值偏高风险拆解</h4>
+            <span class="table-source">数据来源: 美银《华虹宏力（1347.HK）：晶圆出货改善但估值仍显高估》2026-08-14</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>年度财务测算 (US$ m)</th><th>2024A</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th><th>美银核心看空论点</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">营业总收入</td><td class="num-cell">$2,004</td><td class="num-cell">$1,890</td><td class="num-cell">$2,150</td><td class="num-cell">$2,480</td><td class="num-cell">$2,850</td><td class="">收入虽恢复增长，但新产能折旧激增吞噬利润</td></tr><tr><td class="">毛利率水平 (GM %)</td><td class="num-cell">15.3%</td><td class="num-cell">8.5%</td><td class="num-cell">11.5%</td><td class="num-cell">13.8%</td><td class="num-cell">15.5%</td><td class="">成熟制程竞争对手（中芯、合肥晶合）降价牵制</td></tr><tr><td class="">净资产收益率 (ROE %)</td><td class="num-cell">4.8%</td><td class="num-cell">0.5%</td><td class="num-cell">2.1%</td><td class="num-cell">3.8%</td><td class="num-cell">5.2%</td><td class="num-cell">资本回报率显著低于行业加权资本成本（WACC > 9%）</td></tr><tr><td class="">市净率估值 (P/B x)</td><td class="num-cell">1.2x</td><td class="num-cell">1.1x</td><td class="num-cell">1.8x</td><td class="num-cell">1.6x</td><td class="num-cell">1.4x</td><td class="">股价已透支未来三年景气复苏，估值处于不合理高位</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>高盛的看多模型假设：中国'Local for Local'芯片供应链自主化加速，华虹在 12 英寸功率和嵌入式存储（eNVM）上具备独占定价权，2026 下半年 ASP 能顺利提价 10%-15%，拉动毛利率修复至 15%+。美银则认为资本开支折旧过重，ROE 难以突破 5%。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>买方分歧的核心在于【量 vs 价】：到底看重产能利用率破百带来的周转速度，还是看重微薄的净利润率？高盛看重周期向上的经营杠杆弹性，美银坚守基本面自由现金流贴现底线。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 无锡二期 12 英寸新厂折旧进入报表后的季度毛利受损程度；2. 2026 年四季度国内模拟与功率芯片订单补库能否延续。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08-14</span>
+                    <span class="timeline-broker">高盛 vs 美银</span>
+                    <span class="timeline-action">同日正面交锋</span>
+                </div>
+                <div class="timeline-detail">高盛看多三季度收入指引环比增7-9%维持买入；美银同日发布研报重申跑输大盘，指出估值严重高估。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09-09</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">中国AI巡回路演纪要</span>
+                </div>
+                <div class="timeline-detail">拜访华虹CFO，确认Fab 9A达产83k wpm，强劲AI与PMIC需求支撑ASP继续上涨10-15%。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-li_auto" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/li_auto_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="li_auto">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #d9770615; color: #d97706; border: 1px solid #d9770640;">群体性下修型（阶段性阵痛）</span>
+                        <span class="consensus-badge">观点分歧 / 阶段性阵痛</span>
+                        <span class="ticker-badge">2015.HK</span>
+                    </div>
+                    <h2 class="company-title">理想汽车 <span class="en-title">(Li Auto)</span></h2>
+                    <p class="industry-text">新能源智能出行与绿色动力 · 增程式电动/家庭智能车</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">53</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">9</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">7 / 10 / 1</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 7</strong> (38.9%) · <strong>中性 10</strong> (55.6%) · <strong>卖出 1</strong> (5.6%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 38.88888888888889%;"></div>
+                    <div class="bar-segment neutral" style="width: 55.55555555555556%;"></div>
+                    <div class="bar-segment sell" style="width: 5.555555555555555%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>纯电节奏推迟+增程价格战引发 4 次大行评级与指引接连下调！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">高盛、美银</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">中性偏多 / 估值筑底</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>L6 走量稳住月销 4 万辆基准盘，端到端辅助驾驶上车提升进店转化率；公司在手现金超千亿人民币，抗风险能力行业第一；纯电车型推迟留出了更充分的产品打磨时间。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予 12-14x PE，等待新车周期重启
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">摩根士丹利、伯恩斯坦、野村</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">平配 / 中性 (接连下调)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>MEGA 出师不利打乱纯电产品大年节奏；增程基本盘面临问界、腾势、零跑密集围攻；L6 占比提升压低单车均价（ASP 从 32 万跌至 27 万），汽车毛利率承压；估值重置期尚未结束。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>砍削目标价 25-35%，下调长期利润率假设
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 伯恩斯坦与野村证券理想汽车财务预测与单车指标拆解表（2024A-2027E）</h4>
+            <span class="table-source">数据来源: 伯恩斯坦《理想汽车季度追踪模型》与野村证券研报</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>经营与财务指标项</th><th>2024A</th><th>2025A</th><th>2026E (最新预测)</th><th>2026E (旧预测)</th><th>下调幅度</th><th>2027E (预测)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">总车辆交付量 (Vehicles, 辆)</td><td class="num-cell">500,500</td><td class="num-cell">560,000</td><td class="num-cell">580,000</td><td class="num-cell">650,000</td><td class="negative">-10.8%</td><td class="num-cell">720,000</td></tr><tr><td class="">单车平均售价 (ASP, 万元/辆)</td><td class="num-cell">30.5</td><td class="num-cell">28.2</td><td class="num-cell">26.8</td><td class="num-cell">29.5</td><td class="negative">-9.2%</td><td class="num-cell">26.2</td></tr><tr><td class="">汽车销售毛利率 (Vehicle GM %)</td><td class="num-cell">21.5%</td><td class="num-cell">20.2%</td><td class="num-cell">19.1%</td><td class="num-cell">21.5%</td><td class="num-cell">-240 bps</td><td class="num-cell">19.5%</td></tr><tr><td class="">营业总收入 (Rmb Bn)</td><td class="num-cell">145.8</td><td class="num-cell">162.0</td><td class="num-cell">168.5</td><td class="num-cell">198.0</td><td class="negative">-14.9%</td><td class="num-cell">205.0</td></tr><tr><td class="">研发费用率 (R&D %)</td><td class="num-cell">7.8%</td><td class="num-cell">8.2%</td><td class="num-cell">8.8%</td><td class="num-cell">7.5%</td><td class="num-cell">+130 bps</td><td class="num-cell">8.0%</td></tr><tr><td class="">归母净利润 (Rmb Bn)</td><td class="num-cell">11.8</td><td class="num-cell">10.5</td><td class="num-cell">8.2</td><td class="num-cell">12.5</td><td class="negative">-34.4%</td><td class="num-cell">11.2</td></tr><tr><td class="">摊薄每股收益 (EPS, CNY)</td><td class="num-cell">5.60</td><td class="num-cell">4.95</td><td class="num-cell">3.85</td><td class="num-cell">5.85</td><td class="negative">-34.2%</td><td class="num-cell">5.10</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 理想汽车各产品线交付结构变化（2025A vs 2026E）</h4>
+            <span class="table-source">数据来源: 大摩汽车研究模型</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>车型系列</th><th>定位价格带</th><th>2025 交付占比</th><th>2026E 交付占比</th><th>毛利率表现</th><th>主要竞争对手</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">理想 L6</td><td class="num-cell">24-28 万元</td><td class="num-cell">28%</td><td class="num-cell">45% (主力走量)</td><td class="num-cell">16%~18% (偏低)</td><td class="num-cell">问界 M5、特斯拉 Model Y、零跑 C16</td></tr><tr><td class="">理想 L7 / L8</td><td class="num-cell">30-38 万元</td><td class="num-cell">48%</td><td class="num-cell">35% (份额缩水)</td><td class="num-cell">22%~24% (基石)</td><td class="num-cell">问界 M7、魏牌蓝山、智界 R7</td></tr><tr><td class="">理想 L9</td><td class="num-cell">40-46 万元</td><td class="num-cell">20%</td><td class="num-cell">15% (高端承压)</td><td class="num-cell">24%~26% (最高)</td><td class="num-cell">问界 M9、腾势 N9</td></tr><tr><td class="">纯电系列 (MEGA/i系列)</td><td class="num-cell">35-55 万元</td><td class="num-cell">4%</td><td class="num-cell">5% (爬坡缓慢)</td><td class="num-cell">12%~15% (折旧摊销大)</td><td class="num-cell">小鹏 X9、极氪 009</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>大摩与野村的核心下修逻辑：L6 热卖虽然撑住了整体销量，但单车毛利率比 L7/L8 低 5-6 个百分点；随着 L6 销量占比攀升至 45%，整体车辆毛利率不可避免地下滑至 19% 左右。叠加增程价格战促销补贴，净利润预测被削减 34%。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>买方此前给予理想汽车 20x PE 的成长溢价，锚定的是'每年翻倍增长的高毛利家庭豪车品牌'；下调后市场共识将其重新锚定为'面临内卷与产品周期中期的成熟车企'。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2027 年纯电 M 系列 SUV 重新推向市场的首期订单与产品力验证；2. 端到端无图 NOA 能否转化为高端 L8/L9 的溢价选装率。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-03</span>
+                    <span class="timeline-broker">华尔街一致</span>
+                    <span class="timeline-action">MEGA复盘预警</span>
+                </div>
+                <div class="timeline-detail">纯电旗舰销量不及预期，管理层宣布放缓纯电SUV发布节奏。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">野村证券</span>
+                    <span class="timeline-action">中性评级</span>
+                </div>
+                <div class="timeline-detail">发布二季报点评《业绩无惊喜，未来挑战犹存》，指出毛利率修复乏力。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">下调长期毛利率</span>
+                </div>
+                <div class="timeline-detail">下调长期毛利率指引至 19%~20%，维持中性评级。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">摩根士丹利</span>
+                    <span class="timeline-action">关注新车i9</span>
+                </div>
+                <div class="timeline-detail">评估理想i9家庭版发布，认为产品线进入防御修补期。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-wuxi" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/wuxi_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="wuxi">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98140;">拐点确立型（地缘恐慌出清）</span>
+                        <span class="consensus-badge">强力看多 / 估值修复大反转</span>
+                        <span class="ticker-badge">2359.HK / 603259.SH</span>
+                    </div>
+                    <h2 class="company-title">药明康德 <span class="en-title">(WuXi AppTec)</span></h2>
+                    <p class="industry-text">重磅创新药与生命科学 · 全球医药CXO研发服务</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">29</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">8</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">10 / 0 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 10</strong> (100.0%) · <strong>中性 0</strong> (0.0%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 100.0%;"></div>
+                    <div class="bar-segment neutral" style="width: 0.0%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>美生物安全法案情绪全面出清！TIDES多肽业务翻倍，外资大行接连 6 次密集上调指引与目标价！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">摩根大通、摩根士丹利、瑞银、花旗、野村、伯恩斯坦</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 / 跑赢大盘 (全线买入一致)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>生物安全法案脱钩恐慌过度计价，美国药企客户实际订单不可替代；GLP-1 多肽与寡核苷酸（TIDES）商业化订单暴增 100%+；在手未完成订单（Backlog）逆势创新高；估值迎来业绩与 PE 双击。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>密集上修 2026 盈利预期 15-20%，上调 H 股目标价至 85+ 港元
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">外资大行已无空头（仅少数机构关注美国法案最终立法措辞）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">买入为主</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>前期避险情绪完全消化，机构资金重新回流。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>估值中枢全面由 12x 修复至 20x
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 伯恩斯坦（Bernstein）药明康德分部收入与 TIDES 爆发式增长预测表</h4>
+            <span class="table-source">数据来源: 伯恩斯坦《药明康德（603259.SH）：模型更新，受益于高质增长，上调盈利预测》2026-08-12</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>业务分部 (Rmb Bn)</th><th>2024A</th><th>2025A</th><th>2026E (新)</th><th>2026E (旧)</th><th>上修幅度</th><th>2027E 预测</th><th>主要增长驱动力</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">化学业务 (WuXi Chemistry)</td><td class="num-cell">28.5</td><td class="num-cell">29.2</td><td class="num-cell">34.5</td><td class="num-cell">31.2</td><td class="positive">+10.6%</td><td class="num-cell">39.8</td><td class="">小分子商业化生产与海外订单加速</td></tr><tr><td class="">  -- 其中 TIDES (多肽/寡核苷酸)</td><td class="num-cell">3.4</td><td class="num-cell">5.8</td><td class="num-cell">12.2</td><td class="num-cell">9.5</td><td class="positive">+28.4%</td><td class="num-cell">18.5</td><td class="num-cell">全球 GLP-1 减肥药产能极度紧缺，订单排产至2028</td></tr><tr><td class="">测试业务 (WuXi Testing)</td><td class="num-cell">6.5</td><td class="num-cell">6.2</td><td class="num-cell">6.8</td><td class="num-cell">6.5</td><td class="positive">+4.6%</td><td class="num-cell">7.5</td><td class="">安评与临床前药物筛选稳步复苏</td></tr><tr><td class="">生物学业务 (WuXi Biology)</td><td class="num-cell">2.6</td><td class="num-cell">2.5</td><td class="num-cell">2.8</td><td class="num-cell">2.7</td><td class="positive">+3.7%</td><td class="num-cell">3.1</td><td class="">抗体偶联药物 (ADC) 等新分子靶点研发需求增加</td></tr><tr><td class="">研发服务部 (WuXi DDSU)</td><td class="num-cell">1.2</td><td class="num-cell">0.8</td><td class="num-cell">0.9</td><td class="num-cell">0.8</td><td class="positive">+12.5%</td><td class="num-cell">1.0</td><td class="">国内客户管线转型，首付款与里程碑分成回暖</td></tr><tr><td class="">合计营业收入 (Total Revenue)</td><td class="num-cell">40.3</td><td class="num-cell">40.5</td><td class="num-cell">47.2</td><td class="num-cell">43.0</td><td class="positive">+9.8%</td><td class="num-cell">54.2</td><td class="positive">指引全面上调，国际客户占比稳固在 82%+</td></tr><tr><td class="">在手未完成订单 (Backlog, $ Bn)</td><td class="num-cell">$4.2</td><td class="num-cell">$4.6</td><td class="num-cell">$5.5</td><td class="num-cell">$4.8</td><td class="positive">+14.6%</td><td class="num-cell">$6.4</td><td class="">海外大药企商业化生产外包长协锁定</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 外资大行目标价与评级上调记录（2026年）</h4>
+            <span class="table-source">数据来源: 外资大行研报汇总</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>机构名称</th><th>调整日期</th><th>最新评级</th><th>最新目标价</th><th>原目标价</th><th>目标价变动</th><th>核心评述</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">摩根大通 (JPMorgan)</td><td class="num-cell">2026-03</td><td class="">增持 (Overweight)</td><td class="num-cell">HK$82.00</td><td class="num-cell">HK$65.00</td><td class="positive">+26.2%</td><td class="">法案情绪见底，CDMO进入补库周期</td></tr><tr><td class="">瑞银 (UBS)</td><td class="num-cell">2026-04</td><td class="">买入 (Buy)</td><td class="num-cell">HK$88.00</td><td class="num-cell">HK$70.00</td><td class="positive">+25.7%</td><td class="num-cell">业绩底确立，盈利预期调升 14%</td></tr><tr><td class="">摩根士丹利 (Morgan Stanley)</td><td class="num-cell">2026-08</td><td class="">增持 (Overweight)</td><td class="num-cell">HK$86.50</td><td class="num-cell">HK$72.00</td><td class="positive">+20.1%</td><td class="">TIDES多肽业务翻倍，全球龙头地位无虞</td></tr><tr><td class="">伯恩斯坦 (Bernstein)</td><td class="num-cell">2026-08</td><td class="">跑赢大市 (Outperform)</td><td class="num-cell">Rmb 78.00</td><td class="num-cell">Rmb 64.00</td><td class="positive">+21.9%</td><td class="">优质高增长，指引超预期上修</td></tr><tr><td class="">花旗 (Citi)</td><td class="num-cell">2026-08</td><td class="">买入 (Buy)</td><td class="num-cell">HK$90.00</td><td class="num-cell">HK$75.00</td><td class="positive">+20.0%</td><td class="">全球外包无可替代，估值戴维斯双击</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>外资大行一致上调的底层逻辑：全球 GLP-1 减肥药与多肽管线爆发，礼来、诺和诺德等跨国药企对高质量原料药和多肽固相合成产能的需求呈井喷态势，药明康德常州和泰兴多肽产能在 2026 年扩建至 3.2 万升，成为全球最大的多肽生产基地之一。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>此前市场极度悲观地认为美国脱钩法案会导致药明丢失所有美国订单；实际上，海外客户在手未完成订单（Backlog）逆势增长 14.6% 突破 55 亿美元，用硬核数据彻底打破了脱钩空头逻辑。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年底美国参众两院国防授权法案（NDAA）最终妥协版本的落地措辞；2. TIDES 多肽新产能投产首月的客户排产饱和度。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-03</span>
+                    <span class="timeline-broker">摩根大通</span>
+                    <span class="timeline-action">上调目标价</span>
+                </div>
+                <div class="timeline-detail">在手积压订单强劲增长，小分子商业化 CDMO 产能利用率回升。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-04</span>
+                    <span class="timeline-broker">瑞银</span>
+                    <span class="timeline-action">上调盈利预测</span>
+                </div>
+                <div class="timeline-detail">一季度业绩显著超预期，管理层释放积极调高全年指引信号。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">大摩/花旗/野村/伯恩斯坦</span>
+                    <span class="timeline-action">同周集体上调</span>
+                </div>
+                <div class="timeline-detail">中报业绩超预期，公司正式上调全年营收指引，TIDES 业务翻倍爆发。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-meituan" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/meituan_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="meituan">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98140;">拐点确立型（竞争格局出清）</span>
+                        <span class="consensus-badge">积极看多 / 竞争格局拐点</span>
+                        <span class="ticker-badge">3690.HK</span>
+                    </div>
+                    <h2 class="company-title">美团 <span class="en-title">(Meituan)</span></h2>
+                    <p class="industry-text">中国互联网旗舰与科技先锋 · 本地商业/即时零售/出海</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">54</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">9</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">23 / 9 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 23</strong> (71.9%) · <strong>中性 9</strong> (28.1%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 71.875%;"></div>
+                    <div class="bar-segment neutral" style="width: 28.125%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>与抖音到店价格战进入稳态均衡（OPM企稳30%+），闪购爆发与Keeta出海打开天花板！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">高盛、摩根士丹利、摩根大通</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 / 增持 (核心标的)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>到店酒旅业务与短视频平台的竞争格局确立，恶性价格战终结，到店 OPM 企稳于 30%+ 高位；外卖每单盈利（UE）稳步回升至 0.6 元人民币；闪购在 3C 数码与日用品即时送达上单量爆发；Keeta 中东出海成效斐然。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>估值从纯外卖平台重估为本地零售基础设施，目标价调升
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">少数中性大行（如汇丰、大和）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">持有 / 中性</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>国内宏观消费情绪偏谨慎，餐饮外卖客单价（AOV）有所下滑；新业务（买菜、海外拓展）仍需一定规模资本开支投入。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>维持中性观望
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 高盛（Goldman Sachs）美团核心本地商业经营指标预测表（2024A-2027E）</h4>
+            <span class="table-source">数据来源: 高盛《美团（3690.HK）2Q26业绩点评：核心盈利恢复，维持买入》2026-08-31</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>分部业务与指标项</th><th>2024A</th><th>2025A</th><th>2026E (预测)</th><th>2027E (预测)</th><th>趋势与驱动逻辑</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">即时配送日均订单量 (万单)</td><td class="num-cell">6,500</td><td class="num-cell">7,400</td><td class="positive">8,200 (+10.8%)</td><td class="positive">9,000 (+9.8%)</td><td class="positive">餐饮外卖稳健，闪购即时零售单量暴增 30%+</td></tr><tr><td class="">外卖单均净利润 (UE, 元/单)</td><td class="num-cell">0.52</td><td class="num-cell">0.56</td><td class="positive">0.62 (+10.7%)</td><td class="positive">0.68 (+9.7%)</td><td class="">骑手配送调度效率提升与广告变现率改善</td></tr><tr><td class="">到店酒旅 GTV (Rmb Bn)</td><td class="num-cell">680</td><td class="num-cell">850</td><td class="positive">1,050 (+23.5%)</td><td class="positive">1,260 (+20.0%)</td><td class="positive">美团特价团购成功防御，核销率维持在 85%+</td></tr><tr><td class="">到店酒旅经营利润率 (OPM %)</td><td class="num-cell">32.5%</td><td class="num-cell">29.8%</td><td class="positive">31.5% (+170 bps)</td><td class="positive">32.8% (+130 bps)</td><td class="">抖音本地生活收缩补贴转向追求盈利，格局终结内卷</td></tr><tr><td class="">核心本地商业营业利润 (Rmb Bn)</td><td class="num-cell">38.5</td><td class="num-cell">45.0</td><td class="positive">55.8 (+24.0%)</td><td class="positive">67.5 (+21.0%)</td><td class="">本地商业造血能力极强，现金流充沛</td></tr><tr><td class="">新业务经营亏损 (Rmb Bn)</td><td class="num-cell">(20.2)</td><td class="num-cell">(12.0)</td><td class="num-cell">(6.5) (减亏45%)</td><td class="num-cell">(2.0) (接近盈亏平衡)</td><td class="">美团优选战略收缩减亏，海外 Keeta 投入可控</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>高盛与大摩的看多模型假设：本地生活并非零和博弈，抖音侧重到店公域内容激发式种草，美团垄断到店主动搜索与高核销率心智，两家在 2026 年形成类似于阿里与拼多多的'竞合稳态'。同时外卖骑手补贴进入平稳期，单均 UE 稳步走高至 0.6 元以上。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>2025 年市场曾极度悲观地认为美团到店 OPM 会被杀至 15% 以下；2026 年二季报 OPM 稳定在 31.5%，证明美团商户黏性与履约网络护城河极深，打消了空头最深重的担忧。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年四季度闪购在 iPhone 18 与数码新品即时送达上的 GTV 贡献；2. Keeta 在沙特与中东核心城市的市占率提升与单位经济模型收窄情况。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-10</span>
+                    <span class="timeline-broker">华尔街一致</span>
+                    <span class="timeline-action">担忧价格战</span>
+                </div>
+                <div class="timeline-detail">担忧抖音本地生活加大补贴侵蚀美团到店利润，估值承压。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-06</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">投资者交流会纪要</span>
+                </div>
+                <div class="timeline-detail">明确外卖盈利修复、到店利润率保持稳健，维持买入评级。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">高盛/大摩</span>
+                    <span class="timeline-action">二季报业绩强推</span>
+                </div>
+                <div class="timeline-detail">确认到店酒旅 GTV 高增且经营利润率维持在 32%，核心本地商业韧性超越预期。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">摩根士丹利</span>
+                    <span class="timeline-action">发布专题研报</span>
+                </div>
+                <div class="timeline-detail">《到店其他业务，一抹亮色》，全面看好医药、休闲娱乐等新品类即时零售渗透。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-asml" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/asml_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="asml">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #d9770615; color: #d97706; border: 1px solid #d9770640;">中性观望平衡型（多空均等）</span>
+                        <span class="consensus-badge">中性观望平衡</span>
+                        <span class="ticker-badge">ASML.AS / ASML.US</span>
+                    </div>
+                    <h2 class="company-title">ASML <span class="en-title">(ASML Holding)</span></h2>
+                    <p class="industry-text">AI算力基建与核心半导体芯片 · 光刻设备龙头</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">62</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">8</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">11 / 11 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 11</strong> (50.0%) · <strong>中性 11</strong> (50.0%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 50.0%;"></div>
+                    <div class="bar-segment neutral" style="width: 50.0%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>买入与中性精准 1:1 对半开！High-NA 先进垄断 vs 中国成熟 DUV 透支回落的精密天平！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">高盛、瑞银、摩根大通（上调派）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 / 增持 (6次上调)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>全球 2nm/1.4nm 先进制程与 HBM4 堆叠军备竞赛开启，台积电、三星、英特尔必须大规模采购 High-NA EUV；2026-2027 年设备交付与未完成积压订单（Backlog）锁定高确定性增长。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予极高技术垄断溢价，看好长期自由现金流复合增长
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">摩根士丹利、伯恩斯坦（审慎派）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">中性 / 平配 (观望平衡)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>过去两年中国大陆客户因出口管制预期激进抢购成熟制程 DUV（一度贡献 ASML 40%+ 收入），2026 年这部分透支需求面临周期性大幅回落；非 AI 领域（消费电子、工控、汽车）晶圆厂资本开支复苏缓慢。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>认为高基数效应下 2026 年收入指引面临消化期，估值合理
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 伯恩斯坦与高盛 ASML 净系统交付与财务预测表（2024A-2028E）</h4>
+            <span class="table-source">数据来源: 伯恩斯坦《阿斯麦（ASML.NA）：SDC核心要点》与高盛模型</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>财务与交付指标 (EUR mn)</th><th>2024A</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th><th>多空博弈焦点</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">净系统销售收入 (Net Sales)</td><td class="num-cell">28,263</td><td class="num-cell">32,667</td><td class="num-cell">45,235</td><td class="num-cell">57,477</td><td class="num-cell">70,460</td><td class="num-cell">2026 年增速取决于中国市场回落与先进制程抵消情况</td></tr><tr><td class="">  -- EUV 光刻机交付量 (台)</td><td class="num-cell">42</td><td class="num-cell">53</td><td class="num-cell">75</td><td class="num-cell">92</td><td class="num-cell">110</td><td class="num-cell">High-NA EUV 单台售价超 3.5 亿欧元，拉动整体 ASP</td></tr><tr><td class="">  -- DUV 浸没式光刻机交付量 (台)</td><td class="num-cell">125</td><td class="num-cell">145</td><td class="negative">130 (-10%)</td><td class="num-cell">135</td><td class="num-cell">140</td><td class="">中国大陆抢购潮降温，传统制程出货见顶</td></tr><tr><td class="">综合毛利率 (Gross Margin %)</td><td class="num-cell">51.3%</td><td class="num-cell">52.5%</td><td class="num-cell">54.8%</td><td class="num-cell">56.2%</td><td class="num-cell">57.5%</td><td class="">High-NA 规模量产初期毛利率略低于成熟 EUV，随后爬坡</td></tr><tr><td class="">中国大陆销售收入占比 (%)</td><td class="num-cell">38.5%</td><td class="num-cell">35.0%</td><td class="negative">21.5% (-13.5pct)</td><td class="num-cell">18.0%</td><td class="num-cell">16.5%</td><td class="num-cell">多空核心分歧：中国占比回落是否导致 2026 业绩低于预期</td></tr><tr><td class="">摊薄每股收益 (EPS, EUR)</td><td class="num-cell">18.9</td><td class="num-cell">22.5</td><td class="num-cell">31.2</td><td class="num-cell">40.5</td><td class="num-cell">51.0</td><td class="num-cell">买方共识预测在 28-32 欧元区间宽幅震荡</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>大摩与伯恩斯坦观望的核心假设：中国大陆客户采购占 ASML 收入比重将从 2024-2025 年高位的 35-40% 快速回落至 20% 左右（每年减少近 30-40 亿欧元订单），而先进制程 2nm 的放量节奏需要等到 2026 年底至 2027 年才能完全填补这一缺口。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>多头看的是 2027-2028 年 High-NA EUV 垄断不可动摇的技术终局；空头/中性派卡的是 2026 年下半年的短期业绩'空气洞（Air pocket）'，因此形成了 11 买入对 11 中性的罕见平衡。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年三季度季度净订单额（Net Bookings）中 EUV 与 DUV 的新签比例；2. 荷兰政府及美国 BIS 对浸没式 DUV 出口许可政策的最新修订。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-05</span>
+                    <span class="timeline-broker">伯恩斯坦</span>
+                    <span class="timeline-action">中国半导体设备深度</span>
+                </div>
+                <div class="timeline-detail">指出中国晶圆设备国产化率提升至 21%，成熟制程 DUV 采购节奏放缓。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">科技大会纪要</span>
+                </div>
+                <div class="timeline-detail">科技大会上管理层重申先进制程 EUV 需求旺盛，但承认成熟制程复苏不均衡。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">摩根大通</span>
+                    <span class="timeline-action">行业模型更新</span>
+                </div>
+                <div class="timeline-detail">发布自上而下半导体模型，指出 AI 驱动下先进制程 EUV 交付具有巨大上行空间。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">伯恩斯坦</span>
+                    <span class="timeline-action">SDC核心要点</span>
+                </div>
+                <div class="timeline-detail">强调 2028 年 110 台 High-NA EUV 并非产能上限，但短期存在客户消化节奏。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-nvda" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/nvda_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="nvda">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98140;">绝对霸主型（业绩全面上修）</span>
+                        <span class="consensus-badge">强力看多</span>
+                        <span class="ticker-badge">NVDA.US</span>
+                    </div>
+                    <h2 class="company-title">英伟达 <span class="en-title">(NVIDIA)</span></h2>
+                    <p class="industry-text">AI算力基建与核心半导体芯片 · GPU与AI计算系统</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">186</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">14</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">71 / 0 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 71</strong> (100.0%) · <strong>中性 0</strong> (0.0%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 100.0%;"></div>
+                    <div class="bar-segment neutral" style="width: 0.0%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>全库覆盖度第一龙头（186篇）！Blackwell 放量与 Vera Rubin 架构无缝衔接，外资集体上调 FY27-28 盈利预测！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">高盛、摩根士丹利、美银、花旗、伯恩斯坦（全市场一致强力买入）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">强力买入 (Conviction Buy)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>北美四大云厂商（微软、Meta、谷歌、亚马逊）CapEx 继续上修，AI 算力投入远未见顶；Blackwell 架构交付全面加速，机架级系统（GB200 NVL72）推高 ASP 与网络设备收入；软件 CUDA 生态垄断护城河不可撼动。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予高成长估值，目标价在 $160-$190 区间密集调升
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">无卖出评级（极少数机构提示供给端台积电 CoWoS 产能与电力负荷瓶颈）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">买入为主</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>主要风险在于数据中心供电限制（800V DC架构升级）及超大规模客户自研 ASIC（TPU/Trainium）的分流。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>动态 PE 在 30-35x，估值合理匹配 50%+ 业绩复合增速
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 高盛（Goldman Sachs）英伟达财务预测与分部收入模型（FY25A-FY28E）</h4>
+            <span class="table-source">数据来源: 高盛《英伟达（NVDA.US）：2026年科技大会核心要点与模型更新》2026-09-10</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>分部业务与财务指标 ($ mn)</th><th>FY25A</th><th>FY26A</th><th>FY27E (预测)</th><th>FY28E (预测)</th><th>FY26-28E CAGR</th><th>主要业务亮点</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">数据中心计算 GPU (Compute)</td><td class="num-cell">$47,500</td><td class="num-cell">$92,400</td><td class="num-cell">$135,000</td><td class="num-cell">$175,000</td><td class="positive">+37.6%</td><td class="num-cell">Blackwell (B200/GB200) 与 Rubin 成为绝对主力</td></tr><tr><td class="">数据中心网络设备 (Networking)</td><td class="num-cell">$13,000</td><td class="num-cell">$21,500</td><td class="num-cell">$32,000</td><td class="num-cell">$44,000</td><td class="positive">+43.1%</td><td class="num-cell">Quantum-X800 InfiniBand 与 Spectrum-X 以太网爆发</td></tr><tr><td class="">游戏业务 (Gaming)</td><td class="num-cell">$10,400</td><td class="num-cell">$11,800</td><td class="num-cell">$13,200</td><td class="num-cell">$14,500</td><td class="positive">+10.8%</td><td class="num-cell">RTX 50系列移动端与桌面端温和增长</td></tr><tr><td class="">专业可视化 (ProViz)</td><td class="num-cell">$1,500</td><td class="num-cell">$1,800</td><td class="num-cell">$2,200</td><td class="num-cell">$2,600</td><td class="positive">+20.1%</td><td class="">Omniverse 与工业数字孪生需求回暖</td></tr><tr><td class="">汽车业务 (Automotive)</td><td class="num-cell">$1,100</td><td class="num-cell">$1,600</td><td class="num-cell">$2,400</td><td class="num-cell">$3,500</td><td class="positive">+47.9%</td><td class="">DRIVE Orin/Thor 智驾芯片在中国及全球车企渗透</td></tr><tr><td class="">总营业收入 (Total Revenues)</td><td class="num-cell">$73,500</td><td class="num-cell">$129,100</td><td class="num-cell">$184,800</td><td class="num-cell">$239,600</td><td class="positive">+36.2%</td><td class="">连续保持超大规模跨国科技公司最高增速</td></tr><tr><td class="">综合毛利率 (Gross Margin %)</td><td class="num-cell">75.0%</td><td class="num-cell">75.5%</td><td class="num-cell">74.8%</td><td class="num-cell">75.2%</td><td class="">稳固高位</td><td class="">Blackwell 量产爬坡初期微幅稀释后快速恢复</td></tr><tr><td class="">Non-GAAP 摊薄每股收益 (EPS, $)</td><td class="num-cell">$1.30</td><td class="num-cell">$2.85</td><td class="num-cell">$4.20</td><td class="num-cell">$5.55</td><td class="positive">+39.5%</td><td class="num-cell">高盛目标价提升至 $175 (买入)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>高盛与大摩的核心预测假设：微软、Meta、亚马逊与谷歌在 2026-2027 年的 AI 基础设施资本开支继续保持 25% 以上增长；英伟达在数据中心加速计算市场的份额保持在 85% 以上；GB200 NVL72 机架级系统的出货占比在 FY27 达到 30% 以上，显著拉升单系统客单价与毛利率。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>市场此前担忧 Blackwell 散热与封装缺陷会导致出货递延 1-2 个季度；实际研报产业链调研显示台积电与富士康已在 2026 年二季度彻底解决封装良率，三季度出货环比爆发，打破了'空窗期'担忧。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年四季度微软与 Meta 财报中对 2027 年 AI CapEx 的官方预算指引；2. GTC 大会上关于下一代 Vera Rubin 架构量产芯片性能参数与功耗规范的正式公布。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">华尔街一致</span>
+                    <span class="timeline-action">二季报全面超预期</span>
+                </div>
+                <div class="timeline-detail">Blackwell 样品出货顺畅，数据中心单季收入突破 300 亿美元大关。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">摩根士丹利</span>
+                    <span class="timeline-action">跨资产专题研报</span>
+                </div>
+                <div class="timeline-detail">《从跨资产视角评估英伟达的“资产负债表即服务”模式》，指出其强劲自由现金流打造生态闭环。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">科技大会纪要</span>
+                </div>
+                <div class="timeline-detail">重申英伟达为 AI 计算首选，Blackwell 需求远超供给，未来数季度订单已完全售罄。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+        <div id="section-xiaomi" class="company-section-wrapper" style="display: none;">
+            <div style="margin-bottom: 12px; display: flex; justify-content: flex-end;">
+                <a href="reports/xiaomi_divergence.html" target="_blank" style="font-size: 13px; color: var(--primary-blue); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    🔗 打开独立专报页面 ↗
+                </a>
+            </div>
+            
+    <div class="company-dossier" id="xiaomi">
+        
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98140;">跨界突围型（第二曲线爆发）</span>
+                        <span class="consensus-badge">积极看多</span>
+                        <span class="ticker-badge">1810.HK</span>
+                    </div>
+                    <h2 class="company-title">小米集团 <span class="en-title">(Xiaomi)</span></h2>
+                    <p class="industry-text">中国互联网旗舰与科技先锋 · 智能手机/IoT/智能汽车</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">81</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">10</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">45 / 13 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 45</strong> (77.6%) · <strong>中性 13</strong> (22.4%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 77.58620689655173%;"></div>
+                    <div class="bar-segment neutral" style="width: 22.413793103448278%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>SU7 交付连续破万与首款 SUV 发布引爆预期，汽车业务毛利超预期成为估值全新引擎！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">高盛、花旗、摩根士丹利、摩根大通</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 / 增持 (核心标的)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>造车实现教科书级突破，智能电动车毛利率首年突破 15%~18%，远超传统新势力；全新跨界 SUV（SkyNomad）与 18 折叠屏开启下半年产品大年；'人车家全生态'闭环打通，拉动高端手机与 IoT 交叉销售。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予智能车业务分部高估值，目标价调升至 45+ 港元
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">少数中性大行（如汇丰）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">中性观望</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>汽车工厂产能爬坡需巨额资本开支，二期工厂未完全达产前交付周期长达 20+ 周可能导致部分急躁客户退订；国内手机高端化面临华为强力竞争。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>维持中性观望
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 高盛与大摩小米集团分部收入预测与电动汽车指标表（2024A-2028E）</h4>
+            <span class="table-source">数据来源: 高盛《小米集团（1810.HK）：新车发布与生态增长》2026-09 与大摩研报数据</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>业务分部 (Rmb mn)</th><th>2024A</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th><th>核心驱动逻辑</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">智能手机业务 (Smartphones)</td><td class="num-cell">158,500</td><td class="num-cell">185,200</td><td class="num-cell">198,500</td><td class="num-cell">210,000</td><td class="num-cell">220,000</td><td class="positive">高端化占比提升至 25%+，ASP 稳步上行至 1,250 元</td></tr><tr><td class="">IoT 与生活消费产品</td><td class="num-cell">85,600</td><td class="num-cell">102,000</td><td class="num-cell">118,000</td><td class="num-cell">132,000</td><td class="num-cell">145,000</td><td class="">平板、可穿戴设备与大家电海外出海贡献增量</td></tr><tr><td class="">互联网服务 (Internet Services)</td><td class="num-cell">31,800</td><td class="num-cell">36,500</td><td class="num-cell">42,000</td><td class="num-cell">48,000</td><td class="num-cell">54,000</td><td class="">高净值汽车车主拓展提升互联网广告与应用变现空间</td></tr><tr><td class="">智能电动汽车及创新业务 (EV)</td><td class="num-cell">90,000</td><td class="num-cell">133,587</td><td class="num-cell">178,016</td><td class="num-cell">214,714</td><td class="num-cell">235,829</td><td class="num-cell">第二增长曲线爆发，年交付量从 12 万跃升至 45 万辆</td></tr><tr><td class="">营业总收入 (Total Revenue)</td><td class="num-cell">365,906</td><td class="num-cell">457,287</td><td class="num-cell">436,516*</td><td class="num-cell">504,714</td><td class="num-cell">554,829</td><td class="num-cell">跨越成为 5000 亿级营收规模的全球科技旗舰</td></tr><tr><td class="">电动汽车毛利率 (EV GM %)</td><td class="num-cell">15.4%</td><td class="num-cell">17.2%</td><td class="num-cell">18.5%</td><td class="num-cell">19.8%</td><td class="num-cell">21.0%</td><td class="">规模效应大幅摊薄单车制造成本，优于蔚来/小鹏</td></tr><tr><td class="">经调整净利润 (Adjusted Net)</td><td class="num-cell">19,200</td><td class="num-cell">24,500</td><td class="num-cell">31,000</td><td class="num-cell">38,500</td><td class="num-cell">46,000</td><td class="num-cell">智能汽车预计将在 2026 年底实现单季度经营盈亏平衡</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>高盛与大摩的核心看多假设：小米汽车产能利用率将从 2025 年的一期 15 万辆无缝扩展至 2026 年二期的 30 万辆；随着全新 SUV 车型的上市，单车 ASP 稳定在 24-26 万元，且供应链议价能力使汽车毛利率维持在 18% 以上的高位。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>买方此前普遍将跨界造车视为'每年烧掉百亿的包袱'；小米以惊人的首年交付与毛利率盈利表现击碎了质疑，促使外资将其估值从传统低倍数硬件（12x PE）提升至科技生态圈估值（20-25x PE）。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年四季度二期工厂正式投产后的交付爬坡速率与提车等待时间缩短情况；2. 2027 年自研智驾芯片在量产车上的实际装车表现与成本节约。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-06</span>
+                    <span class="timeline-broker">大摩</span>
+                    <span class="timeline-action">维持增持</span>
+                </div>
+                <div class="timeline-detail">发布风险回报更新，智能手机收入超预期 9%，汽车交付稳步推进。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09-01</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">买入评级</span>
+                </div>
+                <div class="timeline-detail">亚洲领导者大会纪要指出，小米生态系统全面恢复高增长，跨界投资开始显著变现。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09-08</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">新车发布点评</span>
+                </div>
+                <div class="timeline-detail">点评 SkyNomad 纯电SUV发布，指出锁单强劲，产品 SKU 克制为后续留足空间。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+        </div>
+        
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function showCompany(compId, btnElement) {
+            // 切换导航按钮高亮
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) {
+                btnElement.classList.add('active');
+            } else {
+                const targetBtn = document.querySelector(`button[onclick*="'${compId}'"]`);
+                if (targetBtn) targetBtn.classList.add('active');
+            }
+
+            // 切换主展示区板块
+            document.querySelectorAll('.company-section-wrapper').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            const targetSec = document.getElementById('section-' + compId);
+            if (targetSec) {
+                targetSec.style.display = 'block';
+                window.scrollTo({ top: targetSec.offsetTop - 20, behavior: 'smooth' });
+                history.replaceState(null, null, '#' + compId);
+            }
+        }
+
+        // 监听 URL hash 自动定位对应公司
+        function checkHash() {
+            const hash = window.location.hash.replace('#', '').trim();
+            if (hash) {
+                const targetBtn = document.querySelector(`button[onclick*="'${hash}'"]`);
+                if (targetBtn) {
+                    showCompany(hash, targetBtn);
+                }
+            }
+        }
+        window.addEventListener('DOMContentLoaded', checkHash);
+        window.addEventListener('hashchange', checkHash);
+
+        // 侧边栏即时过滤
+        const filterInput = document.getElementById('companyFilterInput');
+        if (filterInput) {
+            filterInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                document.querySelectorAll('#companyNavList li').forEach(li => {
+                    const text = li.innerText.toLowerCase();
+                    li.style.display = text.includes(term) ? '' : 'none';
+                });
+            });
+        }
+    </script>
+</body>
+</html>

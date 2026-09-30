@@ -7,17 +7,21 @@
 ## 🌟 核心能力概览
 
 1. **秒级轻量智能浏览器 (`launch_report_browser.py`)**：
-   - 零重型外部 Web 依赖，基于 Python 标准库秒级挂载 28,000+ 篇研报元数据与 75MB 结构化摘要索引；
+   - 零重型外部 Web 依赖，基于 Python 标准库秒级挂载 34,229 篇研报元数据与全库结构化摘要索引（**100% 结构化摘要全覆盖**，34,015 篇独立研报）；
    - 提供全景总览、行业板块树、公司一致性共识、观点立场分歧（看多/看空/上调/下调）及全文检索；
    - 原生支持 macOS 本地一键调用默认 PDF 阅读器。
-2. **多维分类与实体识别引擎 (`classify_reports.py`)**：
+2. **热点公司多空分歧与观点演变专报门户 (`/divergence` & `output/views/`)**：
+   - 深度聚焦 12 家核心代表性热点标的（英伟达 NVDA、苹果 Apple、特斯拉 Tesla、ASML、美团、拼多多 PDD、小米 Xiaomi、理想汽车 Li Auto、宁德时代 CATL、华虹半导体 Hua Hong、药明康德 WuXi AppTec、泡泡玛特 Pop Mart）；
+   - 严谨提取各大投行核心财务预测表、估值分歧对比表、目标价敏感性分析表及关键评级时序演变；
+   - 提供多维度聚合专报门户（`hot_companies_divergence_report.html`）与 12 份独立单体 HTML 深度报告，支持中英双语筛选与观点下钻。
+3. **多维分类与实体识别引擎 (`classify_reports.py`)**：
    - 覆盖 10+ 一级产业、40+ 二级细分赛道；
    - 实体词库与规则外置（`config/` 目录），由 `lib/config_loader.py` 驱动，支持热更新与一致性校验。
-3. **英语精读生态深度联动 (`lib/english_study_extractor.py`)**：
+4. **英语精读生态深度联动 (`lib/english_study_extractor.py`)**：
    - 智能抽取 PDF 前 1~3 页的核心英文正文（Executive Summary / Investment Thesis）；
    - 自动过滤法律免责申明、合规条款、分析师通讯录与图表噪声；
    - 一键直达 AI 精读教练（`train.html`）或精读制卡工坊（`index.html`），开展 5 轮互动对练与词汇点查。
-4. **全自动化工作流与红线守卫 (`refresh_research_library.py`)**：
+5. **全自动化工作流与红线守卫 (`refresh_research_library.py`)**：
    - 严格遵循只读契约，数据完整性校验（`integrity.py`）与快速通道审核（`fast_lane.py`）。
 
 ---
@@ -63,6 +67,8 @@ flowchart TD
 ```
 .
 ├── launch_report_browser.py      # 本地智能研报浏览器后端（端口 8765）
+├── build_hot_companies_html_reports.py # 热点公司多空分歧 HTML 深度专报与门户生成器
+├── build_multidim_classification.py    # 6维分类系统与 Markdown/JSON 视图生成器
 ├── start_learning_ecosystem.sh   # 研报库 × 英语精读工坊一键协同生态启动脚本
 ├── classify_reports.py           # 研报规则化多维分类核心脚本
 ├── refresh_research_library.py   # 全库一键式 DAG 刷新与状态守卫
@@ -79,6 +85,14 @@ flowchart TD
 │   ├── config_loader.py          # 零外部依赖的轻量 YAML 加载器
 │   ├── io_utils.py               # 安全 I/O 辅助函数
 │   └── integrity.py              # 数据指纹与完整性防窜校验
+├── output/                       # 核心可视化前端与分析产物（纳入版本管理）
+│   ├── report_browser/
+│   │   └── index.html            # 研报智能浏览器 SPA 单页应用
+│   └── views/                    # 投研分析与多空分歧专报
+│       ├── hot_companies_divergence_report.html # 12大热点公司多空分歧交互门户
+│       ├── reports/*.html        # 12份热点公司独立深度单体 HTML 报告
+│       ├── index_by_*.md         # 按公司/行业/立场/市场/主题生成的分类索引
+│       └── *.json                # 公司共识与板块聚合统计 JSON
 ├── rag_system/                   # RAG 文本抽取、分块与 SQLite 导入引擎
 │   ├── pdf_processor.py          # pypdf / pdfplumber 双轨 PDF 抽取
 │   ├── database.py               # SQLite 表结构与 FTS5 全文索引管理
@@ -88,8 +102,9 @@ flowchart TD
 └── README.md                     # 项目说明（本文件）
 ```
 
-> **注意（关于原始数据与产物目录）**：
-> - 原始 PDF 目录（`2025年/`、`2026年/`）与衍生产物（`output/`、`rag_data/`、`整理后/`）体积庞大且属本地专有数据，已被 `.gitignore` 排除，不提交至 Git。
+> **注意（关于数据与版本控制）**：
+> - 核心展示层（`output/report_browser/index.html`）与投研分析产物（`output/views/`）已纳入 Git 仓库，开箱即用。
+> - 原始 PDF 目录（`2025年/`、`2026年/`，约 54GB）、本地 SQLite 数据库（`rag_data/`）以及过程临时文件由 `.gitignore` 严格排除，确保代码库精炼干净。
 
 ---
 
@@ -105,7 +120,9 @@ flowchart TD
 ```bash
 /opt/anaconda3/bin/python3 launch_report_browser.py
 ```
-终端将输出访问链接，并在浏览器中自动打开：`http://127.0.0.1:8765`。
+终端将输出访问链接，并在浏览器中自动打开：
+- 🌐 **研报智能总览与检索**：`http://127.0.0.1:8765/`
+- 🔥 **热点公司多空分歧与观点演变专报门户**：`http://127.0.0.1:8765/divergence`
 
 ### 3. 一键协同启动生态（研报浏览器 + 英语精读工坊）
 ```bash

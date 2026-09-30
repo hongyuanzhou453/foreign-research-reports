@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泡泡玛特（9992.HK）外资研报多空分歧与观点演变深度专报</title>
+    <style>
+        
+    :root {
+        --bg-body: #f8fafc;
+        --bg-card: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --primary-blue: #2563eb;
+        --bull-green: #10b981;
+        --bull-green-bg: #ecfdf5;
+        --bear-red: #ef4444;
+        --bear-red-bg: #fef2f2;
+        --neutral-amber: #f59e0b;
+        --neutral-amber-bg: #fffbeb;
+        --header-navy: #0f172a;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-body);
+        color: var(--text-primary);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 32px 24px 80px 24px;
+    }
+
+    /* 顶部导航与总标题 */
+    .top-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 48px 32px;
+        border-radius: 16px;
+        margin-bottom: 32px;
+        box-shadow: var(--shadow-md);
+    }
+    .top-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+    .top-header .subtitle {
+        font-size: 16px;
+        color: #94a3b8;
+        max-width: 900px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+    .header-meta-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .meta-chip {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 6px 14px;
+        border-radius: 9999px;
+        font-size: 13px;
+        color: #cbd5e1;
+    }
+
+    /* 布局框架 */
+    .portal-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    /* 侧边导航栏 */
+    .sidebar {
+        background: var(--bg-card);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        position: sticky;
+        top: 24px;
+        box-shadow: var(--shadow-sm);
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+    }
+    .sidebar-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .company-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .nav-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 12px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+        background-color: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+    .nav-btn.active {
+        background-color: #eff6ff;
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 1px #3b82f6;
+    }
+    .nav-btn-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav-comp-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    .nav-btn.active .nav-comp-name {
+        color: var(--primary-blue);
+    }
+    .nav-ticker {
+        font-size: 11px;
+        font-family: monospace;
+        color: var(--text-muted);
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .nav-btn-sub {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .nav-consensus {
+        font-weight: 500;
+    }
+
+    /* 主视区内容卡片 */
+    .main-content {
+        min-width: 0;
+    }
+    .company-dossier {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* 标的头部卡片 */
+    .dossier-header-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .header-main-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .badge-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        align-items: center;
+    }
+    .archetype-badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .consensus-badge {
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .ticker-badge {
+        font-size: 12px;
+        font-family: monospace;
+        background: #e2e8f0;
+        color: #475569;
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+    .company-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+    }
+    .en-title {
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+    .industry-text {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+    .stats-summary-box {
+        display: flex;
+        gap: 16px;
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        padding: 12px 20px;
+        border-radius: 10px;
+    }
+    .stat-cell {
+        text-align: center;
+    }
+    .stat-num {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    .stat-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    /* 评级条 */
+    .rating-bar-wrapper {
+        margin-bottom: 20px;
+    }
+    .rating-bar-label {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+    }
+    .rating-progress-bar {
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 9999px;
+        overflow: hidden;
+        display: flex;
+    }
+    .bar-segment.buy { background: var(--bull-green); }
+    .bar-segment.neutral { background: var(--neutral-amber); }
+    .bar-segment.sell { background: var(--bear-red); }
+
+    .highlight-callout {
+        background: #eff6ff;
+        border-left: 4px solid var(--primary-blue);
+        padding: 14px 18px;
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+        color: #1e3a8a;
+        line-height: 1.6;
+    }
+
+    /* 通用卡片 */
+    .section-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .section-heading {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+
+    /* 多空交锋栅格 */
+    .debate-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    @media (max-width: 900px) {
+        .debate-grid { grid-template-columns: 1fr; }
+        .portal-layout { grid-template-columns: 1fr; }
+    }
+    .debate-column {
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .debate-column.bull {
+        background: var(--bull-green-bg);
+        border: 1px solid #a7f3d0;
+    }
+    .debate-column.bear {
+        background: var(--bear-red-bg);
+        border: 1px solid #fecaca;
+    }
+    .debate-col-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .camp-icon { font-size: 24px; }
+    .debate-column.bull h4 { color: #065f46; font-size: 16px; font-weight: 700; }
+    .debate-column.bear h4 { color: #991b1b; font-size: 16px; font-weight: 700; }
+    .camp-sub { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+    .camp-badge-row { display: flex; gap: 8px; }
+    .rating-tag {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 4px;
+    }
+    .rating-tag.buy { background: #059669; color: #ffffff; }
+    .rating-tag.sell { background: #dc2626; color: #ffffff; }
+    .camp-body {
+        font-size: 14px;
+        color: #1e293b;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .valuation-block {
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    /* 表格样式 */
+    .data-table-container {
+        margin-bottom: 24px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .table-header-block {
+        background: #f1f5f9;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .table-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+    .table-source {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .table-responsive {
+        overflow-x: auto;
+        width: 100%;
+    }
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+    }
+    .report-table th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+    }
+    .report-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b;
+    }
+    .report-table tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+    .report-table tr:hover {
+        background-color: #f1f5f9;
+    }
+    .num-cell {
+        font-variant-numeric: tabular-nums;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .positive {
+        color: #059669;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+    .negative {
+        color: #dc2626;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* 深度解析分析块 */
+    .analysis-card {
+        background: #faf5ff;
+        border-color: #e9d5ff;
+    }
+    .analysis-card .section-heading {
+        color: #6b21a8;
+    }
+    .analysis-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+    @media (max-width: 1024px) {
+        .analysis-grid { grid-template-columns: 1fr; }
+    }
+    .analysis-box {
+        background: #ffffff;
+        border: 1px solid #f3e8ff;
+        border-radius: 8px;
+        padding: 16px;
+    }
+    .analysis-box h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #7e22ce;
+        margin-bottom: 8px;
+    }
+    .analysis-box p {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.6;
+    }
+
+    /* 时间线 */
+    .timeline-container {
+        position: relative;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: #e2e8f0;
+    }
+    .timeline-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .timeline-dot {
+        position: absolute;
+        left: -20px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--primary-blue);
+        border: 3px solid #ffffff;
+        box-shadow: 0 0 0 1px #93c5fd;
+    }
+    .timeline-content {
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px 16px;
+        width: 100%;
+    }
+    .timeline-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+    .timeline-date {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e293b;
+        background: #e2e8f0;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .timeline-broker {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary-blue);
+    }
+    .timeline-action {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #fef3c7;
+        color: #92400e;
+    }
+    .timeline-detail {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.5;
+    }
+
+    /* 单体研报专页导航条 */
+    .standalone-nav {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary-blue);
+        text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .print-btn {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #334155;
+    }
+    .print-btn:hover { background: #e2e8f0; }
+
+    /* 响应式调整 */
+    @media print {
+        .sidebar, .standalone-nav { display: none !important; }
+        .portal-layout { grid-template-columns: 1fr !important; }
+        .container { max-width: 100% !important; padding: 0 !important; }
+    }
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+    <div class="company-dossier" id="popmart">
+        
+    <div class="standalone-nav">
+        <a href="../hot_companies_divergence_report.html" class="back-link">← 返回热点公司多空分歧与观点演变总览看板</a>
+        <button onclick="window.print()" class="print-btn">🖨️ 导出 / 打印本专报</button>
+    </div>
+    
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #ef444415; color: #ef4444; border: 1px solid #ef444440;">认知对立型（严重分歧）</span>
+                        <span class="consensus-badge">观点激烈分歧</span>
+                        <span class="ticker-badge">9992.HK</span>
+                    </div>
+                    <h2 class="company-title">泡泡玛特 <span class="en-title">(Pop Mart)</span></h2>
+                    <p class="industry-text">消费复苏与新消费标杆品牌 · 潮流玩具/IP出海</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">47</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">9</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">14 / 6 / 8</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 14</strong> (50.0%) · <strong>中性 6</strong> (21.4%) · <strong>卖出 8</strong> (28.6%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 50.0%;"></div>
+                    <div class="bar-segment neutral" style="width: 21.428571428571427%;"></div>
+                    <div class="bar-segment sell" style="width: 28.57142857142857%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>全库多空分歧最大标的！海外门店爆发能否对冲国内消费降级与高基数？
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">花旗、摩根士丹利</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">买入 / 增持 (Top Pick)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>视其为中国消费领域极稀缺的【全球化高成长股】。自主IP（Labubu/Crybaby/Molly）海外爆发力极强，东南亚、欧美单店坪效与海外毛利率（>65%）显著高于国内，海外开店进入指数级扩张红利期。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予高成长估值溢价，远期 PEG > 1.2
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">摩根大通、伯恩斯坦、高盛、美银</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">减持 / 中性 (2026年下调)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>国内潮玩消费降级严重，客单价下行；海外开店重资产与海外仓配费用激增，SG&A 暴增 36%；叠加海外汇兑损失，2026 年经调整净利润面临同比 19% 负增长，前期暴涨已严重透支预期。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>下调目标价 20-30%，下调评级至减持/中性
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 美银证券（BofA）泡泡玛特关键财务预测与修订表（2024A-2028E）</h4>
+            <span class="table-source">数据来源: 美银《泡泡玛特（9992.HK）：2026年是调整与转型之年；重申“中性”评级》2026-08-21</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>指标项 (Rmb mn)</th><th>2024A</th><th>2025A</th><th>2026E (新)</th><th>2026E (旧)</th><th>变动幅度</th><th>2027E</th><th>2028E</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">营业收入 (Sales)</td><td class="num-cell">13,038</td><td class="num-cell">37,120</td><td class="num-cell">38,902</td><td class="num-cell">42,423</td><td class="negative">-8.3%</td><td class="num-cell">44,631</td><td class="num-cell">50,130</td></tr><tr><td class="">毛利润 (Gross Profit)</td><td class="num-cell">8,708</td><td class="num-cell">26,765</td><td class="num-cell">26,138</td><td class="num-cell">28,848</td><td class="negative">-9.4%</td><td class="num-cell">30,199</td><td class="num-cell">34,185</td></tr><tr><td class="">毛利率 (Gross Margin)</td><td class="num-cell">66.8%</td><td class="num-cell">72.1%</td><td class="num-cell">67.2%</td><td class="num-cell">68.0%</td><td class="num-cell">-80 bps</td><td class="num-cell">67.7%</td><td class="num-cell">68.2%</td></tr><tr><td class="">销售与管理费用 (SG&A)</td><td class="num-cell">(4,598)</td><td class="num-cell">(9,853)</td><td class="num-cell">(13,421)</td><td class="num-cell">(11,957)</td><td class="positive">+12.2%</td><td class="num-cell">(14,951)</td><td class="num-cell">(16,292)</td></tr><tr><td class="">营业利润 (Operating Profit)</td><td class="num-cell">4,154</td><td class="num-cell">16,890</td><td class="num-cell">13,848</td><td class="num-cell">16,891</td><td class="negative">-18.0%</td><td class="num-cell">16,259</td><td class="num-cell">18,963</td></tr><tr><td class="">经调整净利润 (Adjusted Net Income)</td><td class="num-cell">3,362</td><td class="num-cell">13,155</td><td class="num-cell">10,654</td><td class="num-cell">13,150</td><td class="negative">-19.0%</td><td class="num-cell">12,469</td><td class="num-cell">14,513</td></tr><tr><td class="">摊薄每股收益 (EPS, CNY)</td><td class="num-cell">2.52</td><td class="num-cell">9.87</td><td class="num-cell">7.99</td><td class="num-cell">9.86</td><td class="negative">-19.0%</td><td class="num-cell">9.35</td><td class="num-cell">10.89</td></tr><tr><td class="">EPS 同比增速 (YoY)</td><td class="positive">+190.2%</td><td class="positive">+291.0%</td><td class="negative">-19.0%</td><td class="negative">-0.1%</td><td class="num-cell">-18.9 pct</td><td class="positive">+17.0%</td><td class="positive">+16.4%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 泡泡玛特国内外单店模型与渠道拆分测算（2025A vs 2026E）</h4>
+            <span class="table-source">数据来源: 综合高盛、大摩与伯恩斯坦研报数据测算</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>渠道/地区分部</th><th>2025 门店数</th><th>2026E 门店数</th><th>单店月均坪效 (元/㎡)</th><th>客单价 (元)</th><th>毛利率区间</th><th>经营利润率 (OPM)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">中国大陆线下零售店</td><td class="num-cell">400</td><td class="num-cell">430</td><td class="negative">12,500 (-14% YoY)</td><td class="negative">158 (-8%)</td><td class="num-cell">63%~65%</td><td class="num-cell">24%~26%</td></tr><tr><td class="">东南亚门店 (泰国/印尼/新马)</td><td class="num-cell">55</td><td class="positive">110 (+100%)</td><td class="positive">28,000 (+15%)</td><td class="positive">240 (+12%)</td><td class="num-cell">68%~72%</td><td class="num-cell">31%~35%</td></tr><tr><td class="">日韩与东亚成熟区</td><td class="num-cell">42</td><td class="positive">75 (+78%)</td><td class="positive">19,500 (+3%)</td><td class="positive">210 (+5%)</td><td class="num-cell">66%~69%</td><td class="num-cell">26%~28%</td></tr><tr><td class="">欧美市场 (美/英/法/澳)</td><td class="num-cell">28</td><td class="positive">85 (+203%)</td><td class="negative">22,000 (-5%)</td><td class="positive">295 (+18%)</td><td class="num-cell">65%~68%</td><td class="num-cell">18%~22% (受本地高履约拖累)</td></tr><tr><td class="">机器人商店 (Roboshop)</td><td class="num-cell">2,400</td><td class="num-cell">2,650</td><td class="negative">4,200 (-10%)</td><td class="negative">89 (-5%)</td><td class="num-cell">60%~62%</td><td class="num-cell">35%~38%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>美银与小摩的核心隐含假设：2026年海外门店扩张虽维持高增长，但由于海外供应链重资产投入、欧美直营商场租金高企及本地运营团队扩容，SG&A 占收入比重将从 2025 年的 26.5% 跃升至 34.5%（抬升 800 个基点）。同时国内同店销售增长率（SSSG）下修至 -8%~-12%。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>买方此前一直按【高营收增长+高经营杠杆】双击定价，给予 25-30 倍 PE；美银与小摩的数据直接打破了经营杠杆神话，揭示出'出海前期是重资产吞噬利润期'，2026E 营业利润将同比下滑 18%，形成巨大预期差。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年 10-12 月欧美假日季（黑五、圣诞）海外单店销售与库存去化速度；2. 2026H2 财报中汇兑损失是否转正及海外 SG&A 费用率拐点。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-11</span>
+                    <span class="timeline-broker">花旗/大摩</span>
+                    <span class="timeline-action">首选推荐 (Top Pick)</span>
+                </div>
+                <div class="timeline-detail">大摩发布30页深度《从爆发到持续增长》，花旗列为中国消费首选，力推海外开店与泰国印尼热销。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-03</span>
+                    <span class="timeline-broker">大摩/瑞银</span>
+                    <span class="timeline-action">波动预警</span>
+                </div>
+                <div class="timeline-detail">大摩发布《为股价波动做好准备》，瑞银提示2025下半年业绩未达买方最高预期，2026指引趋于审慎。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-05</span>
+                    <span class="timeline-broker">伯恩斯坦</span>
+                    <span class="timeline-action">维持减持</span>
+                </div>
+                <div class="timeline-detail">高频跟踪20+领先指标，提示海外盲盒供应链成本与开店重资产费用过高，基本面拐点未现。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">美银/小摩/瑞银</span>
+                    <span class="timeline-action">密集下调评级与预测</span>
+                </div>
+                <div class="timeline-detail">美银重申中性，指出2026是调整转型之年；小摩将评级直接降至减持，瑞银下调全年前瞻。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+    </div>
+</body>
+</html>

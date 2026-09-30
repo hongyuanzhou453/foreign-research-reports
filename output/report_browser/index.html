@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>外资研报智能浏览器 · Global Research Explorer</title>
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-surface: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #273549;
+      --border-subtle: #334155;
+      --border-focus: #3b82f6;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(30, 41, 59, 0.6);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .nav-tab {
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: none;
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+    .nav-tab.active {
+      color: white;
+      background: var(--accent-blue);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stat-pill {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Search & Global Filter Bar */
+    .search-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+    .search-input-wrapper {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 16px 10px 38px;
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input:focus { border-color: var(--border-focus); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .filter-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-reset:hover { background: var(--bg-card); color: var(--text-primary); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-buy { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-neutral { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-sell { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .badge-upgrade { background: rgba(6, 182, 212, 0.18); color: #38bdf8; border: 1px solid rgba(6, 182, 212, 0.3); }
+    .badge-downgrade { background: rgba(244, 63, 94, 0.25); color: #f87171; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge-init { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+    .badge-sector { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+    .badge-broker { background: rgba(255, 255, 255, 0.08); color: #cbd5e1; border: 1px solid var(--border-subtle); }
+    .badge-consensus-strong { background: rgba(16, 185, 129, 0.25); color: #10b981; font-weight: 700; }
+    .badge-consensus-div { background: rgba(245, 158, 11, 0.25); color: #f59e0b; font-weight: 700; }
+    .badge-consensus-bear { background: rgba(244, 63, 94, 0.25); color: #f43f5e; font-weight: 700; }
+
+    /* Grid & Cards (Overview & Sectors) */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card);
+      transform: translateY(-2px);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .card-count {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Companies Table View */
+    .table-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    table.data-table th {
+      background: rgba(30, 41, 59, 0.7);
+      padding: 12px 16px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      color: var(--text-primary);
+    }
+    table.data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+    }
+
+    /* Ratio bar */
+    .ratio-bar-wrapper {
+      display: flex;
+      height: 8px;
+      width: 120px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      margin-top: 4px;
+    }
+    .ratio-bar-buy { background: #10b981; }
+    .ratio-bar-neutral { background: #f59e0b; }
+    .ratio-bar-sell { background: #f43f5e; }
+
+    /* Stance Subtabs */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+    .subtab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .subtab-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+    .subtab-btn.active {
+      background: var(--accent-blue);
+      color: white;
+      border-color: var(--accent-blue);
+    }
+    .subtab-btn.active.subtab-danger { background: var(--accent-rose); border-color: var(--accent-rose); }
+    .subtab-btn.active.subtab-success { background: var(--accent-emerald); border-color: var(--accent-emerald); }
+
+    /* Report List Row Card */
+    .report-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .report-card:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card);
+      transform: translateX(3px);
+    }
+    .report-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .report-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .report-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Detail Drawer Modal */
+    .drawer-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 680px;
+      max-width: 95vw;
+      height: 100vh;
+      background: #0d1322;
+      border-left: 1px solid var(--border-subtle);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+    .drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-surface);
+    }
+    .drawer-close {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.15s;
+    }
+    .drawer-close:hover { color: white; background: var(--accent-rose); }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Section Boxes inside Drawer */
+    .box-core-thesis {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .box-key-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    .box-key-item span:first-child { color: var(--text-muted); margin-right: 6px; }
+    .box-key-item span:last-child { color: var(--text-primary); font-weight: 600; }
+
+    .box-section {
+      margin-bottom: 24px;
+    }
+    .box-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .box-risk {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      border-left: 4px solid var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      color: #fca5a5;
+    }
+
+    .btn-open-pdf {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+      transition: all 0.15s;
+    }
+    .btn-open-pdf:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      transform: translateY(-1px);
+    }
+
+    .btn-study-train {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+      transition: all 0.15s;
+    }
+    .btn-study-train:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+      transform: translateY(-1px);
+    }
+    .btn-study-studio {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: white;
+      border: none;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+      transition: all 0.15s;
+    }
+    .btn-study-studio:hover {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      transform: translateY(-1px);
+    }
+    .btn-study-preview {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-study-preview:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--text-primary);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .page-btn-group { display: flex; gap: 6px; }
+    .page-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Loading Spinner */
+    .loading-state {
+      text-align: center;
+      padding: 48px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="brand">
+      <span>🌐 外资研报智能浏览器</span>
+      <span class="brand-badge">PRO V2.0</span>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchView('overview')">🌟 全景总览</button>
+      <button class="nav-tab" onclick="switchView('sectors')">📊 板块与赛道</button>
+      <button class="nav-tab" onclick="switchView('companies')">🏢 公司与共识</button>
+      <button class="nav-tab" onclick="switchView('stances')">🎯 观点与立场</button>
+      <button class="nav-tab" onclick="switchView('workspace')">📑 研报工作台</button>
+      <button class="nav-tab" style="color: #60a5fa; font-weight: 600;" onclick="quickFilterStudy()">🎓 英语精读推荐</button>
+      <a href="/views/hot_companies_divergence_report.html" target="_blank" class="nav-tab" style="color: #f43f5e; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 600;">🔥 热点多空专报 ↗</a>
+    </div>
+
+    <div class="header-actions">
+      <span class="stat-pill" id="headerStatPill">载入中...</span>
+      <a href="http://127.0.0.1:4870" target="_blank" class="stat-pill" style="text-decoration: none; color: #a7f3d0; border-color: rgba(16, 185, 129, 0.4); background: rgba(6, 78, 59, 0.4); display: inline-flex; align-items: center; gap: 6px;" title="打开本地 Reading Card Studio 英语精读工坊 (端口 4870)">
+        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+        <span>🎯 精读工坊 (4870) ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+
+    <!-- Global Search Toolbar -->
+    <div class="search-toolbar">
+      <div class="search-input-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearchInput" class="search-input" placeholder="搜索研报标题、公司名、股票代码 (如 NVDA, 腾讯, 储能, 降息)...">
+      </div>
+
+      <select id="filterYear" class="filter-select">
+        <option value="all">全部年份</option>
+        <option value="2026">2026 年</option>
+        <option value="2025">2025 年</option>
+      </select>
+
+      <select id="filterSector" class="filter-select">
+        <option value="all">全行业板块</option>
+      </select>
+
+      <select id="filterReportType" class="filter-select">
+        <option value="all">全研究类型</option>
+      </select>
+
+      <select id="filterMarket" class="filter-select">
+        <option value="all">全市场/地域</option>
+      </select>
+
+      <select id="filterTheme" class="filter-select">
+        <option value="all">全投资主题</option>
+      </select>
+
+      <select id="filterRating" class="filter-select">
+        <option value="all">全评级</option>
+        <option value="买入">买入 / 增持</option>
+        <option value="中性">中性 / 持有</option>
+        <option value="卖出">卖出 / 减持</option>
+      </select>
+
+      <select id="filterBroker" class="filter-select">
+        <option value="all">全券商</option>
+      </select>
+
+      <select id="filterSummary" class="filter-select">
+        <option value="all">全库速览 (34,229篇 · 100%全覆盖)</option>
+        <option value="t5_only">✨ 仅看大模型精读 (25,753篇)</option>
+        <option value="synthesized">⚡ 仅看增量速览 (8,476篇)</option>
+      </select>
+
+      <button class="btn-reset" onclick="resetFilters()">重置筛选</button>
+    </div>
+
+    <!-- VIEW 1: Overview Dashboard -->
+    <section id="view-overview" class="view-section active">
+      <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 1.3rem; margin-bottom: 8px;">外资研报库多维投研全景</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">收录高盛、摩根士丹利、瑞银、小摩等全套外资投行研报，结合大模型短摘要与实体解析，支持三重视角即时穿透浏览。</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px;">
+        <div class="card" style="cursor: default;">
+          <div class="card-count">全库研报收录</div>
+          <div class="card-title" style="font-size: 1.8rem; margin-top: 6px;" id="statTotalReports">-</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">覆盖 2025 - 2026 全量报告</div>
+        </div>
+        <div class="card" style="cursor: default;">
+          <div class="card-count">归一化覆盖标的</div>
+          <div class="card-title" style="font-size: 1.8rem; margin-top: 6px; color: #a855f7;" id="statTotalCompanies">-</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">涵盖 A/港/美/欧/日 核心上市公司</div>
+        </div>
+        <div class="card" style="cursor: default;">
+          <div class="card-count">全库结构化速览覆盖</div>
+          <div class="card-title" style="font-size: 1.8rem; margin-top: 6px; color: #10b981;" id="statTotalSummaries">28,565 篇 (100%)</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">25,752 篇深度精读 + 2,813 篇增量速览</div>
+        </div>
+        <div class="card" style="cursor: default;">
+          <div class="card-count">外资机构多空观点库</div>
+          <div class="card-title" style="font-size: 1.8rem; margin-top: 6px; color: #3b82f6;" id="statTotalStances">-</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">买入 10k+ 篇 | 谨慎看空 568 篇</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.1rem; margin-bottom: 16px;">🏛️ 核心板块快速入口</h3>
+      <div class="grid-cards" id="overviewSectorCards">
+        <div class="loading-state">载入板块数据中...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Sectors Explorer -->
+    <section id="view-sectors" class="view-section">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size: 1.3rem; margin-bottom: 6px;">📊 产业板块与赛道分类</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">13 大核心一级板块与百余个细分行业赛道。点击任一子板块直接检索相关研报。</p>
+      </div>
+
+      <div class="grid-cards" id="sectorsFullGrid">
+        <div class="loading-state">载入板块与赛道数据中...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Companies Explorer -->
+    <section id="view-companies" class="view-section">
+      <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <h2 style="font-size: 1.3rem; margin-bottom: 6px;">🏢 上市公司与券商观点共识矩阵</h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">归一化聚合 5,700+ 家上市公司，查看外资主流大行评级占比、多空分歧与最新观点报告。</p>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);" id="companiesCountLabel"></div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>公司名称</th>
+              <th>股票代码</th>
+              <th>一级板块</th>
+              <th>覆盖研报</th>
+              <th>覆盖券商</th>
+              <th>观点共识</th>
+              <th>评级分布 (买/中/卖)</th>
+              <th>最新报告</th>
+            </tr>
+          </thead>
+          <tbody id="companiesTableBody">
+            <tr><td colspan="8" class="loading-state">正在聚合公司与共识数据...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Stances & Opinions -->
+    <section id="view-stances" class="view-section">
+      <div style="margin-bottom: 20px;">
+        <h2 style="font-size: 1.3rem; margin-bottom: 6px;">🎯 观点与立场视角 (Alpha 与风险挖掘)</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">外资大行很少直接给予“卖出”评级，下调与看空研报具备高预警价值；评级上调与首次覆盖则是核心推荐信号。</p>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn subtab-danger active" onclick="switchStanceSubtab('bearish')">⚠️ 谨慎看空与评级下调 (568篇)</button>
+        <button class="subtab-btn subtab-success" onclick="switchStanceSubtab('upgrades')">🚀 评级上调与首推池 (597篇)</button>
+        <button class="subtab-btn" onclick="switchStanceSubtab('initiations')">🔍 首次覆盖标的池 (132篇)</button>
+        <button class="subtab-btn" onclick="switchStanceSubtab('divergence')">⚔️ 机构观点激烈分歧标的</button>
+        <button class="subtab-btn" onclick="switchStanceSubtab('macro')">🌐 宏观与资产配置策略</button>
+      </div>
+
+      <div id="stanceContentContainer">
+        <div class="loading-state">正在载入观点分类数据...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: All Reports Workspace -->
+    <section id="view-workspace" class="view-section">
+      <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h2 style="font-size: 1.2rem;">📑 研报列表与检索工作台</h2>
+          <span style="font-size: 0.85rem; color: var(--text-muted);" id="workspaceResultCount">共 0 篇研报</span>
+        </div>
+        <div>
+          <button class="btn-reset" id="feedModeBtn" onclick="toggleFeedMode()" style="margin-right: 8px;">📖 展开卡片核心速览</button>
+          <button class="btn-reset" onclick="exportCurrentCSV()">📥 导出当前筛选 CSV</button>
+        </div>
+      </div>
+
+      <div id="workspaceReportsList">
+        <div class="loading-state">载入研报列表中...</div>
+      </div>
+
+      <div class="pagination">
+        <span id="pageInfo">第 1 / 1 页</span>
+        <div class="page-btn-group">
+          <button class="page-btn" id="prevPageBtn" onclick="changePage(-1)">上一页</button>
+          <button class="page-btn" id="nextPageBtn" onclick="changePage(1)">下一页</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-out Reading Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <div class="drawer" id="reportDrawer">
+    <div class="drawer-header">
+      <div style="min-width: 0; flex: 1;">
+        <div style="display: flex; gap: 8px; margin-bottom: 8px;" id="drawerBadges"></div>
+        <h3 id="drawerTitle" style="font-size: 1.1rem; line-height: 1.4; color: var(--text-primary);">-</h3>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <div class="loading-state">载入摘要详情中...</div>
+    </div>
+  </div>
+
+  <script>
+    // State management
+    let state = {
+      currentView: 'overview',
+      currentStanceTab: 'bearish',
+      page: 1,
+      pageSize: 30,
+      totalPages: 1,
+      searchQuery: '',
+      filterYear: 'all',
+      filterSector: 'all',
+      filterReportType: 'all',
+      filterMarket: 'all',
+      filterTheme: 'all',
+      filterRating: 'all',
+      filterBroker: 'all',
+      filterSummary: 'all',
+      currentSubIndustry: '',
+      currentCompany: '',
+      sectorsData: null,
+      companiesData: null,
+      stancesData: null,
+      feedMode: false,
+    };
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+      initEventListeners();
+      await loadMetadataFilters();
+      await loadOverview();
+    });
+
+    function initEventListeners() {
+      const searchInput = document.getElementById('globalSearchInput');
+      let debounceTimer = null;
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          state.searchQuery = e.target.value.trim();
+          state.page = 1;
+          if (state.currentView !== 'workspace') {
+            switchView('workspace');
+          } else {
+            loadWorkspaceReports();
+          }
+        }, 250);
+      });
+
+      document.getElementById('filterYear').addEventListener('change', (e) => {
+        state.filterYear = e.target.value;
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+      document.getElementById('filterSector').addEventListener('change', (e) => {
+        state.filterSector = e.target.value;
+        state.currentSubIndustry = '';
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+      document.getElementById('filterReportType').addEventListener('change', (e) => {
+        state.filterReportType = e.target.value;
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+      document.getElementById('filterMarket').addEventListener('change', (e) => {
+        state.filterMarket = e.target.value;
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+      document.getElementById('filterTheme').addEventListener('change', (e) => {
+        state.filterTheme = e.target.value;
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+      document.getElementById('filterRating').addEventListener('change', (e) => {
+        state.filterRating = e.target.value;
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+      document.getElementById('filterBroker').addEventListener('change', (e) => {
+        state.filterBroker = e.target.value;
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+      document.getElementById('filterSummary').addEventListener('change', (e) => {
+        state.filterSummary = e.target.value;
+        state.page = 1;
+        loadWorkspaceReports();
+      });
+
+      // 支持 Esc 键关闭详情抽屉
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+
+      const tabIdx = ['overview', 'sectors', 'companies', 'stances', 'workspace'].indexOf(viewName);
+      if (tabIdx >= 0) {
+        document.querySelectorAll('.nav-tab')[tabIdx].classList.add('active');
+      }
+      document.getElementById(`view-${viewName}`).classList.add('active');
+
+      if (viewName === 'sectors' && !state.sectorsData) loadSectorsView();
+      if (viewName === 'companies' && !state.companiesData) loadCompaniesView();
+      if (viewName === 'stances' && !state.stancesData) loadStancesView();
+      if (viewName === 'workspace') loadWorkspaceReports();
+    }
+
+    async function loadMetadataFilters() {
+      try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+        document.getElementById('headerStatPill').innerText = `${data.total_reports?.toLocaleString() || '34,229'} 篇研报 · ${data.total_companies?.toLocaleString() || '6,276'} 标的 · 100% 结构化速览`;
+        document.getElementById('statTotalReports').innerText = `${data.total_reports?.toLocaleString() || '34,229'} 篇`;
+        document.getElementById('statTotalCompanies').innerText = `${data.total_companies?.toLocaleString() || '6,276'} 家`;
+        const sumEl = document.getElementById('statTotalSummaries');
+        if (sumEl) sumEl.innerText = `${data.total_reports?.toLocaleString() || '34,229'} 篇 (100%)`;
+        document.getElementById('statTotalStances').innerText = `${data.total_rated?.toLocaleString() || '15,545'} 篇`;
+
+        // Fill Sector dropdown
+        const sectorSelect = document.getElementById('filterSector');
+        if (data.sectors) {
+          data.sectors.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.name;
+            opt.innerText = `${s.name} (${s.count})`;
+            sectorSelect.appendChild(opt);
+          });
+        }
+
+        // Fill Broker dropdown
+        const brokerSelect = document.getElementById('filterBroker');
+        if (data.top_brokers) {
+          data.top_brokers.forEach(b => {
+            const opt = document.createElement('option');
+            opt.value = b.name;
+            opt.innerText = `${b.name} (${b.count})`;
+            brokerSelect.appendChild(opt);
+          });
+        }
+
+        // Fill Report Type dropdown
+        const rtypeSelect = document.getElementById('filterReportType');
+        if (data.report_types) {
+          data.report_types.forEach(rt => {
+            const opt = document.createElement('option');
+            opt.value = rt.name;
+            opt.innerText = `${rt.name} (${rt.count})`;
+            rtypeSelect.appendChild(opt);
+          });
+        }
+
+        // Fill Market dropdown
+        const marketSelect = document.getElementById('filterMarket');
+        if (data.markets) {
+          data.markets.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m.name;
+            opt.innerText = `${m.name} (${m.count})`;
+            marketSelect.appendChild(opt);
+          });
+        }
+
+        // Fill Theme dropdown
+        const themeSelect = document.getElementById('filterTheme');
+        if (data.themes) {
+          data.themes.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t.name;
+            opt.innerText = `${t.name} (${t.count})`;
+            themeSelect.appendChild(opt);
+          });
+        }
+      } catch (err) {
+        console.warn('Using offline mock stats:', err);
+      }
+    }
+
+    async function loadOverview() {
+      try {
+        const res = await fetch('/api/sectors');
+        const data = await res.json();
+        state.sectorsData = data;
+        renderOverviewCards(data);
+      } catch (err) {
+        console.warn('Overview fetch error:', err);
+      }
+    }
+
+    function renderOverviewCards(sectors) {
+      const container = document.getElementById('overviewSectorCards');
+      container.innerHTML = '';
+      if (!sectors || sectors.length === 0) {
+        container.innerHTML = '<div class="loading-state">暂无板块数据</div>';
+        return;
+      }
+
+      sectors.slice(0, 9).forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.onclick = () => {
+          state.filterSector = s.name;
+          document.getElementById('filterSector').value = s.name;
+          switchView('workspace');
+        };
+
+        const subList = (s.sub_categories || []).slice(0, 4).map(sc => `<span class="badge badge-broker">${sc.name} (${sc.count})</span>`).join('');
+
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="card-title">${s.name}</span>
+            <span class="badge badge-sector">${s.count} 篇</span>
+          </div>
+          <div class="card-sub">包含 ${s.sub_categories ? s.sub_categories.length : 0} 个细分二级行业</div>
+          <div class="card-tags">${subList}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function loadSectorsView() {
+      try {
+        const res = await fetch('/api/sectors');
+        const data = await res.json();
+        state.sectorsData = data;
+        const container = document.getElementById('sectorsFullGrid');
+        container.innerHTML = '';
+
+        data.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          const subTags = (s.sub_categories || []).map(sc => `
+            <span class="badge badge-broker" style="cursor: pointer;" onclick="event.stopPropagation(); filterBySubSector('${s.name}', '${sc.name}')">
+              ${sc.name} (${sc.count})
+            </span>
+          `).join('');
+
+          card.innerHTML = `
+            <div class="card-header">
+              <span class="card-title">${s.name}</span>
+              <span class="badge badge-sector" style="font-size: 0.8rem;">${s.count} 篇</span>
+            </div>
+            <div class="card-sub">重点覆盖细分赛道（点击标签直达）：</div>
+            <div class="card-tags" style="margin-top: 8px;">${subTags}</div>
+          `;
+          card.onclick = () => {
+            state.filterSector = s.name;
+            document.getElementById('filterSector').value = s.name;
+            switchView('workspace');
+          };
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Sectors fetch error:', err);
+      }
+    }
+
+    function filterBySubSector(sector, sub) {
+      state.filterSector = sector;
+      state.currentSubIndustry = sub;
+      document.getElementById('filterSector').value = sector;
+      switchView('workspace');
+    }
+
+    async function loadCompaniesView() {
+      try {
+        const res = await fetch('/api/companies');
+        const data = await res.json();
+        state.companiesData = data;
+        document.getElementById('companiesCountLabel').innerText = `共聚合展示 ${data.length} 家重点覆盖公司`;
+
+        const tbody = document.getElementById('companiesTableBody');
+        tbody.innerHTML = '';
+
+        data.forEach(c => {
+          const tr = document.createElement('tr');
+          tr.onclick = () => {
+            state.currentCompany = c.company_name;
+            state.searchQuery = c.company_name;
+            document.getElementById('globalSearchInput').value = c.company_name;
+            switchView('workspace');
+          };
+
+          let consensusClass = 'badge-consensus-strong';
+          if (c.consensus === '观点分歧') consensusClass = 'badge-consensus-div';
+          if (c.consensus === '谨慎看空') consensusClass = 'badge-consensus-bear';
+
+          const totalRated = c.bullish_count + c.neutral_count + c.bearish_count || 1;
+          const buyPct = (c.bullish_count / totalRated * 100).toFixed(0);
+          const neutralPct = (c.neutral_count / totalRated * 100).toFixed(0);
+          const sellPct = (c.bearish_count / totalRated * 100).toFixed(0);
+
+          tr.innerHTML = `
+            <td><strong>${c.company_name}</strong></td>
+            <td><code>${c.stock_code || '-'}</code></td>
+            <td><span class="badge badge-sector">${c.industry_l1}</span></td>
+            <td><strong>${c.report_count}</strong> 篇</td>
+            <td>${c.broker_count} 家券商</td>
+            <td><span class="badge ${consensusClass}">${c.consensus}</span></td>
+            <td>
+              <div>${c.bullish_count}买 / ${c.neutral_count}中 / ${c.bearish_count}卖</div>
+              <div class="ratio-bar-wrapper">
+                <div class="ratio-bar-buy" style="width: ${buyPct}%;"></div>
+                <div class="ratio-bar-neutral" style="width: ${neutralPct}%;"></div>
+                <div class="ratio-bar-sell" style="width: ${sellPct}%;"></div>
+              </div>
+            </td>
+            <td style="color: var(--text-muted); font-size: 0.8rem;">${c.latest_date || '-'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error('Companies fetch error:', err);
+      }
+    }
+
+    async function loadStancesView() {
+      try {
+        const res = await fetch('/api/stances');
+        const data = await res.json();
+        state.stancesData = data;
+        renderStanceSubtabContent();
+      } catch (err) {
+        console.error('Stances fetch error:', err);
+      }
+    }
+
+    function switchStanceSubtab(tabKey) {
+      state.currentStanceTab = tabKey;
+      document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+      const activeIdx = ['bearish', 'upgrades', 'initiations', 'divergence', 'macro'].indexOf(tabKey);
+      if (activeIdx >= 0) {
+        document.querySelectorAll('.subtab-btn')[activeIdx].classList.add('active');
+      }
+      renderStanceSubtabContent();
+    }
+
+    function renderStanceSubtabContent() {
+      const container = document.getElementById('stanceContentContainer');
+      if (!state.stancesData) {
+        container.innerHTML = '<div class="loading-state">载入中...</div>';
+        return;
+      }
+
+      const list = state.stancesData[state.currentStanceTab] || [];
+      if (list.length === 0) {
+        container.innerHTML = '<div class="loading-state">本类别暂无条目</div>';
+        return;
+      }
+
+      let html = '<div class="table-container"><table class="data-table"><thead><tr>';
+      html += '<th>券商</th><th>日期</th><th>公司标的</th><th>代码</th><th>评级</th><th>操作</th><th>研报标题</th>';
+      html += '</tr></thead><tbody>';
+
+      list.slice(0, 100).forEach(r => {
+        let ratingBadge = '';
+        if (r.rating === '买入' || r.rating === '增持') ratingBadge = `<span class="badge badge-buy">${r.rating}</span>`;
+        else if (r.rating === '中性') ratingBadge = `<span class="badge badge-neutral">${r.rating}</span>`;
+        else if (r.rating) ratingBadge = `<span class="badge badge-sell">${r.rating}</span>`;
+
+        let actionBadge = '';
+        if (r.rating_action === '上调') actionBadge = `<span class="badge badge-upgrade">上调</span>`;
+        else if (r.rating_action === '下调') actionBadge = `<span class="badge badge-downgrade">下调</span>`;
+        else if (r.rating_action === '首次覆盖') actionBadge = `<span class="badge badge-init">首次覆盖</span>`;
+
+        html += `
+          <tr onclick="openReportDetail('${r.filename.replace(/'/g, "\\'")}')">
+            <td><span class="badge badge-broker">${r.broker}</span></td>
+            <td>${r.date || '-'}</td>
+            <td><strong>${r.company_name || '-'}</strong></td>
+            <td><code>${r.stock_code || '-'}</code></td>
+            <td>${ratingBadge || '-'}</td>
+            <td>${actionBadge || '-'}</td>
+            <td>${r.topic || r.filename}</td>
+          </tr>
+        `;
+      });
+      html += '</tbody></table></div>';
+      container.innerHTML = html;
+    }
+
+    async function loadWorkspaceReports() {
+      const listContainer = document.getElementById('workspaceReportsList');
+      listContainer.innerHTML = '<div class="loading-state">正在检索研报记录...</div>';
+
+      const params = new URLSearchParams({
+        page: state.page,
+        page_size: state.pageSize,
+        q: state.searchQuery,
+        year: state.filterYear,
+        sector: state.filterSector,
+        sub: state.currentSubIndustry,
+        rating: state.filterRating,
+        broker: state.filterBroker,
+        summary: state.filterSummary,
+        report_type: state.filterReportType,
+        market: state.filterMarket,
+        theme: state.filterTheme,
+      });
+
+      try {
+        const res = await fetch(`/api/reports?${params.toString()}`);
+        const data = await res.json();
+        state.totalPages = data.total_pages || 1;
+
+        document.getElementById('workspaceResultCount').innerText = `检索到 ${data.total?.toLocaleString() || 0} 篇符合条件的研报`;
+        document.getElementById('pageInfo').innerText = `第 ${data.page} / ${data.total_pages} 页`;
+        document.getElementById('prevPageBtn').disabled = (data.page <= 1);
+        document.getElementById('nextPageBtn').disabled = (data.page >= data.total_pages);
+
+        if (!data.items || data.items.length === 0) {
+          listContainer.innerHTML = '<div class="loading-state">未发现符合筛选条件的研报</div>';
+          return;
+        }
+
+        listContainer.innerHTML = '';
+        data.items.forEach(r => {
+          const card = document.createElement('div');
+          card.className = 'report-card';
+          card.onclick = () => openReportDetail(r.filename);
+
+          let ratingBadge = '';
+          if (r.rating === '买入' || r.rating === '增持') ratingBadge = `<span class="badge badge-buy">${r.rating}</span>`;
+          else if (r.rating === '中性') ratingBadge = `<span class="badge badge-neutral">${r.rating}</span>`;
+          else if (r.rating) ratingBadge = `<span class="badge badge-sell">${r.rating}</span>`;
+
+          let actionBadge = '';
+          if (r.rating_action === '上调') actionBadge = `<span class="badge badge-upgrade">上调</span>`;
+          else if (r.rating_action === '下调') actionBadge = `<span class="badge badge-downgrade">下调</span>`;
+          else if (r.rating_action === '首次覆盖') actionBadge = `<span class="badge badge-init">首次覆盖</span>`;
+
+          const summaryBadge = r.has_t5_summary
+            ? `<span class="badge badge-buy" style="font-size: 0.72rem;">✨ 大模型精读</span>`
+            : `<span class="badge badge-broker" style="font-size: 0.72rem; color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.1);">⚡ 增量速览</span>`;
+
+          const rtypeBadge = r.report_type
+            ? `<span class="badge badge-broker" style="color: #c084fc; border-color: rgba(192, 132, 252, 0.35); background: rgba(168, 85, 247, 0.1);">${r.report_type}</span>`
+            : '';
+          const marketBadge = r.market_region
+            ? `<span class="badge badge-broker" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); background: rgba(6, 182, 212, 0.1);">${r.market_region}</span>`
+            : '';
+          const themesHtml = (r.themes && r.themes.length && r.themes[0] !== '常规行业与公司基本面')
+            ? r.themes.slice(0, 2).map(t => `<span class="badge badge-broker" style="color: #f472b6; border-color: rgba(244, 114, 182, 0.35); background: rgba(236, 72, 153, 0.1);">🔥 ${t}</span>`).join(' ')
+            : '';
+
+          const compStr = r.company_name ? `<strong>${r.company_name}</strong>` + (r.stock_code ? ` (<code>${r.stock_code}</code>)` : '') : '';
+
+          let feedHtml = '';
+          if (state.feedMode && r.core_thesis) {
+            feedHtml = `
+              <div style="margin-top: 10px; padding: 10px 14px; background: rgba(15, 23, 42, 0.7); border-left: 3px solid #3b82f6; border-radius: 4px 8px 8px 4px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.55;">
+                <span style="color: #60a5fa; font-weight: 600; margin-right: 6px;">💡 核心观点速览:</span>${r.core_thesis}
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="report-main" style="width: 100%;">
+              <div class="report-meta-line">
+                <span class="badge badge-broker">${r.broker}</span>
+                <span>📅 ${r.date || '未知日期'}</span>
+                <span class="badge badge-sector">${r.industry_l1}</span>
+                ${r.industry_l2 ? `<span>${r.industry_l2}</span>` : ''}
+                ${rtypeBadge}
+                ${marketBadge}
+                ${themesHtml}
+                ${compStr}
+                ${ratingBadge}
+                ${actionBadge}
+                ${summaryBadge}
+              </div>
+              <div class="report-title">${r.topic || r.filename}</div>
+              ${feedHtml}
+            </div>
+            <div style="font-size: 1.1rem; color: var(--text-muted); padding-left: 12px; align-self: center;">➔</div>
+          `;
+          listContainer.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Workspace reports fetch error:', err);
+      }
+    }
+
+    function toggleFeedMode() {
+      state.feedMode = !state.feedMode;
+      const btn = document.getElementById('feedModeBtn');
+      if (btn) {
+        btn.innerText = state.feedMode ? '📋 收起卡片核心速览' : '📖 展开卡片核心速览';
+        if (state.feedMode) {
+          btn.style.borderColor = 'var(--primary)';
+          btn.style.color = '#60a5fa';
+          btn.style.background = 'rgba(59, 130, 246, 0.15)';
+        } else {
+          btn.style.borderColor = '';
+          btn.style.color = '';
+          btn.style.background = '';
+        }
+      }
+      loadWorkspaceReports();
+    }
+
+    function changePage(delta) {
+      const newPage = state.page + delta;
+      if (newPage >= 1 && newPage <= state.totalPages) {
+        state.page = newPage;
+        loadWorkspaceReports();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function resetFilters() {
+      state.searchQuery = '';
+      state.filterYear = 'all';
+      state.filterSector = 'all';
+      state.filterReportType = 'all';
+      state.filterMarket = 'all';
+      state.filterTheme = 'all';
+      state.filterRating = 'all';
+      state.filterBroker = 'all';
+      state.filterSummary = 'all';
+      state.currentSubIndustry = '';
+      state.currentCompany = '';
+      state.page = 1;
+
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('filterYear').value = 'all';
+      document.getElementById('filterSector').value = 'all';
+      document.getElementById('filterReportType').value = 'all';
+      document.getElementById('filterMarket').value = 'all';
+      document.getElementById('filterTheme').value = 'all';
+      document.getElementById('filterRating').value = 'all';
+      document.getElementById('filterBroker').value = 'all';
+      document.getElementById('filterSummary').value = 'all';
+
+      loadWorkspaceReports();
+    }
+
+    // Detail Drawer Functions
+    async function openReportDetail(filename) {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      const drawer = document.getElementById('reportDrawer');
+      drawer.classList.add('open');
+
+      const body = document.getElementById('drawerBody');
+      body.innerHTML = '<div class="loading-state">正在调取大模型精读摘要与元数据...</div>';
+
+      try {
+        const res = await fetch(`/api/report-detail?filename=${encodeURIComponent(filename)}`);
+        const data = await res.json();
+
+        document.getElementById('drawerTitle').innerText = data.topic || data.filename;
+
+        const badgesEl = document.getElementById('drawerBadges');
+        const summaryBadge = data.has_t5_summary
+          ? '<span class="badge badge-buy">✨ 大模型深度精读 (T5)</span>'
+          : '<span class="badge badge-broker" style="color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.1);">⚡ 结构化速览 (PDF要点提炼)</span>';
+
+        badgesEl.innerHTML = `
+          <span class="badge badge-broker">${data.broker}</span>
+          <span class="badge badge-sector">${data.industry_l1}</span>
+          ${data.rating ? `<span class="badge badge-buy">${data.rating}</span>` : ''}
+          ${data.rating_action ? `<span class="badge badge-upgrade">${data.rating_action}</span>` : ''}
+          ${summaryBadge}
+        `;
+
+        let summaryHtml = '';
+
+        if (!data.has_t5_summary) {
+          summaryHtml += `
+            <div style="background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; color: #93c5fd; line-height: 1.5;">
+              ⚡ <strong>结构化速览已就绪</strong>：本篇已从原版 PDF 正文深度抽取要点并融合外资大行投资观点生成结构化速览。全库 34,229 篇研报已实现 100% 结构化摘要全覆盖；您亦可随时点击下方按钮唤起本机 PDF 阅读器阅读全文。
+            </div>
+          `;
+        }
+
+        if (data.core_thesis) {
+          summaryHtml += `
+            <div class="box-core-thesis">
+              <div style="font-weight: 700; color: #60a5fa; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                💡 核心投资观点 (Core Thesis)
+              </div>
+              <div style="color: var(--text-primary); font-size: 0.92rem; line-height: 1.6;">${data.core_thesis}</div>
+            </div>
+          `;
+        }
+
+        summaryHtml += `
+          <div class="box-key-info">
+            <div class="box-key-item"><span>目标公司:</span> <span>${data.company_name || '行业/宏观研究'}</span></div>
+            <div class="box-key-item"><span>股票代码:</span> <span>${data.stock_code || '-'}</span></div>
+            <div class="box-key-item"><span>所属板块:</span> <span>${data.industry_l1} - ${data.industry_l2 || '综合'}</span></div>
+            <div class="box-key-item"><span>发布日期:</span> <span>${data.date || '未知'}</span></div>
+            <div class="box-key-item"><span>投资评级:</span> <span>${data.rating || '未标明'} ${data.rating_action ? '(' + data.rating_action + ')' : ''}</span></div>
+            <div class="box-key-item"><span>覆盖券商:</span> <span>${data.broker}</span></div>
+          </div>
+        `;
+
+        if (data.main_arguments && data.main_arguments.length > 0) {
+          summaryHtml += `
+            <div class="box-section">
+              <div class="box-section-title">📑 核心论述要点 (Main Arguments)</div>
+              <ol style="padding-left: 20px; color: var(--text-primary);">
+                ${data.main_arguments.map(arg => `<li style="margin-bottom: 8px;">${arg}</li>`).join('')}
+              </ol>
+            </div>
+          `;
+        }
+
+        if (data.risk_factors) {
+          summaryHtml += `
+            <div class="box-section">
+              <div class="box-section-title">⚠️ 风险提示 (Risk Factors)</div>
+              <div class="box-risk">${data.risk_factors}</div>
+            </div>
+          `;
+        }
+
+        // Action Card for English Deep Reading Studio
+        summaryHtml += `
+          <div style="margin-top: 24px; padding: 18px; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(30, 58, 138, 0.4), rgba(88, 28, 135, 0.3)); border: 1px solid rgba(147, 197, 253, 0.3);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <div style="font-weight: 700; color: #93c5fd; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                <span>🎓</span> 英语精读学习 (English Deep Reading)
+              </div>
+              <span style="background: rgba(59, 130, 246, 0.2); color: #bfdbfe; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(59, 130, 246, 0.4);">
+                Reading Card Studio 联动
+              </span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+              智能提取本篇研报前 1~3 页核心英文正文（自动过滤页眉免责与分析师信息），一键启动 AI 精读教练或送入制卡工坊！
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn-study-train" id="btnLaunchTrain" onclick="launchEnglishStudy('${(data.filename || '').replace(/'/g, "\\'")}', 'train')">
+                🚀 启动 AI 精读教练 (train.html)
+              </button>
+              <button class="btn-study-studio" id="btnLaunchStudio" onclick="launchEnglishStudy('${(data.filename || '').replace(/'/g, "\\'")}', 'studio')">
+                📇 送入精读制卡工坊 (index.html)
+              </button>
+              <button class="btn-study-preview" id="btnTogglePreview" onclick="toggleStudyPreview('${(data.filename || '').replace(/'/g, "\\'")}')">
+                🔍 预览提取英文正文
+              </button>
+            </div>
+            <div id="studyPreviewBox" style="display: none; margin-top: 14px; padding: 12px; border-radius: var(--radius-sm); background: rgba(15, 23, 42, 0.8); border: 1px dashed var(--border-subtle); max-height: 240px; overflow-y: auto; font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; line-height: 1.5; color: #cbd5e1; white-space: pre-wrap;"></div>
+          </div>
+        `;
+
+        // Action Bar for Opening PDF
+        summaryHtml += `
+          <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-subtle); display: flex; gap: 12px; align-items: center;">
+            <button class="btn-open-pdf" onclick="openPdfFile('${(data.filepath || '').replace(/'/g, "\\'")}')">
+              🖥️ 立即在 macOS 本地打开原版 PDF
+            </button>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">调用本机默认 PDF 阅读器</span>
+          </div>
+          <div style="margin-top: 10px; font-size: 0.75rem; color: var(--text-muted); word-break: break-all;">
+            文件路径: ${data.filepath || '-'}
+          </div>
+        `;
+
+        body.innerHTML = summaryHtml;
+
+      } catch (err) {
+        body.innerHTML = `<div class="loading-state">调取详情失败: ${err}</div>`;
+      }
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('reportDrawer').classList.remove('open');
+    }
+
+    async function openPdfFile(filepath) {
+      if (!filepath) {
+        alert('文件路径为空');
+        return;
+      }
+      try {
+        const res = await fetch('/api/open-pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filepath: filepath })
+        });
+        const resp = await res.json();
+        if (resp.status === 'ok') {
+          console.log('PDF opened successfully');
+        } else {
+          alert('打开 PDF 提示: ' + (resp.message || '未知'));
+        }
+      } catch (err) {
+        alert('无法连接服务器调用打开 PDF: ' + err);
+      }
+    }
+
+    async function toggleStudyPreview(filename) {
+      const box = document.getElementById('studyPreviewBox');
+      const btn = document.getElementById('btnTogglePreview');
+      if (!box) return;
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+        if (btn) btn.textContent = '🔍 预览提取英文正文';
+        return;
+      }
+      box.style.display = 'block';
+      box.textContent = '⏳ 正在从原版 PDF 提取纯净英文正文...';
+      if (btn) btn.textContent = '🔼 收起英文预览';
+      try {
+        const res = await fetch(`/api/extract-study-text?filename=${encodeURIComponent(filename)}&pages=3`);
+        const resp = await res.json();
+        if (resp.status === 'success') {
+          box.textContent = `【已提取纯净英文 · 共 ${resp.word_count} 词 / ${resp.sentence_count} 句】\n\n` + resp.clean_text;
+        } else {
+          box.textContent = `⚠️ 提取提示: ${resp.message || '未提取到正文文本'}`;
+        }
+      } catch (err) {
+        box.textContent = `⚠️ 提取失败: ${err}`;
+      }
+    }
+
+    async function launchEnglishStudy(filename, mode) {
+      if (!filename) return;
+      const isTrain = mode === 'train';
+      const btn = document.getElementById(isTrain ? 'btnLaunchTrain' : 'btnLaunchStudio');
+      const oldText = btn ? btn.textContent : '';
+      if (btn) {
+        btn.textContent = '⏳ 抽取英文正文中...';
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch(`/api/extract-study-text?filename=${encodeURIComponent(filename)}&pages=3`);
+        const resp = await res.json();
+        if (resp.status !== 'success') {
+          alert('研报英文提取提示: ' + (resp.message || '该研报可能为加密图片扫描件，无法提取纯文本'));
+          if (btn) {
+            btn.textContent = oldText;
+            btn.disabled = false;
+          }
+          return;
+        }
+
+        const studyData = {
+          passage: resp.clean_text,
+          title: resp.topic || resp.company_name || resp.filename,
+          broker: resp.broker || '外资研报',
+          company: resp.company_name || '',
+          code: resp.stock_code || '',
+          filename: resp.filename,
+          date: resp.date || '',
+          word_count: resp.word_count,
+          core_thesis: resp.core_thesis || '',
+          source: `${resp.broker || '外资券商'}《${resp.topic || resp.company_name || '研报精选'}》(${resp.date || ''})`,
+          genre: '投行研报',
+          timestamp: Date.now()
+        };
+
+        // 存入当前域 localStorage（备用）
+        try {
+          localStorage.setItem('rcs_pending_study', JSON.stringify(studyData));
+        } catch (e) {}
+
+        const targetUrl = isTrain 
+          ? `http://127.0.0.1:4870/train.html#from=report_browser` 
+          : `http://127.0.0.1:4870/#from=report_browser`;
+
+        const targetWin = window.open(targetUrl, '_blank');
+        
+        // 持续发送握手包直到对端接收
+        let attempts = 0;
+        const timer = setInterval(() => {
+          attempts++;
+          if (targetWin && !targetWin.closed) {
+            targetWin.postMessage({ type: 'RCS_INCOMING_STUDY', payload: studyData }, '*');
+          }
+          if (attempts > 12) clearInterval(timer);
+        }, 350);
+
+        if (btn) {
+          btn.textContent = '✅ 已在新窗口启动精读！';
+          setTimeout(() => {
+            btn.textContent = oldText;
+            btn.disabled = false;
+          }, 2500);
+        }
+      } catch (err) {
+        alert('无法连接本地研报抽取服务: ' + err);
+        if (btn) {
+          btn.textContent = oldText;
+          btn.disabled = false;
+        }
+      }
+    }
+
+    function quickFilterStudy() {
+      switchView('workspace');
+      const sectorSelect = document.getElementById('filterSector');
+      if (sectorSelect) {
+        for (let i = 0; i < sectorSelect.options.length; i++) {
+          if (sectorSelect.options[i].value === '宏观策略') {
+            sectorSelect.selectedIndex = i;
+            break;
+          }
+        }
+        state.filterSector = '宏观策略';
+      }
+      const searchInput = document.getElementById('globalSearchInput');
+      if (searchInput) searchInput.value = '';
+      state.searchQuery = '';
+      state.currentPage = 1;
+      fetchReports();
+    }
+
+    function exportCurrentCSV() {
+      const params = new URLSearchParams({
+        export: 'csv',
+        q: state.searchQuery,
+        year: state.filterYear,
+        sector: state.filterSector,
+        sub: state.currentSubIndustry,
+        rating: state.filterRating,
+        broker: state.filterBroker,
+        summary: state.filterSummary,
+        report_type: state.filterReportType,
+        market: state.filterMarket,
+        theme: state.filterTheme,
+      });
+      window.location.href = `/api/reports?${params.toString()}`;
+    }
+  </script>
+</body>
+</html>

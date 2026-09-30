@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苹果（AAPL.US）外资研报多空分歧与观点演变深度专报</title>
+    <style>
+        
+    :root {
+        --bg-body: #f8fafc;
+        --bg-card: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --primary-blue: #2563eb;
+        --bull-green: #10b981;
+        --bull-green-bg: #ecfdf5;
+        --bear-red: #ef4444;
+        --bear-red-bg: #fef2f2;
+        --neutral-amber: #f59e0b;
+        --neutral-amber-bg: #fffbeb;
+        --header-navy: #0f172a;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-body);
+        color: var(--text-primary);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 32px 24px 80px 24px;
+    }
+
+    /* 顶部导航与总标题 */
+    .top-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 48px 32px;
+        border-radius: 16px;
+        margin-bottom: 32px;
+        box-shadow: var(--shadow-md);
+    }
+    .top-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+    .top-header .subtitle {
+        font-size: 16px;
+        color: #94a3b8;
+        max-width: 900px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+    .header-meta-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .meta-chip {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 6px 14px;
+        border-radius: 9999px;
+        font-size: 13px;
+        color: #cbd5e1;
+    }
+
+    /* 布局框架 */
+    .portal-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    /* 侧边导航栏 */
+    .sidebar {
+        background: var(--bg-card);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        position: sticky;
+        top: 24px;
+        box-shadow: var(--shadow-sm);
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+    }
+    .sidebar-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .company-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .nav-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 12px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+        background-color: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+    .nav-btn.active {
+        background-color: #eff6ff;
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 1px #3b82f6;
+    }
+    .nav-btn-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav-comp-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    .nav-btn.active .nav-comp-name {
+        color: var(--primary-blue);
+    }
+    .nav-ticker {
+        font-size: 11px;
+        font-family: monospace;
+        color: var(--text-muted);
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .nav-btn-sub {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .nav-consensus {
+        font-weight: 500;
+    }
+
+    /* 主视区内容卡片 */
+    .main-content {
+        min-width: 0;
+    }
+    .company-dossier {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* 标的头部卡片 */
+    .dossier-header-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .header-main-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .badge-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        align-items: center;
+    }
+    .archetype-badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .consensus-badge {
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .ticker-badge {
+        font-size: 12px;
+        font-family: monospace;
+        background: #e2e8f0;
+        color: #475569;
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+    .company-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+    }
+    .en-title {
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+    .industry-text {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+    .stats-summary-box {
+        display: flex;
+        gap: 16px;
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        padding: 12px 20px;
+        border-radius: 10px;
+    }
+    .stat-cell {
+        text-align: center;
+    }
+    .stat-num {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    .stat-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    /* 评级条 */
+    .rating-bar-wrapper {
+        margin-bottom: 20px;
+    }
+    .rating-bar-label {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+    }
+    .rating-progress-bar {
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 9999px;
+        overflow: hidden;
+        display: flex;
+    }
+    .bar-segment.buy { background: var(--bull-green); }
+    .bar-segment.neutral { background: var(--neutral-amber); }
+    .bar-segment.sell { background: var(--bear-red); }
+
+    .highlight-callout {
+        background: #eff6ff;
+        border-left: 4px solid var(--primary-blue);
+        padding: 14px 18px;
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+        color: #1e3a8a;
+        line-height: 1.6;
+    }
+
+    /* 通用卡片 */
+    .section-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .section-heading {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+
+    /* 多空交锋栅格 */
+    .debate-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    @media (max-width: 900px) {
+        .debate-grid { grid-template-columns: 1fr; }
+        .portal-layout { grid-template-columns: 1fr; }
+    }
+    .debate-column {
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .debate-column.bull {
+        background: var(--bull-green-bg);
+        border: 1px solid #a7f3d0;
+    }
+    .debate-column.bear {
+        background: var(--bear-red-bg);
+        border: 1px solid #fecaca;
+    }
+    .debate-col-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .camp-icon { font-size: 24px; }
+    .debate-column.bull h4 { color: #065f46; font-size: 16px; font-weight: 700; }
+    .debate-column.bear h4 { color: #991b1b; font-size: 16px; font-weight: 700; }
+    .camp-sub { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+    .camp-badge-row { display: flex; gap: 8px; }
+    .rating-tag {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 4px;
+    }
+    .rating-tag.buy { background: #059669; color: #ffffff; }
+    .rating-tag.sell { background: #dc2626; color: #ffffff; }
+    .camp-body {
+        font-size: 14px;
+        color: #1e293b;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .valuation-block {
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    /* 表格样式 */
+    .data-table-container {
+        margin-bottom: 24px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .table-header-block {
+        background: #f1f5f9;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .table-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+    .table-source {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .table-responsive {
+        overflow-x: auto;
+        width: 100%;
+    }
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+    }
+    .report-table th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+    }
+    .report-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b;
+    }
+    .report-table tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+    .report-table tr:hover {
+        background-color: #f1f5f9;
+    }
+    .num-cell {
+        font-variant-numeric: tabular-nums;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .positive {
+        color: #059669;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+    .negative {
+        color: #dc2626;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* 深度解析分析块 */
+    .analysis-card {
+        background: #faf5ff;
+        border-color: #e9d5ff;
+    }
+    .analysis-card .section-heading {
+        color: #6b21a8;
+    }
+    .analysis-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+    @media (max-width: 1024px) {
+        .analysis-grid { grid-template-columns: 1fr; }
+    }
+    .analysis-box {
+        background: #ffffff;
+        border: 1px solid #f3e8ff;
+        border-radius: 8px;
+        padding: 16px;
+    }
+    .analysis-box h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #7e22ce;
+        margin-bottom: 8px;
+    }
+    .analysis-box p {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.6;
+    }
+
+    /* 时间线 */
+    .timeline-container {
+        position: relative;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: #e2e8f0;
+    }
+    .timeline-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .timeline-dot {
+        position: absolute;
+        left: -20px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--primary-blue);
+        border: 3px solid #ffffff;
+        box-shadow: 0 0 0 1px #93c5fd;
+    }
+    .timeline-content {
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px 16px;
+        width: 100%;
+    }
+    .timeline-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+    .timeline-date {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e293b;
+        background: #e2e8f0;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .timeline-broker {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary-blue);
+    }
+    .timeline-action {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #fef3c7;
+        color: #92400e;
+    }
+    .timeline-detail {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.5;
+    }
+
+    /* 单体研报专页导航条 */
+    .standalone-nav {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary-blue);
+        text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .print-btn {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #334155;
+    }
+    .print-btn:hover { background: #e2e8f0; }
+
+    /* 响应式调整 */
+    @media print {
+        .sidebar, .standalone-nav { display: none !important; }
+        .portal-layout { grid-template-columns: 1fr !important; }
+        .container { max-width: 100% !important; padding: 0 !important; }
+    }
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+    <div class="company-dossier" id="apple">
+        
+    <div class="standalone-nav">
+        <a href="../hot_companies_divergence_report.html" class="back-link">← 返回热点公司多空分歧与观点演变总览看板</a>
+        <button onclick="window.print()" class="print-btn">🖨️ 导出 / 打印本专报</button>
+    </div>
+    
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #ef444415; color: #ef4444; border: 1px solid #ef444440;">认知对立型（严重分歧）</span>
+                        <span class="consensus-badge">积极看多但存分歧</span>
+                        <span class="ticker-badge">AAPL.US</span>
+                    </div>
+                    <h2 class="company-title">苹果 <span class="en-title">(Apple)</span></h2>
+                    <p class="industry-text">美股科技巨头与跨国云平台 · 消费电子/AI终端/服务</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">134</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">11</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">29 / 9 / 2</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 29</strong> (72.5%) · <strong>中性 9</strong> (22.5%) · <strong>卖出 2</strong> (5.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 72.5%;"></div>
+                    <div class="bar-segment neutral" style="width: 22.5%;"></div>
+                    <div class="bar-segment sell" style="width: 5.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>美银高盛喊出 $380 历史最高目标价 vs 巴克莱小摩下调iPhone出货预期！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">美银证券、高盛</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">强力买入 (看高至 $380)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>自主智能体（Agentic AI）时代，终端入口价值超过大模型厂商。苹果掌控芯片、操作系统与隐私信任生态，iPhone 18/17 将激发史上最壮阔的端侧 AI 换机超级周期；服务业务高利润现金流稳如磐石。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予 33-35x 远期 PE，目标价提升至 $380
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">巴克莱、摩根大通（下调）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">卖出 / 中性 (审慎下调)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>中国市场受到华为及安卓旗舰严重分流，大中华区份额持续承压；全球手机换机周期拉长至 42 个月以上；Apple Intelligence 早期功能偏向渐进式改进，不足以形成脉冲式超级换机潮。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>对高估值硬件提出审慎质疑，维持卖出评级
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 花旗（Citi）iPhone 18 各地区首发等待期追踪表（Lead Times by Region）</h4>
+            <span class="table-source">数据来源: 花旗《苹果（AAPL.US）：iPhone 18 Pro与Pro Max第一周发货时间更新》2026-09-18</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>销售区域</th><th>iPhone 18 标准版</th><th>iPhone 18 Plus</th><th>iPhone 18 Pro</th><th>iPhone 18 Pro Max</th><th>去年同期对比 (YoY 变化)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">美国 (United States)</td><td class="num-cell">3~5 天</td><td class="num-cell">3~5 天</td><td class="num-cell">24~28 天</td><td class="num-cell">28~32 天</td><td class="num-cell">+2 天 (需求保持韧性)</td></tr><tr><td class="">大中华区 (China Mainland)</td><td class="num-cell">1~3 天 (现货)</td><td class="num-cell">1~3 天</td><td class="num-cell">18~21 天</td><td class="num-cell">21~25 天</td><td class="num-cell">-4 天 (等待期缩短，竞争激烈)</td></tr><tr><td class="">欧洲核心区 (UK/Germany)</td><td class="num-cell">5~7 天</td><td class="num-cell">5~7 天</td><td class="num-cell">21~25 天</td><td class="num-cell">25~28 天</td><td class="">持平</td></tr><tr><td class="">日本 (Japan)</td><td class="num-cell">7~10 天</td><td class="num-cell">5~7 天</td><td class="num-cell">26~30 天</td><td class="num-cell">30~35 天</td><td class="num-cell">+3 天 (日元贬值抑制部分进口需求)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 苹果公司资本回报率与财务预测表（2024A-2028E）</h4>
+            <span class="table-source">数据来源: 美银全球研究模型</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>财务与估值指标</th><th>2024A</th><th>2025A</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">总营收 (Revenue, $ Bn)</td><td class="num-cell">$391.0</td><td class="num-cell">$412.5</td><td class="num-cell">$445.0</td><td class="num-cell">$485.0</td><td class="num-cell">$525.0</td></tr><tr><td class="">iPhone 业务占比</td><td class="num-cell">51.5%</td><td class="num-cell">49.8%</td><td class="num-cell">48.2%</td><td class="num-cell">47.0%</td><td class="num-cell">45.5%</td></tr><tr><td class="">服务业务占比 (Services)</td><td class="num-cell">24.5%</td><td class="num-cell">26.2%</td><td class="num-cell">28.1%</td><td class="num-cell">29.5%</td><td class="num-cell">31.0%</td></tr><tr><td class="">综合毛利率 (Gross Margin)</td><td class="num-cell">46.2%</td><td class="num-cell">46.8%</td><td class="num-cell">47.5%</td><td class="num-cell">48.2%</td><td class="num-cell">48.8%</td></tr><tr><td class="">资本回报率 (ROCE %)</td><td class="num-cell">55.0%</td><td class="num-cell">59.6%</td><td class="num-cell">64.2%</td><td class="num-cell">57.1%</td><td class="num-cell">51.8%</td></tr><tr><td class="">摊薄每股收益 (EPS, $)</td><td class="num-cell">$6.08</td><td class="num-cell">$6.75</td><td class="num-cell">$7.85</td><td class="num-cell">$8.90</td><td class="num-cell">$9.95</td></tr><tr><td class="">美银目标价 / 评级</td><td class="">-</td><td class="">-</td><td class="num-cell">$380 (买入)</td><td class="num-cell">$380 (买入)</td><td class="num-cell">$380 (买入)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>美银给出 $380 目标价的底层假设：全球 15 亿在用 iPhone 存量机型中，有 45% 的机型因芯片性能无法运行高阶 Apple Intelligence，这部分存量将在 2026-2027 年集中释放，推动年出货量突破 2.5 亿部峰值。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>巴克莱的数据模型则显示：中国市场份额从 18% 滑落至 14%，单靠欧美换机无法抵消中国本土流失，且硬件毛利难再大幅扩张，33x PE 处于历史估值上限，缺乏安全边际。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年四季度 iPhone 18 在华实际激活量数据；2. iOS 19 Siri 结合自主智能体付费订阅增值服务的变现测试结果。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2025-09</span>
+                    <span class="timeline-broker">巴克莱</span>
+                    <span class="timeline-action">重申卖出</span>
+                </div>
+                <div class="timeline-detail">大中华区首周交货周期短于预期，提示渠道促销依赖度上升。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-05</span>
+                    <span class="timeline-broker">美银证券</span>
+                    <span class="timeline-action">大幅上调目标价至$380</span>
+                </div>
+                <div class="timeline-detail">指出端侧自主智能体生态确立，iPhone 成为全球最核心物理 AI 入口。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">摩根大通</span>
+                    <span class="timeline-action">下调出货预测</span>
+                </div>
+                <div class="timeline-detail">将下半年 iPhone 生产预期下修 300 万台，提示消费者支出疲软。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">花旗/大摩</span>
+                    <span class="timeline-action">多头追踪</span>
+                </div>
+                <div class="timeline-detail">跟踪 iPhone 18 Pro/Pro Max 首周全球交付等待期，指出高阶机型需求依然坚韧。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+    </div>
+</body>
+</html>

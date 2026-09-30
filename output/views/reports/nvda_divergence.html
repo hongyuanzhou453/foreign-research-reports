@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英伟达（NVDA.US）外资研报多空分歧与观点演变深度专报</title>
+    <style>
+        
+    :root {
+        --bg-body: #f8fafc;
+        --bg-card: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --primary-blue: #2563eb;
+        --bull-green: #10b981;
+        --bull-green-bg: #ecfdf5;
+        --bear-red: #ef4444;
+        --bear-red-bg: #fef2f2;
+        --neutral-amber: #f59e0b;
+        --neutral-amber-bg: #fffbeb;
+        --header-navy: #0f172a;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-body);
+        color: var(--text-primary);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 32px 24px 80px 24px;
+    }
+
+    /* 顶部导航与总标题 */
+    .top-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 48px 32px;
+        border-radius: 16px;
+        margin-bottom: 32px;
+        box-shadow: var(--shadow-md);
+    }
+    .top-header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+    }
+    .top-header .subtitle {
+        font-size: 16px;
+        color: #94a3b8;
+        max-width: 900px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+    .header-meta-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .meta-chip {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 6px 14px;
+        border-radius: 9999px;
+        font-size: 13px;
+        color: #cbd5e1;
+    }
+
+    /* 布局框架 */
+    .portal-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    /* 侧边导航栏 */
+    .sidebar {
+        background: var(--bg-card);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        position: sticky;
+        top: 24px;
+        box-shadow: var(--shadow-sm);
+        max-height: calc(100vh - 48px);
+        overflow-y: auto;
+    }
+    .sidebar-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .company-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .nav-btn {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 12px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+        background-color: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+    .nav-btn.active {
+        background-color: #eff6ff;
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 1px #3b82f6;
+    }
+    .nav-btn-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav-comp-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    .nav-btn.active .nav-comp-name {
+        color: var(--primary-blue);
+    }
+    .nav-ticker {
+        font-size: 11px;
+        font-family: monospace;
+        color: var(--text-muted);
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .nav-btn-sub {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .nav-consensus {
+        font-weight: 500;
+    }
+
+    /* 主视区内容卡片 */
+    .main-content {
+        min-width: 0;
+    }
+    .company-dossier {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* 标的头部卡片 */
+    .dossier-header-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .header-main-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .badge-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        align-items: center;
+    }
+    .archetype-badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .consensus-badge {
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .ticker-badge {
+        font-size: 12px;
+        font-family: monospace;
+        background: #e2e8f0;
+        color: #475569;
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+    .company-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+    }
+    .en-title {
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+    .industry-text {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+    .stats-summary-box {
+        display: flex;
+        gap: 16px;
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        padding: 12px 20px;
+        border-radius: 10px;
+    }
+    .stat-cell {
+        text-align: center;
+    }
+    .stat-num {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    .stat-label {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    /* 评级条 */
+    .rating-bar-wrapper {
+        margin-bottom: 20px;
+    }
+    .rating-bar-label {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+    }
+    .rating-progress-bar {
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 9999px;
+        overflow: hidden;
+        display: flex;
+    }
+    .bar-segment.buy { background: var(--bull-green); }
+    .bar-segment.neutral { background: var(--neutral-amber); }
+    .bar-segment.sell { background: var(--bear-red); }
+
+    .highlight-callout {
+        background: #eff6ff;
+        border-left: 4px solid var(--primary-blue);
+        padding: 14px 18px;
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+        color: #1e3a8a;
+        line-height: 1.6;
+    }
+
+    /* 通用卡片 */
+    .section-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+    }
+    .section-heading {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+
+    /* 多空交锋栅格 */
+    .debate-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    @media (max-width: 900px) {
+        .debate-grid { grid-template-columns: 1fr; }
+        .portal-layout { grid-template-columns: 1fr; }
+    }
+    .debate-column {
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .debate-column.bull {
+        background: var(--bull-green-bg);
+        border: 1px solid #a7f3d0;
+    }
+    .debate-column.bear {
+        background: var(--bear-red-bg);
+        border: 1px solid #fecaca;
+    }
+    .debate-col-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .camp-icon { font-size: 24px; }
+    .debate-column.bull h4 { color: #065f46; font-size: 16px; font-weight: 700; }
+    .debate-column.bear h4 { color: #991b1b; font-size: 16px; font-weight: 700; }
+    .camp-sub { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+    .camp-badge-row { display: flex; gap: 8px; }
+    .rating-tag {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 4px;
+    }
+    .rating-tag.buy { background: #059669; color: #ffffff; }
+    .rating-tag.sell { background: #dc2626; color: #ffffff; }
+    .camp-body {
+        font-size: 14px;
+        color: #1e293b;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .valuation-block {
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    /* 表格样式 */
+    .data-table-container {
+        margin-bottom: 24px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .table-header-block {
+        background: #f1f5f9;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .table-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+    }
+    .table-source {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    .table-responsive {
+        overflow-x: auto;
+        width: 100%;
+    }
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+    }
+    .report-table th {
+        background: #f8fafc;
+        color: #475569;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+    }
+    .report-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b;
+    }
+    .report-table tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+    .report-table tr:hover {
+        background-color: #f1f5f9;
+    }
+    .num-cell {
+        font-variant-numeric: tabular-nums;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .positive {
+        color: #059669;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+    .negative {
+        color: #dc2626;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* 深度解析分析块 */
+    .analysis-card {
+        background: #faf5ff;
+        border-color: #e9d5ff;
+    }
+    .analysis-card .section-heading {
+        color: #6b21a8;
+    }
+    .analysis-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+    @media (max-width: 1024px) {
+        .analysis-grid { grid-template-columns: 1fr; }
+    }
+    .analysis-box {
+        background: #ffffff;
+        border: 1px solid #f3e8ff;
+        border-radius: 8px;
+        padding: 16px;
+    }
+    .analysis-box h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #7e22ce;
+        margin-bottom: 8px;
+    }
+    .analysis-box p {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.6;
+    }
+
+    /* 时间线 */
+    .timeline-container {
+        position: relative;
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: #e2e8f0;
+    }
+    .timeline-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .timeline-dot {
+        position: absolute;
+        left: -20px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--primary-blue);
+        border: 3px solid #ffffff;
+        box-shadow: 0 0 0 1px #93c5fd;
+    }
+    .timeline-content {
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px 16px;
+        width: 100%;
+    }
+    .timeline-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+    .timeline-date {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e293b;
+        background: #e2e8f0;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .timeline-broker {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary-blue);
+    }
+    .timeline-action {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #fef3c7;
+        color: #92400e;
+    }
+    .timeline-detail {
+        font-size: 13px;
+        color: #334155;
+        line-height: 1.5;
+    }
+
+    /* 单体研报专页导航条 */
+    .standalone-nav {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .back-link {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary-blue);
+        text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .print-btn {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #334155;
+    }
+    .print-btn:hover { background: #e2e8f0; }
+
+    /* 响应式调整 */
+    @media print {
+        .sidebar, .standalone-nav { display: none !important; }
+        .portal-layout { grid-template-columns: 1fr !important; }
+        .container { max-width: 100% !important; padding: 0 !important; }
+    }
+    
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+    <div class="company-dossier" id="nvda">
+        
+    <div class="standalone-nav">
+        <a href="../hot_companies_divergence_report.html" class="back-link">← 返回热点公司多空分歧与观点演变总览看板</a>
+        <button onclick="window.print()" class="print-btn">🖨️ 导出 / 打印本专报</button>
+    </div>
+    
+        <!-- 头部全景卡片 -->
+        <div class="dossier-header-card">
+            <div class="header-main-row">
+                <div>
+                    <div class="badge-row">
+                        <span class="archetype-badge" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98140;">绝对霸主型（业绩全面上修）</span>
+                        <span class="consensus-badge">强力看多</span>
+                        <span class="ticker-badge">NVDA.US</span>
+                    </div>
+                    <h2 class="company-title">英伟达 <span class="en-title">(NVIDIA)</span></h2>
+                    <p class="industry-text">AI算力基建与核心半导体芯片 · GPU与AI计算系统</p>
+                </div>
+                <div class="stats-summary-box">
+                    <div class="stat-cell">
+                        <div class="stat-num">186</div>
+                        <div class="stat-label">收录研报</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">14</div>
+                        <div class="stat-label">覆盖大行</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">71 / 0 / 0</div>
+                        <div class="stat-label">买入 / 中性 / 卖出</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 评级能量条 -->
+            <div class="rating-bar-wrapper">
+                <div class="rating-bar-label">
+                    <span>机构评级分布倾向: <strong>买入 71</strong> (100.0%) · <strong>中性 0</strong> (0.0%) · <strong>卖出 0</strong> (0.0%)</span>
+                </div>
+                <div class="rating-progress-bar">
+                    <div class="bar-segment buy" style="width: 100.0%;"></div>
+                    <div class="bar-segment neutral" style="width: 0.0%;"></div>
+                    <div class="bar-segment sell" style="width: 0.0%;"></div>
+                </div>
+            </div>
+
+            <div class="highlight-callout">
+                💡 <strong>核心博弈要点：</strong>全库覆盖度第一龙头（186篇）！Blackwell 放量与 Vera Rubin 架构无缝衔接，外资集体上调 FY27-28 盈利预测！
+            </div>
+        </div>
+
+        <!-- 多空核心交锋模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">⚔️ 多空阵营核心论辩与估值分歧</h3>
+            <div class="debate-grid">
+                <div class="debate-column bull">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐂</span>
+                        <div>
+                            <h4>多头阵营 (Bullish Consensus)</h4>
+                            <span class="camp-sub">高盛、摩根士丹利、美银、花旗、伯恩斯坦（全市场一致强力买入）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag buy">强力买入 (Conviction Buy)</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心投资逻辑推演：</strong></p>
+                        <p>北美四大云厂商（微软、Meta、谷歌、亚马逊）CapEx 继续上修，AI 算力投入远未见顶；Blackwell 架构交付全面加速，机架级系统（GB200 NVL72）推高 ASP 与网络设备收入；软件 CUDA 生态垄断护城河不可撼动。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与目标倾向：</strong>给予高成长估值，目标价在 $160-$190 区间密集调升
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debate-column bear">
+                    <div class="debate-col-header">
+                        <span class="camp-icon">🐻</span>
+                        <div>
+                            <h4>空头 / 审慎中性阵营 (Bearish / Neutral)</h4>
+                            <span class="camp-sub">无卖出评级（极少数机构提示供给端台积电 CoWoS 产能与电力负荷瓶颈）</span>
+                        </div>
+                    </div>
+                    <div class="camp-badge-row">
+                        <span class="rating-tag sell">买入为主</span>
+                    </div>
+                    <div class="camp-body">
+                        <p><strong>核心风险预警与看空论据：</strong></p>
+                        <p>主要风险在于数据中心供电限制（800V DC架构升级）及超大规模客户自研 ASIC（TPU/Trainium）的分流。</p>
+                        <div class="valuation-block">
+                            <strong>估值模型与调整理由：</strong>动态 PE 在 30-35x，估值合理匹配 50%+ 业绩复合增速
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键表格提取模块 -->
+        <div class="section-card">
+            <h3 class="section-heading">📊 从外资大行研报中提取的关键财务与运营表格</h3>
+            <p class="section-desc">以下表格直接提取并重构自高盛、摩根士丹利、美银、摩根大通、伯恩斯坦等顶级外资投行的深度估值与财务模型。</p>
+            
+    <div class="data-table-container">
+        <div class="table-header-block">
+            <h4 class="table-title">📊 高盛（Goldman Sachs）英伟达财务预测与分部收入模型（FY25A-FY28E）</h4>
+            <span class="table-source">数据来源: 高盛《英伟达（NVDA.US）：2026年科技大会核心要点与模型更新》2026-09-10</span>
+        </div>
+        <div class="table-responsive">
+            <table class="report-table">
+                <thead>
+                    <tr><th>分部业务与财务指标 ($ mn)</th><th>FY25A</th><th>FY26A</th><th>FY27E (预测)</th><th>FY28E (预测)</th><th>FY26-28E CAGR</th><th>主要业务亮点</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="">数据中心计算 GPU (Compute)</td><td class="num-cell">$47,500</td><td class="num-cell">$92,400</td><td class="num-cell">$135,000</td><td class="num-cell">$175,000</td><td class="positive">+37.6%</td><td class="num-cell">Blackwell (B200/GB200) 与 Rubin 成为绝对主力</td></tr><tr><td class="">数据中心网络设备 (Networking)</td><td class="num-cell">$13,000</td><td class="num-cell">$21,500</td><td class="num-cell">$32,000</td><td class="num-cell">$44,000</td><td class="positive">+43.1%</td><td class="num-cell">Quantum-X800 InfiniBand 与 Spectrum-X 以太网爆发</td></tr><tr><td class="">游戏业务 (Gaming)</td><td class="num-cell">$10,400</td><td class="num-cell">$11,800</td><td class="num-cell">$13,200</td><td class="num-cell">$14,500</td><td class="positive">+10.8%</td><td class="num-cell">RTX 50系列移动端与桌面端温和增长</td></tr><tr><td class="">专业可视化 (ProViz)</td><td class="num-cell">$1,500</td><td class="num-cell">$1,800</td><td class="num-cell">$2,200</td><td class="num-cell">$2,600</td><td class="positive">+20.1%</td><td class="">Omniverse 与工业数字孪生需求回暖</td></tr><tr><td class="">汽车业务 (Automotive)</td><td class="num-cell">$1,100</td><td class="num-cell">$1,600</td><td class="num-cell">$2,400</td><td class="num-cell">$3,500</td><td class="positive">+47.9%</td><td class="">DRIVE Orin/Thor 智驾芯片在中国及全球车企渗透</td></tr><tr><td class="">总营业收入 (Total Revenues)</td><td class="num-cell">$73,500</td><td class="num-cell">$129,100</td><td class="num-cell">$184,800</td><td class="num-cell">$239,600</td><td class="positive">+36.2%</td><td class="">连续保持超大规模跨国科技公司最高增速</td></tr><tr><td class="">综合毛利率 (Gross Margin %)</td><td class="num-cell">75.0%</td><td class="num-cell">75.5%</td><td class="num-cell">74.8%</td><td class="num-cell">75.2%</td><td class="">稳固高位</td><td class="">Blackwell 量产爬坡初期微幅稀释后快速恢复</td></tr><tr><td class="">Non-GAAP 摊薄每股收益 (EPS, $)</td><td class="num-cell">$1.30</td><td class="num-cell">$2.85</td><td class="num-cell">$4.20</td><td class="num-cell">$5.55</td><td class="positive">+39.5%</td><td class="num-cell">高盛目标价提升至 $175 (买入)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+        </div>
+
+        <!-- 表格深度投研解析模块 -->
+        <div class="section-card analysis-card">
+            <h3 class="section-heading">🔍 关键表格深度投研解析 (Deep Table Analytical Interpretation)</h3>
+            <div class="analysis-grid">
+                <div class="analysis-box">
+                    <h4>⚙️ 1. 隐含假设与模型关键参数拆解</h4>
+                    <p>高盛与大摩的核心预测假设：微软、Meta、亚马逊与谷歌在 2026-2027 年的 AI 基础设施资本开支继续保持 25% 以上增长；英伟达在数据中心加速计算市场的份额保持在 85% 以上；GB200 NVL72 机架级系统的出货占比在 FY27 达到 30% 以上，显著拉升单系统客单价与毛利率。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🎯 2. 买方预期差与市场定价鸿沟</h4>
+                    <p>市场此前担忧 Blackwell 散热与封装缺陷会导致出货递延 1-2 个季度；实际研报产业链调研显示台积电与富士康已在 2026 年二季度彻底解决封装良率，三季度出货环比爆发，打破了'空窗期'担忧。</p>
+                </div>
+                <div class="analysis-box">
+                    <h4>🔭 3. 后续核心跟踪指标与拐点催化剂</h4>
+                    <p>1. 2026 年四季度微软与 Meta 财报中对 2027 年 AI CapEx 的官方预算指引；2. GTC 大会上关于下一代 Vera Rubin 架构量产芯片性能参数与功耗规范的正式公布。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 观点演变时间线轨迹 -->
+        <div class="section-card">
+            <h3 class="section-heading">📉📈 外资投行评级异动与观点演进轨迹</h3>
+            <div class="timeline-container">
+                
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-08</span>
+                    <span class="timeline-broker">华尔街一致</span>
+                    <span class="timeline-action">二季报全面超预期</span>
+                </div>
+                <div class="timeline-detail">Blackwell 样品出货顺畅，数据中心单季收入突破 300 亿美元大关。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">摩根士丹利</span>
+                    <span class="timeline-action">跨资产专题研报</span>
+                </div>
+                <div class="timeline-detail">《从跨资产视角评估英伟达的“资产负债表即服务”模式》，指出其强劲自由现金流打造生态闭环。</div>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-meta">
+                    <span class="timeline-date">2026-09</span>
+                    <span class="timeline-broker">高盛</span>
+                    <span class="timeline-action">科技大会纪要</span>
+                </div>
+                <div class="timeline-detail">重申英伟达为 AI 计算首选，Blackwell 需求远超供给，未来数季度订单已完全售罄。</div>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+    </div>
+    
+    </div>
+</body>
+</html>

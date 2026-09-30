@@ -1,0 +1,8326 @@
+[
+  {
+    "company_name": "英伟达",
+    "stock_code": "NVDA.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 98,
+    "broker_count": 14,
+    "brokers": [
+      "Cantor Fitzgerald",
+      "伯恩斯坦",
+      "巴克莱",
+      "彭博",
+      "摩根士丹利",
+      "摩根大通",
+      "晨星",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 48,
+      "增持": 23,
+      "上调": 1
+    },
+    "actions": {
+      "上调": 4,
+      "维持": 6
+    },
+    "bullish_count": 71,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "苹果",
+    "stock_code": "AAPL.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "消费电子",
+    "report_count": 82,
+    "broker_count": 11,
+    "brokers": [
+      "KeyBanc",
+      "伯恩斯坦",
+      "奥本海默",
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 22,
+      "中性": 9,
+      "增持": 7,
+      "减持": 1,
+      "上调": 1,
+      "卖出": 1
+    },
+    "actions": {
+      "上调": 4,
+      "维持": 3,
+      "下调": 1
+    },
+    "bullish_count": 29,
+    "neutral_count": 9,
+    "bearish_count": 2,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "小米集团",
+    "stock_code": "1810.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "消费电子",
+    "report_count": 73,
+    "broker_count": 10,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 34,
+      "中性": 13,
+      "增持": 11
+    },
+    "actions": {
+      "下调": 3,
+      "维持": 18
+    },
+    "bullish_count": 45,
+    "neutral_count": 13,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "腾讯控股",
+    "stock_code": "0700.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 68,
+    "broker_count": 10,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 15,
+      "买入": 21,
+      "增持": 9
+    },
+    "actions": {
+      "维持": 6
+    },
+    "bullish_count": 30,
+    "neutral_count": 15,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-02"
+  },
+  {
+    "company_name": "Alphabet",
+    "stock_code": "GOOGL.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 56,
+    "broker_count": 21,
+    "brokers": [
+      "BMO",
+      "Canaccord",
+      "Cantor Fitzgerald",
+      "Citizens",
+      "KeyBanc",
+      "RBC",
+      "Stifel",
+      "TD Cowen",
+      "Truist",
+      "伯恩斯坦",
+      "奥本海默",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 18,
+      "增持": 13,
+      "上调": 1,
+      "中性": 4
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 5
+    },
+    "bullish_count": 31,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "台积电",
+    "stock_code": "2330.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-制造封测",
+    "report_count": 56,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 15,
+      "买入": 17,
+      "上调": 1
+    },
+    "actions": {
+      "维持": 11,
+      "上调": 3,
+      "首次覆盖": 1
+    },
+    "bullish_count": 32,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "博通",
+    "stock_code": "AVGO.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 53,
+    "broker_count": 14,
+    "brokers": [
+      "Cantor Fitzgerald",
+      "KeyBanc",
+      "TD Cowen",
+      "Truist",
+      "伯恩斯坦",
+      "奥本海默",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 25,
+      "增持": 11
+    },
+    "actions": {
+      "维持": 8,
+      "上调": 3
+    },
+    "bullish_count": 36,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "宁德时代",
+    "stock_code": "300750.SZ",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "电动车与电池",
+    "report_count": 53,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 27,
+      "买入": 12,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 5,
+      "维持": 4,
+      "首次覆盖": 1
+    },
+    "bullish_count": 39,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "Oracle",
+    "stock_code": "ORCL.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 50,
+    "broker_count": 18,
+    "brokers": [
+      "BMO",
+      "Cantor Fitzgerald",
+      "Citizens",
+      "KeyBanc",
+      "RBC",
+      "Stifel",
+      "TD Cowen",
+      "伯恩斯坦",
+      "奥本海默",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 13,
+      "上调": 1,
+      "中性": 6,
+      "买入": 8,
+      "卖出": 1
+    },
+    "actions": {
+      "上调": 1,
+      "下调": 1,
+      "维持": 2
+    },
+    "bullish_count": 21,
+    "neutral_count": 6,
+    "bearish_count": 1,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-13"
+  },
+  {
+    "company_name": "美团",
+    "stock_code": "3690.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 50,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 5,
+      "买入": 18,
+      "中性": 9
+    },
+    "actions": {
+      "维持": 12,
+      "上调": 1
+    },
+    "bullish_count": 23,
+    "neutral_count": 9,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "比亚迪",
+    "stock_code": "1211.HK",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 46,
+    "broker_count": 10,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 5,
+      "买入": 18
+    },
+    "actions": {
+      "维持": 6,
+      "上调": 1,
+      "下调": 1
+    },
+    "bullish_count": 23,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "鸿海精密",
+    "stock_code": "2317.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 44,
+    "broker_count": 8,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 28,
+      "增持": 5
+    },
+    "actions": {
+      "维持": 11,
+      "上调": 2
+    },
+    "bullish_count": 33,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "微软",
+    "stock_code": "MSFT.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 43,
+    "broker_count": 9,
+    "brokers": [
+      "BMO",
+      "Truist",
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 15,
+      "增持": 10,
+      "中性": 1
+    },
+    "actions": {
+      "首次覆盖": 1,
+      "维持": 1,
+      "上调": 1
+    },
+    "bullish_count": 25,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "ASML",
+    "stock_code": "ASML.AS",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 43,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 11,
+      "买入": 9,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 4,
+      "上调": 6
+    },
+    "bullish_count": 11,
+    "neutral_count": 11,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-15"
+  },
+  {
+    "company_name": "SK海力士",
+    "stock_code": "000660.KS",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 41,
+    "broker_count": 10,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "里昂",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 27,
+      "增持": 6
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 5
+    },
+    "bullish_count": 33,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "泡泡玛特",
+    "stock_code": "9992.HK",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 41,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "减持": 6,
+      "买入": 7,
+      "增持": 7,
+      "中性": 6,
+      "卖出": 2
+    },
+    "actions": {
+      "下调": 3,
+      "维持": 4
+    },
+    "bullish_count": 14,
+    "neutral_count": 6,
+    "bearish_count": 8,
+    "consensus": "观点分歧",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "贵州茅台",
+    "stock_code": "600519.SH",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 39,
+    "broker_count": 11,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 25,
+      "增持": 5
+    },
+    "actions": {
+      "维持": 9,
+      "上调": 2
+    },
+    "bullish_count": 30,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-23"
+  },
+  {
+    "company_name": "三星电子",
+    "stock_code": "005930.KS",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 39,
+    "broker_count": 8,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 24,
+      "增持": 4
+    },
+    "actions": {
+      "维持": 8,
+      "上调": 3
+    },
+    "bullish_count": 28,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "地平线机器人",
+    "stock_code": "9660.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "自动驾驶",
+    "report_count": 39,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 18,
+      "增持": 6
+    },
+    "actions": {
+      "维持": 9,
+      "上调": 1
+    },
+    "bullish_count": 24,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "特斯拉",
+    "stock_code": "TSLA.US",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 36,
+    "broker_count": 10,
+    "brokers": [
+      "Canaccord",
+      "TD Cowen",
+      "奥本海默",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 7,
+      "卖出": 2
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 3
+    },
+    "bullish_count": 2,
+    "neutral_count": 7,
+    "bearish_count": 2,
+    "consensus": "观点分歧",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "快手科技",
+    "stock_code": "1024.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 36,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 5,
+      "买入": 16,
+      "中性": 5
+    },
+    "actions": {
+      "维持": 4,
+      "上调": 2,
+      "下调": 4,
+      "首次覆盖": 1
+    },
+    "bullish_count": 21,
+    "neutral_count": 5,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "阿里巴巴",
+    "stock_code": "BABA.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 35,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 14,
+      "中性": 5,
+      "增持": 3
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 17,
+    "neutral_count": 5,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-07"
+  },
+  {
+    "company_name": "Amazon",
+    "stock_code": "AMZN.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 34,
+    "broker_count": 11,
+    "brokers": [
+      "BMO",
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 16,
+      "中性": 1,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 18,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "SpaceX",
+    "stock_code": "SPCX.US",
+    "industry_l1": "工业与制造",
+    "industry_l2": "国防与航空航天",
+    "report_count": 34,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 2,
+      "中性": 1
+    },
+    "actions": {
+      "首次覆盖": 3,
+      "维持": 4
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-15"
+  },
+  {
+    "company_name": "百度",
+    "stock_code": "BIDU.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 34,
+    "broker_count": 8,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 21,
+      "中性": 1,
+      "减持": 1
+    },
+    "actions": {
+      "维持": 1,
+      "下调": 1
+    },
+    "bullish_count": 21,
+    "neutral_count": 1,
+    "bearish_count": 1,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-20"
+  },
+  {
+    "company_name": "潍柴动力",
+    "stock_code": "000338.SZ",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "基础材料",
+    "report_count": 34,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 19,
+      "上调": 1,
+      "增持": 2
+    },
+    "actions": {
+      "上调": 4,
+      "维持": 6
+    },
+    "bullish_count": 21,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "Adobe",
+    "stock_code": "ADBE.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI应用",
+    "report_count": 31,
+    "broker_count": 14,
+    "brokers": [
+      "BMO",
+      "KeyBanc",
+      "RBC",
+      "Stifel",
+      "TD Cowen",
+      "伯恩斯坦",
+      "奥本海默",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 5,
+      "买入": 6,
+      "中性": 5,
+      "卖出": 2
+    },
+    "actions": {
+      "下调": 1
+    },
+    "bullish_count": 11,
+    "neutral_count": 5,
+    "bearish_count": 2,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "Salesforce",
+    "stock_code": "CRM.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "软件与SaaS",
+    "report_count": 31,
+    "broker_count": 12,
+    "brokers": [
+      "BMO",
+      "Cantor Fitzgerald",
+      "RBC",
+      "伯恩斯坦",
+      "奥本海默",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7,
+      "增持": 4,
+      "中性": 3,
+      "减持": 1
+    },
+    "actions": {
+      "下调": 1,
+      "上调": 2,
+      "维持": 1
+    },
+    "bullish_count": 11,
+    "neutral_count": 3,
+    "bearish_count": 1,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "小鹏汽车",
+    "stock_code": "9868.HK",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 31,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "晨星",
+      "杰富瑞",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 15,
+      "增持": 4
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 19,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "恒瑞医药",
+    "stock_code": "600276",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 30,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 16,
+      "增持": 4
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 6,
+      "下调": 1
+    },
+    "bullish_count": 20,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "联发科",
+    "stock_code": "2454.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 30,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 13,
+      "增持": 8,
+      "中性": 2
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 10
+    },
+    "bullish_count": 21,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "Micron Technology",
+    "stock_code": "MU.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 29,
+    "broker_count": 10,
+    "brokers": [
+      "KeyBanc",
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "里昂",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8,
+      "增持": 6,
+      "上调": 1,
+      "中性": 3
+    },
+    "actions": {
+      "上调": 4,
+      "维持": 6,
+      "下调": 1
+    },
+    "bullish_count": 14,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "Netflix",
+    "stock_code": "NFLX.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 29,
+    "broker_count": 8,
+    "brokers": [
+      "Canaccord",
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8,
+      "中性": 5,
+      "增持": 5
+    },
+    "actions": {
+      "维持": 4,
+      "上调": 1
+    },
+    "bullish_count": 13,
+    "neutral_count": 5,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-07-17"
+  },
+  {
+    "company_name": "沃尔玛",
+    "stock_code": "WMT.US",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 29,
+    "broker_count": 6,
+    "brokers": [
+      "KeyBanc",
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 5,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 3,
+      "维持": 1
+    },
+    "bullish_count": 8,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-15"
+  },
+  {
+    "company_name": "理想汽车",
+    "stock_code": "2015.HK",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 26,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "下调": 1,
+      "中性": 10,
+      "买入": 4,
+      "减持": 1
+    },
+    "actions": {
+      "下调": 4,
+      "维持": 5,
+      "上调": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 10,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "DISCO",
+    "stock_code": "6146.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 26,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 4,
+      "买入": 15,
+      "中性": 2
+    },
+    "actions": {
+      "维持": 8,
+      "上调": 1
+    },
+    "bullish_count": 19,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "村田制作所",
+    "stock_code": "6981.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 26,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 14,
+      "增持": 3,
+      "中性": 2
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 6,
+      "下调": 1
+    },
+    "bullish_count": 17,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "Nike",
+    "stock_code": "NKE.US",
+    "industry_l1": "消费",
+    "industry_l2": "服装与运动户外",
+    "report_count": 25,
+    "broker_count": 12,
+    "brokers": [
+      "Evercore ISI",
+      "KeyBanc",
+      "RBC",
+      "伯恩斯坦",
+      "奥本海默",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 5,
+      "中性": 4
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 8,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "GDS",
+    "stock_code": "GDS.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 25,
+    "broker_count": 8,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 12,
+      "中性": 1,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 5,
+      "上调": 1
+    },
+    "bullish_count": 13,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "ServiceNow",
+    "stock_code": "NOW.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 25,
+    "broker_count": 8,
+    "brokers": [
+      "Canaccord",
+      "RBC",
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 10,
+      "增持": 5,
+      "卖出": 1,
+      "中性": 2
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 1
+    },
+    "bullish_count": 15,
+    "neutral_count": 2,
+    "bearish_count": 1,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "拼多多",
+    "stock_code": "PDD.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 25,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 10,
+      "买入": 5,
+      "增持": 2
+    },
+    "actions": {
+      "下调": 2,
+      "维持": 2,
+      "上调": 1,
+      "首次覆盖": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 10,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "紫金矿业",
+    "stock_code": "2899.HK",
+    "industry_l1": "贵金属与矿业",
+    "industry_l2": "矿业",
+    "report_count": 25,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 13,
+      "增持": 5
+    },
+    "actions": {
+      "维持": 4,
+      "上调": 1
+    },
+    "bullish_count": 18,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "Carnival",
+    "stock_code": "CCL",
+    "industry_l1": "消费",
+    "industry_l2": "消费服务",
+    "report_count": 24,
+    "broker_count": 9,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 12,
+      "增持": 4,
+      "中性": 2
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 16,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-07-30"
+  },
+  {
+    "company_name": "老铺黄金",
+    "stock_code": "6181.HK",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 24,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8,
+      "增持": 2
+    },
+    "actions": {
+      "下调": 2,
+      "维持": 4
+    },
+    "bullish_count": 10,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "阳光电源",
+    "stock_code": "300274.SZ",
+    "industry_l1": "能源",
+    "industry_l2": "光伏与风电",
+    "report_count": 24,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 7,
+      "买入": 4,
+      "中性": 3
+    },
+    "actions": {
+      "维持": 4,
+      "首次覆盖": 1
+    },
+    "bullish_count": 11,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "Pfizer",
+    "stock_code": "PFE.US",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 23,
+    "broker_count": 9,
+    "brokers": [
+      "BMO",
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "中性": 8,
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 3,
+    "neutral_count": 8,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-05"
+  },
+  {
+    "company_name": "Sanofi",
+    "stock_code": "SASY.PA",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 23,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 11,
+      "中性": 6
+    },
+    "actions": {
+      "维持": 1,
+      "上调": 1
+    },
+    "bullish_count": 12,
+    "neutral_count": 6,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "华虹半导体",
+    "stock_code": "1347.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-制造封测",
+    "report_count": 23,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "杰富瑞",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 11,
+      "减持": 2,
+      "中性": 6,
+      "卖出": 1
+    },
+    "actions": {
+      "维持": 6,
+      "上调": 1
+    },
+    "bullish_count": 11,
+    "neutral_count": 6,
+    "bearish_count": 3,
+    "consensus": "观点分歧",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "药明康德",
+    "stock_code": "2359.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "CXO与研发外包",
+    "report_count": 23,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 6
+    },
+    "bullish_count": 10,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-12"
+  },
+  {
+    "company_name": "信达生物",
+    "stock_code": "1801.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 23,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 13,
+      "增持": 3
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 16,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-26"
+  },
+  {
+    "company_name": "美的集团",
+    "stock_code": "000333.SZ",
+    "industry_l1": "消费",
+    "industry_l2": "家用电器与智能家居",
+    "report_count": 23,
+    "broker_count": 7,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 14,
+      "增持": 3
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 17,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "联想集团",
+    "stock_code": "0992.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "消费电子",
+    "report_count": 23,
+    "broker_count": 7,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "下调": 1,
+      "买入": 11,
+      "中性": 4,
+      "增持": 1
+    },
+    "actions": {
+      "下调": 1,
+      "维持": 8,
+      "上调": 3
+    },
+    "bullish_count": 12,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "药明生物",
+    "stock_code": "2269.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "CXO与研发外包",
+    "report_count": 22,
+    "broker_count": 7,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "增持": 4,
+      "中性": 2
+    },
+    "actions": {
+      "维持": 9,
+      "下调": 1,
+      "上调": 2
+    },
+    "bullish_count": 9,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "网易",
+    "stock_code": "NTES.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "数字媒体与娱乐",
+    "report_count": 21,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 4,
+      "买入": 11
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 15,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-15"
+  },
+  {
+    "company_name": "TDK",
+    "stock_code": "6762.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 21,
+    "broker_count": 7,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 9,
+      "买入": 8
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 17,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-13"
+  },
+  {
+    "company_name": "特斯拉公司",
+    "stock_code": "TSLA.US",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 21,
+    "broker_count": 4,
+    "brokers": [
+      "巴克莱",
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 11,
+      "卖出": 2
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 11,
+    "bearish_count": 2,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "康方生物",
+    "stock_code": "9926.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 20,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {},
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-13"
+  },
+  {
+    "company_name": "Snowflake",
+    "stock_code": "SNOW.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 19,
+    "broker_count": 13,
+    "brokers": [
+      "Cantor Fitzgerald",
+      "KeyBanc",
+      "RBC",
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "晨星",
+      "杰富瑞",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 4,
+      "买入": 5
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 9,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "FedEx",
+    "stock_code": "FDX.US",
+    "industry_l1": "交通运输",
+    "industry_l2": "物流与快递",
+    "report_count": 19,
+    "broker_count": 12,
+    "brokers": [
+      "Stifel",
+      "伯恩斯坦",
+      "奥本海默",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 12,
+      "中性": 3
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 15,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-06-24"
+  },
+  {
+    "company_name": "中际旭创",
+    "stock_code": "300308.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 19,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8
+    },
+    "actions": {
+      "上调": 8,
+      "首次覆盖": 1
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-07"
+  },
+  {
+    "company_name": "胜宏科技",
+    "stock_code": "300476.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 19,
+    "broker_count": 4,
+    "brokers": [
+      "摩根大通",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 9
+    },
+    "actions": {
+      "上调": 4,
+      "首次覆盖": 1,
+      "维持": 6
+    },
+    "bullish_count": 11,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "General Mills",
+    "stock_code": "GIS.N",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 18,
+    "broker_count": 10,
+    "brokers": [
+      "RBC",
+      "TD Cowen",
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银"
+    ],
+    "ratings": {
+      "中性": 8,
+      "卖出": 2,
+      "增持": 1,
+      "买入": 1,
+      "减持": 3
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 8,
+    "bearish_count": 5,
+    "consensus": "观点分歧",
+    "latest_date": "2025-12-22"
+  },
+  {
+    "company_name": "CoreWeave",
+    "stock_code": "CRWV.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI应用",
+    "report_count": 18,
+    "broker_count": 7,
+    "brokers": [
+      "Stifel",
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "美银"
+    ],
+    "ratings": {
+      "中性": 4,
+      "卖出": 3,
+      "买入": 1,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 2,
+    "neutral_count": 4,
+    "bearish_count": 3,
+    "consensus": "观点分歧",
+    "latest_date": "2026-08-18"
+  },
+  {
+    "company_name": "哔哩哔哩",
+    "stock_code": "BILI.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "数字媒体与娱乐",
+    "report_count": 18,
+    "broker_count": 5,
+    "brokers": [
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 4,
+      "中性": 2,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 7,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-07"
+  },
+  {
+    "company_name": "富途控股",
+    "stock_code": "FUTU.US",
+    "industry_l1": "金融",
+    "industry_l2": "证券与资管",
+    "report_count": 18,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 5,
+      "增持": 1,
+      "买入": 2
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 5,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "Boeing",
+    "stock_code": "BA",
+    "industry_l1": "工业与制造",
+    "industry_l2": "国防与航空航天",
+    "report_count": 17,
+    "broker_count": 7,
+    "brokers": [
+      "RBC",
+      "伯恩斯坦",
+      "德银",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 10,
+      "增持": 2,
+      "中性": 1
+    },
+    "actions": {},
+    "bullish_count": 12,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "味之素",
+    "stock_code": "2802.T",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 17,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6,
+      "中性": 1,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 5,
+      "上调": 2
+    },
+    "bullish_count": 8,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "阿斯利康",
+    "stock_code": "AZN.L",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 17,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 1,
+      "买入": 2,
+      "卖出": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 1,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "生益科技",
+    "stock_code": "600183.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 17,
+    "broker_count": 5,
+    "brokers": [
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 10
+    },
+    "actions": {
+      "维持": 8,
+      "上调": 3
+    },
+    "bullish_count": 10,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-19"
+  },
+  {
+    "company_name": "美图公司",
+    "stock_code": "1357.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 17,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 11,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 3,
+      "首次覆盖": 1
+    },
+    "bullish_count": 13,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "世纪互联",
+    "stock_code": "VNET.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 16,
+    "broker_count": 7,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 3,
+      "首次覆盖": 1
+    },
+    "bullish_count": 8,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "中芯国际",
+    "stock_code": "0981.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-制造封测",
+    "report_count": 16,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8,
+      "中性": 4,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 5,
+      "上调": 1
+    },
+    "bullish_count": 9,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-16"
+  },
+  {
+    "company_name": "欧莱雅",
+    "stock_code": "OREP.PA",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 16,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "卖出": 1,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 2,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "紫金黄金国际",
+    "stock_code": "2259.HK",
+    "industry_l1": "贵金属与矿业",
+    "industry_l2": "黄金与贵金属",
+    "report_count": 16,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "花旗"
+    ],
+    "ratings": {
+      "首次覆盖": 1,
+      "增持": 3,
+      "买入": 7
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 10,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "高通",
+    "stock_code": "QCOM.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 16,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "中性": 2,
+      "买入": 1
+    },
+    "actions": {
+      "上调": 2
+    },
+    "bullish_count": 2,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "香港交易所",
+    "stock_code": "0388.HK",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "利率与外汇",
+    "report_count": 16,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 6
+    },
+    "bullish_count": 8,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "NEXTracker",
+    "stock_code": "NXT.US",
+    "industry_l1": "能源",
+    "industry_l2": "光伏与风电",
+    "report_count": 15,
+    "broker_count": 7,
+    "brokers": [
+      "RBC",
+      "德银",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 10,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 13,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-05-29"
+  },
+  {
+    "company_name": "Phillips 66",
+    "stock_code": "PSX.US",
+    "industry_l1": "能源",
+    "industry_l2": "石油与天然气",
+    "report_count": 15,
+    "broker_count": 7,
+    "brokers": [
+      "BMO",
+      "Evercore ISI",
+      "Piper Sandler",
+      "巴克莱",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银"
+    ],
+    "ratings": {
+      "中性": 7,
+      "增持": 3,
+      "买入": 3,
+      "卖出": 1
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 7,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2025-12-16"
+  },
+  {
+    "company_name": "中金公司",
+    "stock_code": "3908.HK",
+    "industry_l1": "金融",
+    "industry_l2": "证券与资管",
+    "report_count": 15,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 7
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 10,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "施耐德电气",
+    "stock_code": "SCHN.PA",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 15,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 4,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-21"
+  },
+  {
+    "company_name": "李宁",
+    "stock_code": "2331.HK",
+    "industry_l1": "消费",
+    "industry_l2": "服装与运动户外",
+    "report_count": 14,
+    "broker_count": 7,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 7,
+      "上调": 1,
+      "下调": 2
+    },
+    "bullish_count": 8,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "阿里巴巴集团",
+    "stock_code": "BABA.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 14,
+    "broker_count": 7,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 9,
+      "中性": 2,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 11,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-07-08"
+  },
+  {
+    "company_name": "Shriram Finance",
+    "stock_code": "SHMF.NS",
+    "industry_l1": "金融",
+    "industry_l2": "银行",
+    "report_count": 14,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "野村"
+    ],
+    "ratings": {
+      "买入": 8,
+      "增持": 4
+    },
+    "actions": {},
+    "bullish_count": 12,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-30"
+  },
+  {
+    "company_name": "Treasury Wine Estates",
+    "stock_code": "TWE.AX",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 14,
+    "broker_count": 6,
+    "brokers": [
+      "RBC",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗"
+    ],
+    "ratings": {
+      "卖出": 2,
+      "增持": 5,
+      "中性": 4,
+      "买入": 1
+    },
+    "actions": {
+      "下调": 3
+    },
+    "bullish_count": 6,
+    "neutral_count": 4,
+    "bearish_count": 2,
+    "consensus": "观点分歧",
+    "latest_date": "2025-12-17"
+  },
+  {
+    "company_name": "深南电路",
+    "stock_code": "002916.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 14,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 2
+    },
+    "bullish_count": 8,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "Neurocrine Biosciences",
+    "stock_code": "NBIX",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 13,
+    "broker_count": 10,
+    "brokers": [
+      "Canaccord",
+      "Cantor Fitzgerald",
+      "RBC",
+      "TD Cowen",
+      "奥本海默",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银"
+    ],
+    "ratings": {
+      "增持": 5,
+      "买入": 8
+    },
+    "actions": {},
+    "bullish_count": 13,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-22"
+  },
+  {
+    "company_name": "京东",
+    "stock_code": "JD.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 13,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "减持": 1,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 1,
+      "首次覆盖": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 1,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "英特尔",
+    "stock_code": "INTC.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 13,
+    "broker_count": 8,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 1,
+      "中性": 2,
+      "减持": 2
+    },
+    "actions": {
+      "上调": 1,
+      "首次覆盖": 1
+    },
+    "bullish_count": 1,
+    "neutral_count": 2,
+    "bearish_count": 2,
+    "consensus": "谨慎看空",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "无特定目标公司",
+    "stock_code": "",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "利率与外汇",
+    "report_count": 13,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-05-31"
+  },
+  {
+    "company_name": "药明合联",
+    "stock_code": "2268.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "CXO与研发外包",
+    "report_count": 13,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "增持": 3
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "闪迪",
+    "stock_code": "SNDK.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 13,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "上调": 2,
+      "买入": 5
+    },
+    "actions": {
+      "上调": 3,
+      "维持": 6
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "argenx",
+    "stock_code": "ARGX",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 12,
+    "broker_count": 10,
+    "brokers": [
+      "RBC",
+      "Truist",
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 10,
+      "中性": 1,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 11,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-17"
+  },
+  {
+    "company_name": "IBM",
+    "stock_code": "IBM.US",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "软件与SaaS",
+    "report_count": 12,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根士丹利",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "减持": 2,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 1,
+      "下调": 2
+    },
+    "bullish_count": 0,
+    "neutral_count": 1,
+    "bearish_count": 2,
+    "consensus": "谨慎看空",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "希捷科技",
+    "stock_code": "STX.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 12,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 2
+    },
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "立讯精密",
+    "stock_code": "002475.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 12,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 4,
+      "上调": 1
+    },
+    "bullish_count": 9,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "Samsung Electro-Mechanics",
+    "stock_code": "009150.KS",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 12,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8,
+      "增持": 3
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 4
+    },
+    "bullish_count": 11,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "Lamb Weston",
+    "stock_code": "LW.N",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 12,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根大通",
+      "杰富瑞"
+    ],
+    "ratings": {
+      "中性": 9,
+      "买入": 3
+    },
+    "actions": {},
+    "bullish_count": 3,
+    "neutral_count": 9,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-23"
+  },
+  {
+    "company_name": "Soitec",
+    "stock_code": "SOIT.PA",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "功率与模拟半导体",
+    "report_count": 12,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "美银"
+    ],
+    "ratings": {
+      "中性": 1,
+      "增持": 1,
+      "买入": 1
+    },
+    "actions": {
+      "维持": 1,
+      "下调": 1,
+      "上调": 4
+    },
+    "bullish_count": 2,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "思源电气",
+    "stock_code": "002028.SZ",
+    "industry_l1": "能源",
+    "industry_l2": "石油与天然气",
+    "report_count": 12,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 4
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "思科",
+    "stock_code": "CSCO.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "通信与运营商",
+    "report_count": 12,
+    "broker_count": 5,
+    "brokers": [
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 4,
+      "买入": 1,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "智谱",
+    "stock_code": "2513.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI应用",
+    "report_count": 12,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 4,
+      "增持": 3
+    },
+    "actions": {
+      "上调": 4,
+      "维持": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "澜起科技",
+    "stock_code": "688008.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 12,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8
+    },
+    "actions": {
+      "维持": 6,
+      "首次覆盖": 1
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-30"
+  },
+  {
+    "company_name": "长飞光纤光缆",
+    "stock_code": "6869.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 12,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "杰富瑞",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 4,
+      "增持": 2
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 3,
+      "下调": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "中国生物制药",
+    "stock_code": "1177.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "CXO与研发外包",
+    "report_count": 12,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "应流股份",
+    "stock_code": "603308.SH",
+    "industry_l1": "工业与制造",
+    "industry_l2": "国防与航空航天",
+    "report_count": 12,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 4,
+      "买入": 3
+    },
+    "actions": {
+      "首次覆盖": 2,
+      "维持": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "汇川技术",
+    "stock_code": "300124.SZ",
+    "industry_l1": "工业与制造",
+    "industry_l2": "机器人与自动化",
+    "report_count": 12,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 5
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "文远知行",
+    "stock_code": "WRD.US",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "自动驾驶",
+    "report_count": 11,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 3,
+      "首次覆盖": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "蔚来",
+    "stock_code": "9866.HK",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 11,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "汇丰",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "买入": 4,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 5,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "Victoria's Secret",
+    "stock_code": "VSCO.US",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 7
+    },
+    "actions": {},
+    "bullish_count": 9,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-19"
+  },
+  {
+    "company_name": "三花智控",
+    "stock_code": "002050.SZ",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "汽车智能化与部件",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "东鹏饮料",
+    "stock_code": "605499.SH",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "中国中免",
+    "stock_code": "601888.SH",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 2,
+      "增持": 1
+    },
+    "actions": {
+      "上调": 2,
+      "下调": 1,
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "中微公司",
+    "stock_code": "688012.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7,
+      "增持": 1
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 4
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "恒立液压",
+    "stock_code": "601100.SH",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1,
+      "中性": 2
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "戴尔科技",
+    "stock_code": "DELL.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "策略",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "减持": 2,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 2,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "法拉利",
+    "stock_code": "RACE.MI",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "迈威尔科技",
+    "stock_code": "MRVL.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI基础设施",
+    "report_count": 11,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "买入": 2,
+      "增持": 3
+    },
+    "actions": {
+      "上调": 5,
+      "维持": 4
+    },
+    "bullish_count": 5,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "安踏体育",
+    "stock_code": "2020.HK",
+    "industry_l1": "消费",
+    "industry_l2": "服装与运动户外",
+    "report_count": 11,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "标普500指数",
+    "stock_code": "SPX",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "策略",
+    "report_count": 11,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "上调": 1
+    },
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-05-26"
+  },
+  {
+    "company_name": "科伦博泰生物",
+    "stock_code": "6990.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 11,
+    "broker_count": 4,
+    "brokers": [
+      "摩根大通",
+      "汇丰",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-19"
+  },
+  {
+    "company_name": "ASMPT",
+    "stock_code": "0522.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 11,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 7,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 1,
+    "neutral_count": 7,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-05"
+  },
+  {
+    "company_name": "Meta Platforms Inc",
+    "stock_code": "META.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 11,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "美银"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 5
+    },
+    "actions": {
+      "上调": 2
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "中天科技",
+    "stock_code": "600522.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 11,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 5
+    },
+    "actions": {},
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "小马智行",
+    "stock_code": "PONY.US",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "自动驾驶",
+    "report_count": 11,
+    "broker_count": 3,
+    "brokers": [
+      "德银",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 1
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-02"
+  },
+  {
+    "company_name": "百济神州",
+    "stock_code": "ONC.US",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 11,
+    "broker_count": 3,
+    "brokers": [
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {
+      "上调": 3
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-06"
+  },
+  {
+    "company_name": "松下控股",
+    "stock_code": "6752.T",
+    "industry_l1": "工业与制造",
+    "industry_l2": "储能与电网",
+    "report_count": 11,
+    "broker_count": 2,
+    "brokers": [
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8
+    },
+    "actions": {
+      "维持": 6
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "Cytokinetics",
+    "stock_code": "CYTK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 10,
+    "broker_count": 9,
+    "brokers": [
+      "Cantor Fitzgerald",
+      "Citizens",
+      "RBC",
+      "Stifel",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "上调": 1,
+      "中性": 1,
+      "增持": 2
+    },
+    "actions": {},
+    "bullish_count": 7,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-22"
+  },
+  {
+    "company_name": "Meta Platforms",
+    "stock_code": "META.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 10,
+    "broker_count": 9,
+    "brokers": [
+      "BMO",
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 1,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 1,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2027-07-30"
+  },
+  {
+    "company_name": "Volaris",
+    "stock_code": "VOLARA.MX",
+    "industry_l1": "工业与制造",
+    "industry_l2": "航空运输",
+    "report_count": 10,
+    "broker_count": 7,
+    "brokers": [
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "买入": 5,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-04-05"
+  },
+  {
+    "company_name": "纬创",
+    "stock_code": "3231.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 10,
+    "broker_count": 7,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "中性": 1,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 4,
+      "上调": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "雅诗兰黛",
+    "stock_code": "EL.US",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 10,
+    "broker_count": 7,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-25"
+  },
+  {
+    "company_name": "Western Digital",
+    "stock_code": "WDC.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 10,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "美银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "中性": 2
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-06"
+  },
+  {
+    "company_name": "历峰集团",
+    "stock_code": "CFR.SW",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 10,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 2
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-07-16"
+  },
+  {
+    "company_name": "Summit Therapeutics Inc.",
+    "stock_code": "SMMT",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "Cantor Fitzgerald",
+      "Citizens",
+      "Truist",
+      "伯恩斯坦",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 4,
+      "卖出": 1
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 1,
+    "consensus": "强力看多",
+    "latest_date": "2026-06-01"
+  },
+  {
+    "company_name": "友邦保险",
+    "stock_code": "1299.HK",
+    "industry_l1": "金融",
+    "industry_l2": "保险",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "埃斯顿",
+    "stock_code": "002747.SZ",
+    "industry_l1": "工业与制造",
+    "industry_l2": "机器人与自动化",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "卖出": 1,
+      "增持": 1
+    },
+    "actions": {
+      "首次覆盖": 1,
+      "维持": 3
+    },
+    "bullish_count": 1,
+    "neutral_count": 2,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2026-08-25"
+  },
+  {
+    "company_name": "建滔积层板",
+    "stock_code": "1888.HK",
+    "industry_l1": "材料与化工",
+    "industry_l2": "基础材料",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {
+      "上调": 4
+    },
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "携程网",
+    "stock_code": "TCOM.US",
+    "industry_l1": "消费",
+    "industry_l2": "消费服务",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "日本央行",
+    "stock_code": "BoJ",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "宏观经济",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-05-21"
+  },
+  {
+    "company_name": "金山云",
+    "stock_code": "KC.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI应用",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "杰富瑞",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-01"
+  },
+  {
+    "company_name": "霸王茶姬",
+    "stock_code": "CHA.US",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 10,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 2,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 2,
+      "首次覆盖": 1,
+      "下调": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "农夫山泉",
+    "stock_code": "9633.HK",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 10,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "北方华创",
+    "stock_code": "002371.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 10,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "汇丰",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-27"
+  },
+  {
+    "company_name": "博柏利",
+    "stock_code": "BRBY.L",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 10,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根士丹利",
+      "瑞银"
+    ],
+    "ratings": {
+      "中性": 1,
+      "增持": 4,
+      "买入": 2
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 1
+    },
+    "bullish_count": 6,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-07-17"
+  },
+  {
+    "company_name": "同程旅行",
+    "stock_code": "0780.HK",
+    "industry_l1": "消费",
+    "industry_l2": "消费服务",
+    "report_count": 10,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 2,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 3,
+      "下调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-25"
+  },
+  {
+    "company_name": "国巨",
+    "stock_code": "2327.TW",
+    "industry_l1": "材料与化工",
+    "industry_l2": "基础材料",
+    "report_count": 10,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 2
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 1,
+      "下调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-04"
+  },
+  {
+    "company_name": "禾赛集团",
+    "stock_code": "HSAI.US",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "自动驾驶",
+    "report_count": 10,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-01"
+  },
+  {
+    "company_name": "三菱电机",
+    "stock_code": "6503.T",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 10,
+    "broker_count": 2,
+    "brokers": [
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 4
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-21"
+  },
+  {
+    "company_name": "中远海能",
+    "stock_code": "1138.HK",
+    "industry_l1": "交通运输",
+    "industry_l2": "航运与港口",
+    "report_count": 10,
+    "broker_count": 2,
+    "brokers": [
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5
+    },
+    "actions": {
+      "下调": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "任天堂",
+    "stock_code": "7974.T",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 9,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "中性": 1,
+      "增持": 1,
+      "卖出": 1
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 1,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "泰格医药",
+    "stock_code": "300347.SZ",
+    "industry_l1": "医疗健康",
+    "industry_l2": "CXO与研发外包",
+    "report_count": 9,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "超威半导体",
+    "stock_code": "AMD.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 9,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "CrowdStrike",
+    "stock_code": "CRWD.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "Cantor Fitzgerald",
+      "摩根士丹利",
+      "摩根大通",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 4,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 1,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-13"
+  },
+  {
+    "company_name": "MiniMax",
+    "stock_code": "0100.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI应用",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "汇丰",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "Reckitt",
+    "stock_code": "RKT.L",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 6
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 6,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-19"
+  },
+  {
+    "company_name": "万华化学",
+    "stock_code": "600309",
+    "industry_l1": "材料与化工",
+    "industry_l2": "化工",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6,
+      "增持": 1
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-26"
+  },
+  {
+    "company_name": "大立光",
+    "stock_code": "3008.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "瑞银",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 2
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-07-14"
+  },
+  {
+    "company_name": "应用材料",
+    "stock_code": "AMAT.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 1
+    },
+    "actions": {},
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "思科系统",
+    "stock_code": "CSCO.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "通信与运营商",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "绿的谐波",
+    "stock_code": "688017.SH",
+    "industry_l1": "工业与制造",
+    "industry_l2": "机器人与自动化",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 2
+    },
+    "actions": {
+      "上调": 3,
+      "维持": 3
+    },
+    "bullish_count": 2,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "舜宇光学",
+    "stock_code": "2382.HK",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "消费电子",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "汇丰",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 5,
+      "买入": 1
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 2
+    },
+    "bullish_count": 1,
+    "neutral_count": 5,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "雀巢",
+    "stock_code": "NESN.S",
+    "industry_l1": "消费",
+    "industry_l2": "必选消费",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "巴克莱",
+      "德银",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "买入": 2
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 2,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "鸿劲精密",
+    "stock_code": "7769.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 9,
+    "broker_count": 5,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 3
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "BRP Inc.",
+    "stock_code": "DOO.TSX",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "互联网平台",
+    "report_count": 9,
+    "broker_count": 4,
+    "brokers": [
+      "BMO",
+      "RBC",
+      "Stifel",
+      "TD Cowen"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 5
+    },
+    "actions": {},
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-16"
+  },
+  {
+    "company_name": "Coty",
+    "stock_code": "COTY.N",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 9,
+    "broker_count": 4,
+    "brokers": [
+      "巴克莱",
+      "德银",
+      "摩根大通",
+      "杰富瑞"
+    ],
+    "ratings": {
+      "中性": 5,
+      "减持": 1,
+      "增持": 1,
+      "卖出": 2
+    },
+    "actions": {},
+    "bullish_count": 1,
+    "neutral_count": 5,
+    "bearish_count": 3,
+    "consensus": "观点分歧",
+    "latest_date": "2025-12-22"
+  },
+  {
+    "company_name": "LVMH",
+    "stock_code": "LVMH.PA",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 9,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {
+      "下调": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "亿纬锂能",
+    "stock_code": "300014.SZ",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "电动车与电池",
+    "report_count": 9,
+    "broker_count": 4,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 3,
+      "买入": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 1,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "巨子生物",
+    "stock_code": "2367.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "医美与消费医疗",
+    "report_count": 9,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 4
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-12-16"
+  },
+  {
+    "company_name": "诺和诺德",
+    "stock_code": "NOVOB.DC",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 9,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 4,
+      "减持": 1,
+      "卖出": 1
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 4,
+    "bearish_count": 2,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-10"
+  },
+  {
+    "company_name": "Alnylam Pharmaceuticals",
+    "stock_code": "ALNY.OQ",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 9,
+    "broker_count": 3,
+    "brokers": [
+      "BMO",
+      "TD Cowen",
+      "杰富瑞"
+    ],
+    "ratings": {
+      "买入": 9
+    },
+    "actions": {},
+    "bullish_count": 9,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-29"
+  },
+  {
+    "company_name": "九号公司",
+    "stock_code": "689009.SH",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "出行服务",
+    "report_count": 9,
+    "broker_count": 3,
+    "brokers": [
+      "汇丰",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 8
+    },
+    "actions": {
+      "维持": 6
+    },
+    "bullish_count": 8,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "安川电机",
+    "stock_code": "6506.T",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 9,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6
+    },
+    "actions": {
+      "维持": 5
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "新易盛",
+    "stock_code": "300502.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 9,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 1
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-25"
+  },
+  {
+    "company_name": "瑞萨电子",
+    "stock_code": "6723.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 9,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-03"
+  },
+  {
+    "company_name": "金山办公",
+    "stock_code": "688111.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI应用",
+    "report_count": 9,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "减持": 1,
+      "中性": 1,
+      "卖出": 1
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 2,
+    "consensus": "观点分歧",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "颖崴科技",
+    "stock_code": "6515.TW",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "策略",
+    "report_count": 9,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 6
+    },
+    "actions": {
+      "维持": 6,
+      "首次覆盖": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-07"
+  },
+  {
+    "company_name": "罗博特科",
+    "stock_code": "300757.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 9,
+    "broker_count": 2,
+    "brokers": [
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7
+    },
+    "actions": {
+      "维持": 3,
+      "首次覆盖": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "Bunzl",
+    "stock_code": "BNZL.L",
+    "industry_l1": "工业与制造",
+    "industry_l2": "机器人与自动化",
+    "report_count": 8,
+    "broker_count": 8,
+    "brokers": [
+      "Stifel",
+      "伯恩斯坦",
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "卖出": 2,
+      "买入": 1,
+      "中性": 2,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 2,
+    "bearish_count": 2,
+    "consensus": "观点分歧",
+    "latest_date": "2025-12-17"
+  },
+  {
+    "company_name": "DocuSign",
+    "stock_code": "DOCU",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 8,
+    "broker_count": 6,
+    "brokers": [
+      "RBC",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银"
+    ],
+    "ratings": {
+      "中性": 5,
+      "买入": 1,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 5,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-05"
+  },
+  {
+    "company_name": "MongoDB",
+    "stock_code": "MDB.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 8,
+    "broker_count": 6,
+    "brokers": [
+      "BMO",
+      "Cantor Fitzgerald",
+      "RBC",
+      "伯恩斯坦",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 2
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "Paychex",
+    "stock_code": "PAYX.OQ",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "金融科技",
+    "report_count": 8,
+    "broker_count": 6,
+    "brokers": [
+      "TD Cowen",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "花旗"
+    ],
+    "ratings": {
+      "中性": 4,
+      "减持": 3
+    },
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 4,
+    "bearish_count": 3,
+    "consensus": "谨慎看空",
+    "latest_date": "2025-12-22"
+  },
+  {
+    "company_name": "Zscaler",
+    "stock_code": "ZS",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 8,
+    "broker_count": 6,
+    "brokers": [
+      "BMO",
+      "Canaccord",
+      "Cantor Fitzgerald",
+      "RBC",
+      "德银",
+      "美银"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 3,
+      "上调": 1
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-05-27"
+  },
+  {
+    "company_name": "卡特彼勒",
+    "stock_code": "CAT.US",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 8,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗"
+    ],
+    "ratings": {
+      "买入": 3,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-05"
+  },
+  {
+    "company_name": "泛林集团",
+    "stock_code": "LRCX.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 8,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "晨星",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-12"
+  },
+  {
+    "company_name": "迈瑞医疗",
+    "stock_code": "300760",
+    "industry_l1": "医疗健康",
+    "industry_l2": "医疗器械",
+    "report_count": 8,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "Spotify Technology S.A.",
+    "stock_code": "SPOT.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "Citizens",
+      "伯恩斯坦",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "首次覆盖": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "Zillow Group",
+    "stock_code": "ZG.OQ",
+    "industry_l1": "房地产",
+    "industry_l2": "开发与销售",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "RBC",
+      "伯恩斯坦",
+      "摩根士丹利",
+      "杰富瑞",
+      "花旗"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 6
+    },
+    "actions": {},
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-17"
+  },
+  {
+    "company_name": "先导智能",
+    "stock_code": "300450.SZ",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "卖出": 1,
+      "买入": 4,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {
+      "下调": 1,
+      "首次覆盖": 1,
+      "上调": 1,
+      "维持": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 1,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "华明装备",
+    "stock_code": "002270.SZ",
+    "industry_l1": "工业与制造",
+    "industry_l2": "AI基础设施",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 4
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "太阳诱电",
+    "stock_code": "6976.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 2,
+      "下调": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "恩捷股份",
+    "stock_code": "002812.SZ",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "电动车与电池",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "花旗",
+      "野村"
+    ],
+    "ratings": {
+      "增持": 1,
+      "中性": 1,
+      "买入": 2
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 3,
+      "下调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-26"
+  },
+  {
+    "company_name": "敏实集团",
+    "stock_code": "0425.HK",
+    "industry_l1": "工业与制造",
+    "industry_l2": "机器人与自动化",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "中性": 3,
+      "买入": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-04"
+  },
+  {
+    "company_name": "爱尔眼科",
+    "stock_code": "300015.SZ",
+    "industry_l1": "医疗健康",
+    "industry_l2": "医疗服务",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "减持": 1
+    },
+    "actions": {
+      "下调": 1,
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 1,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "福耀玻璃",
+    "stock_code": "600660.SH",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "基础材料",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-01"
+  },
+  {
+    "company_name": "稳懋半导体",
+    "stock_code": "3105.TWO",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "减持": 1,
+      "卖出": 2,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 0,
+    "neutral_count": 1,
+    "bearish_count": 3,
+    "consensus": "谨慎看空",
+    "latest_date": "2026-07-27"
+  },
+  {
+    "company_name": "纬颖科技",
+    "stock_code": "6669.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 8,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-09"
+  },
+  {
+    "company_name": "Conagra Brands",
+    "stock_code": "CAG.N",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 8,
+    "broker_count": 4,
+    "brokers": [
+      "TD Cowen",
+      "巴克莱",
+      "德银",
+      "杰富瑞"
+    ],
+    "ratings": {
+      "中性": 6,
+      "买入": 1,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 6,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-22"
+  },
+  {
+    "company_name": "Meta",
+    "stock_code": "META.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 8,
+    "broker_count": 4,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {},
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-07-30"
+  },
+  {
+    "company_name": "Moderna",
+    "stock_code": "MRNA.US",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 8,
+    "broker_count": 4,
+    "brokers": [
+      "巴克莱",
+      "摩根大通",
+      "杰富瑞",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "Samsara",
+    "stock_code": "IOT.NYSE",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 8,
+    "broker_count": 4,
+    "brokers": [
+      "BMO",
+      "TD Cowen",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 6
+    },
+    "actions": {},
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-06-30"
+  },
+  {
+    "company_name": "平安银行",
+    "stock_code": "000001.SZ",
+    "industry_l1": "金融",
+    "industry_l2": "银行",
+    "report_count": 8,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 4,
+      "增持": 2
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-17"
+  },
+  {
+    "company_name": "礼来",
+    "stock_code": "LLY.US",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 8,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 1,
+      "增持": 2
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-06"
+  },
+  {
+    "company_name": "葛兰素史克",
+    "stock_code": "GSK.L",
+    "industry_l1": "医疗健康",
+    "industry_l2": "银行",
+    "report_count": 8,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 1
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "Cloudflare",
+    "stock_code": "NET.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 1,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-13"
+  },
+  {
+    "company_name": "Lasertec",
+    "stock_code": "6920.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 3,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "Roblox",
+    "stock_code": "RBLX.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "BMO",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "中性": 4
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-13"
+  },
+  {
+    "company_name": "中兴通讯",
+    "stock_code": "0763.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "通信与运营商",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 4
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 0,
+    "neutral_count": 4,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-21"
+  },
+  {
+    "company_name": "亿航智能",
+    "stock_code": "EH.US",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "自动驾驶",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "减持": 2
+    },
+    "actions": {
+      "下调": 1,
+      "维持": 1,
+      "上调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 2,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "华润啤酒",
+    "stock_code": "0291.HK",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {
+      "维持": 3,
+      "下调": 2
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-26"
+  },
+  {
+    "company_name": "南亚电路板",
+    "stock_code": "8046.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 2
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-06"
+  },
+  {
+    "company_name": "南亚科技",
+    "stock_code": "2408.TW",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "半导体-存储",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 2,
+      "增持": 4
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 6
+    },
+    "bullish_count": 6,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-09"
+  },
+  {
+    "company_name": "天数智芯",
+    "stock_code": "9903.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI应用",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 4
+    },
+    "actions": {
+      "维持": 2,
+      "首次覆盖": 1,
+      "上调": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "工业富联",
+    "stock_code": "601138.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6,
+      "增持": 1
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 2
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-11"
+  },
+  {
+    "company_name": "康宁",
+    "stock_code": "GLW.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "通信与运营商",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "花旗"
+    ],
+    "ratings": {
+      "中性": 1,
+      "买入": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 1,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "招商轮船",
+    "stock_code": "601872.SH",
+    "industry_l1": "交通运输",
+    "industry_l2": "航运与港口",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 1,
+      "买入": 1
+    },
+    "actions": {},
+    "bullish_count": 1,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "特锐德",
+    "stock_code": "300001.SZ",
+    "industry_l1": "能源",
+    "industry_l2": "AI基础设施",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "花旗"
+    ],
+    "ratings": {
+      "买入": 2,
+      "增持": 1
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-26"
+  },
+  {
+    "company_name": "礼来公司",
+    "stock_code": "LLY",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "瑞银"
+    ],
+    "ratings": {
+      "增持": 4,
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "联影医疗",
+    "stock_code": "688271.SS",
+    "industry_l1": "医疗健康",
+    "industry_l2": "医疗器械",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-20"
+  },
+  {
+    "company_name": "英业达",
+    "stock_code": "2356.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 8
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 0,
+    "neutral_count": 8,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-27"
+  },
+  {
+    "company_name": "零跑汽车",
+    "stock_code": "9863.HK",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 8,
+    "broker_count": 3,
+    "brokers": [
+      "摩根大通",
+      "汇丰",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {
+      "首次覆盖": 3,
+      "维持": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-01"
+  },
+  {
+    "company_name": "五粮液",
+    "stock_code": "000858",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 8,
+    "broker_count": 2,
+    "brokers": [
+      "伯恩斯坦",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "卖出": 3
+    },
+    "actions": {
+      "维持": 3,
+      "下调": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 3,
+    "consensus": "谨慎看空",
+    "latest_date": "2026-08-31"
+  },
+  {
+    "company_name": "名创优品",
+    "stock_code": "MNSO.US",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 8,
+    "broker_count": 2,
+    "brokers": [
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6
+    },
+    "actions": {
+      "维持": 3,
+      "上调": 1
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-30"
+  },
+  {
+    "company_name": "富士通",
+    "stock_code": "6702.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "软件与SaaS",
+    "report_count": 8,
+    "broker_count": 2,
+    "brokers": [
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "颐海国际",
+    "stock_code": "1579.HK",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 8,
+    "broker_count": 2,
+    "brokers": [
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-26"
+  },
+  {
+    "company_name": "同花顺",
+    "stock_code": "600570.SS",
+    "industry_l1": "金融",
+    "industry_l2": "证券与资管",
+    "report_count": 8,
+    "broker_count": 1,
+    "brokers": [
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-25"
+  },
+  {
+    "company_name": "无特定公司",
+    "stock_code": "",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "策略",
+    "report_count": 7,
+    "broker_count": 7,
+    "brokers": [
+      "Canaccord",
+      "巴克莱",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "野村"
+    ],
+    "ratings": {},
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-04-05"
+  },
+  {
+    "company_name": "Equinix",
+    "stock_code": "EQIX.US",
+    "industry_l1": "房地产",
+    "industry_l2": "开发与销售",
+    "report_count": 7,
+    "broker_count": 6,
+    "brokers": [
+      "伯恩斯坦",
+      "巴克莱",
+      "德银",
+      "摩根大通",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1
+    },
+    "actions": {
+      "上调": 2
+    },
+    "bullish_count": 1,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-03"
+  },
+  {
+    "company_name": "Shopify Inc.",
+    "stock_code": "SHOP.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "证券与资管",
+    "report_count": 7,
+    "broker_count": 6,
+    "brokers": [
+      "TD Cowen",
+      "Truist",
+      "伯恩斯坦",
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "增持": 1,
+      "买入": 1
+    },
+    "actions": {
+      "首次覆盖": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-14"
+  },
+  {
+    "company_name": "创科实业",
+    "stock_code": "0669.HK",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 7,
+    "broker_count": 6,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-05"
+  },
+  {
+    "company_name": "麦当劳",
+    "stock_code": "MCD.US",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 7,
+    "broker_count": 6,
+    "brokers": [
+      "TD Cowen",
+      "伯恩斯坦",
+      "德银",
+      "杰富瑞",
+      "瑞银",
+      "花旗"
+    ],
+    "ratings": {
+      "中性": 1,
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "Arista Networks",
+    "stock_code": "ANET",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "通信与运营商",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "Diageo",
+    "stock_code": "DGE.L",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银"
+    ],
+    "ratings": {
+      "中性": 5,
+      "买入": 1,
+      "减持": 1
+    },
+    "actions": {},
+    "bullish_count": 1,
+    "neutral_count": 5,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2025-12-17"
+  },
+  {
+    "company_name": "Gilead",
+    "stock_code": "GILD",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "Cantor Fitzgerald",
+      "RBC",
+      "德银",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "增持": 1,
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 3,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-06-17"
+  },
+  {
+    "company_name": "Progressive Corporation",
+    "stock_code": "PGR",
+    "industry_l1": "金融",
+    "industry_l2": "保险",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "TD Cowen",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银"
+    ],
+    "ratings": {
+      "中性": 3,
+      "买入": 2,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 3,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-17"
+  },
+  {
+    "company_name": "三一重工",
+    "stock_code": "600031.SH",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "摩根大通",
+      "汇丰",
+      "花旗",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {
+      "首次覆盖": 1,
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-04"
+  },
+  {
+    "company_name": "东京电子",
+    "stock_code": "8035.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-设备",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 3
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-15"
+  },
+  {
+    "company_name": "大族激光",
+    "stock_code": "002008.SZ",
+    "industry_l1": "工业与制造",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 3
+    },
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-21"
+  },
+  {
+    "company_name": "康龙化成",
+    "stock_code": "3759.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "CXO与研发外包",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "德州仪器",
+    "stock_code": "TXN.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 1,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-07-23"
+  },
+  {
+    "company_name": "法拉电子",
+    "stock_code": "600563.SH",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "策略",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "摩根大通",
+      "汇丰",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 2,
+      "买入": 4
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 4,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "美联储",
+    "stock_code": "Fed",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "宏观经济",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 1
+    },
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-05-21"
+  },
+  {
+    "company_name": "铠侠控股",
+    "stock_code": "285A.T",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-存储",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 2,
+      "中性": 2
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-05-31"
+  },
+  {
+    "company_name": "长电科技",
+    "stock_code": "600584.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-制造封测",
+    "report_count": 7,
+    "broker_count": 5,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 2
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 2,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "AppLovin",
+    "stock_code": "APP.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 1,
+      "中性": 2
+    },
+    "actions": {
+      "维持": 2,
+      "下调": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-14"
+  },
+  {
+    "company_name": "B3",
+    "stock_code": "B3SA3.SA",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "策略",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 7
+    },
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 7,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-24"
+  },
+  {
+    "company_name": "Groupe Dynamite Inc.",
+    "stock_code": "GRGD",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "Canaccord",
+      "RBC",
+      "Stifel",
+      "TD Cowen"
+    ],
+    "ratings": {
+      "买入": 5,
+      "上调": 1,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-09-10"
+  },
+  {
+    "company_name": "Ipsen",
+    "stock_code": "IPN.PA",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "巴克莱",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银"
+    ],
+    "ratings": {
+      "中性": 6,
+      "买入": 1
+    },
+    "actions": {},
+    "bullish_count": 1,
+    "neutral_count": 6,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-19"
+  },
+  {
+    "company_name": "Lennar Corporation",
+    "stock_code": "LEN",
+    "industry_l1": "房地产",
+    "industry_l2": "开发与销售",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "RBC",
+      "奥本海默",
+      "瑞银",
+      "美银"
+    ],
+    "ratings": {
+      "中性": 4,
+      "买入": 2,
+      "减持": 1
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 4,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2025-12-17"
+  },
+  {
+    "company_name": "Meta Platforms Inc.",
+    "stock_code": "META.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "巴克莱",
+      "摩根士丹利",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 2
+    },
+    "actions": {},
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-13"
+  },
+  {
+    "company_name": "SAP",
+    "stock_code": "SAPG.DE",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "德银",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "丰田汽车",
+    "stock_code": "7203.T",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "伊利股份",
+    "stock_code": "600887.SH",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "美银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "华住集团",
+    "stock_code": "HTHT.US",
+    "industry_l1": "消费",
+    "industry_l2": "消费服务",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-18"
+  },
+  {
+    "company_name": "双环传动",
+    "stock_code": "002472.SZ",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 1,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-27"
+  },
+  {
+    "company_name": "宁波银行",
+    "stock_code": "002142.SZ",
+    "industry_l1": "金融",
+    "industry_l2": "银行",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "未涉及具体公司",
+    "stock_code": "",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "宏观经济",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "巴克莱",
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-02-18"
+  },
+  {
+    "company_name": "格芯",
+    "stock_code": "GFS.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "德银",
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 3
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-10"
+  },
+  {
+    "company_name": "浙江鼎力",
+    "stock_code": "603338.SH",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "汇丰",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 1,
+      "买入": 2
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 2,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "爱奇艺",
+    "stock_code": "IQ",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 3
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "瑞声科技",
+    "stock_code": "2018.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "消费电子",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 1,
+      "下调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-23"
+  },
+  {
+    "company_name": "申洲国际",
+    "stock_code": "2313.HK",
+    "industry_l1": "消费",
+    "industry_l2": "服装与运动户外",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "德银",
+      "摩根大通",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1
+    },
+    "actions": {
+      "维持": 4
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "蓝思科技",
+    "stock_code": "300433.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "整车与零部件",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-07"
+  },
+  {
+    "company_name": "超微半导体",
+    "stock_code": "AMD.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "软银集团",
+    "stock_code": "9984.T",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "通信与运营商",
+    "report_count": 7,
+    "broker_count": 4,
+    "brokers": [
+      "伯恩斯坦",
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 1
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "Brookfield Asset Management Ltd.",
+    "stock_code": "BAM",
+    "industry_l1": "金融",
+    "industry_l2": "证券与资管",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "Piper Sandler",
+      "RBC",
+      "TD Cowen"
+    ],
+    "ratings": {
+      "买入": 4,
+      "中性": 1,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-09-11"
+  },
+  {
+    "company_name": "Datadog",
+    "stock_code": "DDOG.US",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 2
+    },
+    "actions": {
+      "上调": 2
+    },
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-11"
+  },
+  {
+    "company_name": "Lumentum",
+    "stock_code": "LITE.US",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "通信与运营商",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "花旗"
+    ],
+    "ratings": {
+      "增持": 3
+    },
+    "actions": {
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "Transcontinental Inc.",
+    "stock_code": "TCL.A",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "BMO",
+      "RBC",
+      "TD Cowen"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 3,
+      "中性": 1
+    },
+    "actions": {},
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-09-08"
+  },
+  {
+    "company_name": "lululemon athletica inc.",
+    "stock_code": "LULU",
+    "industry_l1": "消费",
+    "industry_l2": "互联网平台",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "KeyBanc",
+      "Stifel",
+      "奥本海默"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 2,
+      "中性": 2
+    },
+    "actions": {
+      "下调": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 2,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2025-12-29"
+  },
+  {
+    "company_name": "京元电子",
+    "stock_code": "2449.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-制造封测",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "瑞银",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6
+    },
+    "actions": {
+      "维持": 1,
+      "上调": 1
+    },
+    "bullish_count": 6,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-06-06"
+  },
+  {
+    "company_name": "天齐锂业",
+    "stock_code": "002466",
+    "industry_l1": "贵金属与矿业",
+    "industry_l2": "基础金属",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "瑞银"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 3,
+      "中性": 1
+    },
+    "actions": {},
+    "bullish_count": 6,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-04-27"
+  },
+  {
+    "company_name": "寒武纪",
+    "stock_code": "688256.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 4,
+      "增持": 1
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 3
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-24"
+  },
+  {
+    "company_name": "强生",
+    "stock_code": "JNJ.US",
+    "industry_l1": "医疗健康",
+    "industry_l2": "医疗器械",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {
+      "上调": 2
+    },
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-08-25"
+  },
+  {
+    "company_name": "影石创新",
+    "stock_code": "688775.SH",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "数字媒体与娱乐",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根大通",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 6,
+      "中性": 1
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 6,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-30"
+  },
+  {
+    "company_name": "斯达半导",
+    "stock_code": "603290.SH",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "功率与模拟半导体",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "汇丰",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 5
+    },
+    "actions": {
+      "维持": 3,
+      "下调": 1
+    },
+    "bullish_count": 0,
+    "neutral_count": 5,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-17"
+  },
+  {
+    "company_name": "智邦科技",
+    "stock_code": "2345.TW",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "光通信",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "瑞银"
+    ],
+    "ratings": {
+      "增持": 3,
+      "买入": 1
+    },
+    "actions": {
+      "上调": 1,
+      "首次覆盖": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-06-25"
+  },
+  {
+    "company_name": "珀莱雅",
+    "stock_code": "603605.SH",
+    "industry_l1": "消费",
+    "industry_l2": "美妆与奢侈品",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "中性": 1,
+      "买入": 4
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 1
+    },
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-18"
+  },
+  {
+    "company_name": "科伦药业",
+    "stock_code": "002422.SZ",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "瑞银",
+      "高盛"
+    ],
+    "ratings": {
+      "卖出": 1,
+      "中性": 1,
+      "买入": 2
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 2,
+    "neutral_count": 1,
+    "bearish_count": 1,
+    "consensus": "观点分歧",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "翰森制药",
+    "stock_code": "3692.HK",
+    "industry_l1": "医疗健康",
+    "industry_l2": "创新药与生物技术",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {},
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "暂无评级",
+    "latest_date": "2026-09-15"
+  },
+  {
+    "company_name": "英诺赛科",
+    "stock_code": "2577.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "AI基础设施",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根士丹利",
+      "杰富瑞",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "首次覆盖": 1,
+      "维持": 1
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-08"
+  },
+  {
+    "company_name": "诺基亚",
+    "stock_code": "NOKIA.HE",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "摩根大通",
+      "杰富瑞",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "中性": 3
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 1
+    },
+    "bullish_count": 1,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-09-11"
+  },
+  {
+    "company_name": "超微电脑",
+    "stock_code": "SMCI.US",
+    "industry_l1": "宏观与策略",
+    "industry_l2": "利率与外汇",
+    "report_count": 7,
+    "broker_count": 3,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "卖出": 1
+    },
+    "actions": {
+      "上调": 2,
+      "维持": 1
+    },
+    "bullish_count": 1,
+    "neutral_count": 0,
+    "bearish_count": 1,
+    "consensus": "谨慎看空",
+    "latest_date": "2026-08-12"
+  },
+  {
+    "company_name": "Brookfield Corp.",
+    "stock_code": "BN.US",
+    "industry_l1": "金融",
+    "industry_l2": "证券与资管",
+    "report_count": 7,
+    "broker_count": 2,
+    "brokers": [
+      "TD Cowen",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7
+    },
+    "actions": {},
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-12-05"
+  },
+  {
+    "company_name": "Equinor ASA",
+    "stock_code": "EQNR.OL",
+    "industry_l1": "能源",
+    "industry_l2": "石油与天然气",
+    "report_count": 7,
+    "broker_count": 2,
+    "brokers": [
+      "RBC",
+      "瑞银"
+    ],
+    "ratings": {
+      "减持": 2,
+      "卖出": 5
+    },
+    "actions": {},
+    "bullish_count": 0,
+    "neutral_count": 0,
+    "bearish_count": 7,
+    "consensus": "谨慎看空",
+    "latest_date": "2025-12-23"
+  },
+  {
+    "company_name": "松发股份",
+    "stock_code": "603268.SH",
+    "industry_l1": "工业与制造",
+    "industry_l2": "航运与港口",
+    "report_count": 7,
+    "broker_count": 2,
+    "brokers": [
+      "摩根大通",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5
+    },
+    "actions": {
+      "维持": 4,
+      "上调": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-09"
+  },
+  {
+    "company_name": "沪电股份",
+    "stock_code": "002463.SZ",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "PCB与电子元件",
+    "report_count": 7,
+    "broker_count": 2,
+    "brokers": [
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 5
+    },
+    "actions": {
+      "维持": 2,
+      "上调": 2
+    },
+    "bullish_count": 5,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-03"
+  },
+  {
+    "company_name": "百威亚太",
+    "stock_code": "1876.HK",
+    "industry_l1": "消费",
+    "industry_l2": "食品饮料与酒类",
+    "report_count": 7,
+    "broker_count": 2,
+    "brokers": [
+      "伯恩斯坦",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "维持": 3
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-03"
+  },
+  {
+    "company_name": "索尼集团",
+    "stock_code": "6758.T",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 7,
+    "broker_count": 2,
+    "brokers": [
+      "摩根士丹利",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 3
+    },
+    "actions": {
+      "维持": 2
+    },
+    "bullish_count": 3,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-08-21"
+  },
+  {
+    "company_name": "壁仞科技",
+    "stock_code": "6082.HK",
+    "industry_l1": "人工智能与数字经济",
+    "industry_l2": "半导体-芯片设计",
+    "report_count": 7,
+    "broker_count": 1,
+    "brokers": [
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 7
+    },
+    "actions": {
+      "上调": 1,
+      "维持": 4,
+      "首次覆盖": 1
+    },
+    "bullish_count": 7,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-10"
+  },
+  {
+    "company_name": "RH",
+    "stock_code": "NYSE",
+    "industry_l1": "消费",
+    "industry_l2": "零售与餐饮",
+    "report_count": 6,
+    "broker_count": 6,
+    "brokers": [
+      "KeyBanc",
+      "Stifel",
+      "TD Cowen",
+      "奥本海默",
+      "摩根大通",
+      "瑞银"
+    ],
+    "ratings": {
+      "中性": 3,
+      "买入": 2,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 3,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-19"
+  },
+  {
+    "company_name": "Arthur J. Gallagher & Co.",
+    "stock_code": "AJG",
+    "industry_l1": "金融",
+    "industry_l2": "保险",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "Piper Sandler",
+      "TD Cowen",
+      "Truist",
+      "巴克莱",
+      "摩根士丹利"
+    ],
+    "ratings": {
+      "增持": 2,
+      "买入": 2,
+      "中性": 1,
+      "减持": 1
+    },
+    "actions": {},
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 1,
+    "consensus": "积极看多",
+    "latest_date": "2025-12-19"
+  },
+  {
+    "company_name": "GE Vernova",
+    "stock_code": "GEV",
+    "industry_l1": "能源",
+    "industry_l2": "电力设备与电网",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "杰富瑞",
+      "瑞银",
+      "美银"
+    ],
+    "ratings": {
+      "买入": 3,
+      "增持": 1,
+      "中性": 1
+    },
+    "actions": {},
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-15"
+  },
+  {
+    "company_name": "Harbour Energy",
+    "stock_code": "HBR.L",
+    "industry_l1": "能源",
+    "industry_l2": "石油与天然气",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "巴克莱",
+      "摩根大通",
+      "杰富瑞",
+      "美银",
+      "高盛"
+    ],
+    "ratings": {
+      "增持": 1,
+      "中性": 3,
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 3,
+    "neutral_count": 3,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2025-12-29"
+  },
+  {
+    "company_name": "JFrog Ltd.",
+    "stock_code": "FROG",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "AI应用",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "Canaccord",
+      "KeyBanc",
+      "Stifel",
+      "Truist",
+      "奥本海默"
+    ],
+    "ratings": {
+      "增持": 1,
+      "中性": 1,
+      "上调": 1,
+      "买入": 3
+    },
+    "actions": {},
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2025-09-11"
+  },
+  {
+    "company_name": "SMC",
+    "stock_code": "6273.T",
+    "industry_l1": "工业与制造",
+    "industry_l2": "工业设备",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根大通",
+      "里昂",
+      "野村",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "减持": 1
+    },
+    "actions": {
+      "下调": 1
+    },
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 1,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-10"
+  },
+  {
+    "company_name": "宝马",
+    "stock_code": "BMWG.DE",
+    "industry_l1": "汽车与出行",
+    "industry_l2": "整车与零部件",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "杰富瑞",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 1,
+      "中性": 1
+    },
+    "actions": {
+      "下调": 1
+    },
+    "bullish_count": 1,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "中性观望",
+    "latest_date": "2026-08-28"
+  },
+  {
+    "company_name": "西门子",
+    "stock_code": "SIEGn.DE",
+    "industry_l1": "工业与制造",
+    "industry_l2": "机器人与自动化",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "伯恩斯坦",
+      "摩根士丹利",
+      "瑞银",
+      "花旗",
+      "野村"
+    ],
+    "ratings": {
+      "买入": 3,
+      "中性": 1,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 4,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-09-16"
+  },
+  {
+    "company_name": "阿里巴巴集团控股有限公司",
+    "stock_code": "9988.HK",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "互联网平台",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "摩根士丹利",
+      "摩根大通",
+      "杰富瑞",
+      "花旗",
+      "野村"
+    ],
+    "ratings": {
+      "买入": 3,
+      "中性": 1,
+      "增持": 2
+    },
+    "actions": {
+      "上调": 1
+    },
+    "bullish_count": 5,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-03-11"
+  },
+  {
+    "company_name": "黄金",
+    "stock_code": "",
+    "industry_l1": "贵金属与矿业",
+    "industry_l2": "黄金与贵金属",
+    "report_count": 6,
+    "broker_count": 5,
+    "brokers": [
+      "德银",
+      "摩根大通",
+      "瑞银",
+      "花旗",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2
+    },
+    "actions": {},
+    "bullish_count": 2,
+    "neutral_count": 0,
+    "bearish_count": 0,
+    "consensus": "强力看多",
+    "latest_date": "2026-05-20"
+  },
+  {
+    "company_name": "Circle Internet Group",
+    "stock_code": "CRCL",
+    "industry_l1": "科技与互联网",
+    "industry_l2": "金融科技",
+    "report_count": 6,
+    "broker_count": 4,
+    "brokers": [
+      "Canaccord",
+      "伯恩斯坦",
+      "奥本海默",
+      "高盛"
+    ],
+    "ratings": {
+      "买入": 2,
+      "中性": 1,
+      "增持": 1
+    },
+    "actions": {},
+    "bullish_count": 3,
+    "neutral_count": 1,
+    "bearish_count": 0,
+    "consensus": "积极看多",
+    "latest_date": "2026-08-24"
+  }
+]

@@ -1,12 +1,12 @@
 # HANDOFF — 外资研报库与投研英语生态架构
 
-> 最后更新：2026-09-28 · 工作目录：`/Volumes/NAMEZY/外资研报`
+> 最后更新：2026-09-30 · 工作目录：`/Volumes/NAMEZY/外资研报`
 > GitHub 私有仓库：`https://github.com/hongyuanzhou453/foreign-research-reports`
 > 接手第一步：`pwd` 确认在项目根 → 读本文件 → 读 `AGENTS.md` → 读 `README.md`
 
 ## 一句话现状
 
-外资研报智能浏览器 v2.0 已稳定运行在 `http://127.0.0.1:8765`，秒级挂载 34,229 篇研报元数据与全库结构化摘要；**已与「English 精读工坊（Reading Card Studio）」全面双向打通**，支持原汁原味研报英文正文一键抽取、Slicer 智能切片及 AI 精读训练对练；生态提供统一协同启动器 `start_learning_ecosystem.sh`。
+外资研报智能浏览器已全面稳定运行在 `http://127.0.0.1:8765`，秒级挂载 34,229 篇研报元数据与全库 100% 结构化摘要（34,015 篇独立去重研报）；**热点公司多空分歧与观点演变专报门户及 12 大龙头单体深度 HTML 研报均已就绪（路由 `/divergence`）**；前端 SPA（`output/report_browser/`）与投研多维视图（`output/views/`）已纳入 Git 追踪并推送至 GitHub；已与「English 精读工坊（Reading Card Studio）」深度双向打通。
 
 ## 环境红线（换机器必看）
 
@@ -23,6 +23,7 @@
 | Phase 2 config 外置 | ✅ 已完成 | 规则数据统一抽取至 `config/*.yaml`，支持配置热加载与 DAG 调度 |
 | Phase 3 智能投研浏览器 | ✅ 已完成 | `launch_report_browser.py` 提供多维行业树、公司共识、多空立场信号及原生 PDF 唤起 |
 | Phase 4 英语精读生态打通 | ✅ 已完成 | `lib/english_study_extractor.py` 纯净正文抽取；前端双向交互抽屉；协同启动脚本 `start_learning_ecosystem.sh` |
+| Phase 5 热点分歧专报与代码归档 | ✅ 已完成 | 34,229 篇摘要 100% 全覆盖；12大热点公司多空分歧专报门户与关键表格深度解析上线；前端与 views 产物正式纳入 Git 归档 |
 
 数字：根目录 80 个 .py，约 27,650 行。catalogue shim 后根目录代码量已低于重构前 27,792 行；完整实现转入 `lib/` 后，后续还要继续瘦身 fast_lane/RAG/review/status 旧入口。
 
