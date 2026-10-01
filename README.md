@@ -17,10 +17,11 @@
 3. **多维分类与实体识别引擎 (`classify_reports.py`)**：
    - 覆盖 10+ 一级产业、40+ 二级细分赛道；
    - 实体词库与规则外置（`config/` 目录），由 `lib/config_loader.py` 驱动，支持热更新与一致性校验。
-4. **英语精读生态深度联动 (`lib/english_study_extractor.py`)**：
+4. **英语精读与宏观对比生态深度联动 (`lib/english_study_extractor.py`)**：
    - 智能抽取 PDF 前 1~3 页的核心英文正文（Executive Summary / Investment Thesis）；
    - 自动过滤法律免责申明、合规条款、分析师通讯录与图表噪声；
-   - 一键直达 AI 精读教练（`train.html`）或精读制卡工坊（`index.html`），开展 5 轮互动对练与词汇点查。
+   - 提供 `/api/study-curated` 与 `/api/study-pairs` 接口，支持同一标的（英伟达、苹果、特斯拉、美联储等）顶级投行对比对一键装载；
+   - 一键直达 AI 精读教练（`train.html`）开展单篇深度拆解或多篇宏观对比（Comparative Reading），或导入制卡工坊（`index.html`）。
 5. **全自动化工作流与红线守卫 (`refresh_research_library.py`)**：
    - 严格遵循只读契约，数据完整性校验（`integrity.py`）与快速通道审核（`fast_lane.py`）。
 
