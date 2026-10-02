@@ -87,6 +87,7 @@ class ReportDataManager:
         self.companies_consensus: list[dict[str, Any]] = []
         self.stances_data: dict[str, list[dict[str, Any]]] = {}
         self.curated_study: dict[str, list[dict[str, Any]]] = {}
+        self.curated_pairs: list[dict[str, Any]] = []
 
     def load(self) -> None:
         t0 = time.time()
@@ -534,7 +535,12 @@ class ReportBrowserHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/study-pairs":
-            self._send_json({"status": "success", "pairs": DATA_MGR.curated_pairs})
+            q_str = query.get("q", [""])[0].strip()
+            if q_str:
+                dyn_pairs = get_curated_comparative_pairs(DATA_MGR.reports, limit=15, query=q_str)
+                self._send_json({"status": "success", "pairs": dyn_pairs, "query": q_str})
+            else:
+                self._send_json({"status": "success", "pairs": DATA_MGR.curated_pairs})
             return
 
         if path == "/api/extract-study-text":

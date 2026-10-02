@@ -279,11 +279,96 @@ def get_curated_study_reports(reports: list[dict[str, Any]], limit_per_cat: int 
     return categories
 
 
-def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12) -> list[dict[str, Any]]:
+def find_comparative_pairs_for_query(reports: list[dict[str, Any]], query_str: str, limit: int = 12) -> list[dict[str, Any]]:
+    """
+    根据用户输入的关键词（公司名、股票代码、行业或主题），从研报库中动态挖掘两家不同投行的对比研报对。
+    """
+    q = (query_str or "").strip().lower()
+    if not q:
+        return get_curated_comparative_pairs(reports, limit=limit)
+
+    tier1_brokers = ["高盛", "摩根士丹利", "摩根大通", "瑞银", "花旗", "伯恩斯坦", "汇丰", "野村", "中金公司", "中信证券", "杰富瑞", "富瑞", "美银", "巴克莱"]
+
+    # 1. 收集与该 query 匹配的研报
+    matched_by_entity: dict[str, list[dict[str, Any]]] = {}
+    for r in reports:
+        comp = (r.get("company_name", "") or "").lower()
+        code = (r.get("stock_code", "") or "").lower()
+        topic = (r.get("topic", "") or "").lower()
+        l1 = (r.get("industry_l1", "") or "").lower()
+        l2 = (r.get("industry_l2", "") or "").lower()
+
+        if q in comp or q in code or q in topic or q in l1 or q in l2:
+            entity_key = r.get("company_name") or r.get("stock_code") or r.get("topic") or "精选专题"
+            matched_by_entity.setdefault(entity_key, []).append(r)
+
+    pairs: list[dict[str, Any]] = []
+
+    # 2. 遍历每个实体分组，寻找两家不同投行的研报配对
+    for entity, rep_list in matched_by_entity.items():
+        if len(pairs) >= limit:
+            break
+
+        # 优先按第一梯队投行去重
+        by_broker: dict[str, dict[str, Any]] = {}
+        for r in rep_list:
+            b = r.get("broker", "其他机构")
+            if b not in by_broker:
+                by_broker[b] = r
+            else:
+                # 优先保留有明确评级或日期的报告
+                prev = by_broker[b]
+                if not prev.get("rating") and r.get("rating"):
+                    by_broker[b] = r
+
+        # 排序：优先选择第一梯队投行
+        sorted_brokers = sorted(
+            by_broker.keys(),
+            key=lambda brk: 0 if any(tb in brk for tb in tier1_brokers) else 1
+        )
+
+        if len(sorted_brokers) >= 2:
+            r_a = by_broker[sorted_brokers[0]]
+            r_b = by_broker[sorted_brokers[1]]
+
+            # 智能推断分歧主题
+            theme_txt = f"{entity} 机构预期差与投资逻辑分歧"
+            if r_a.get("rating") and r_b.get("rating") and r_a.get("rating") != r_b.get("rating"):
+                theme_txt = f"{entity} 评级分歧（{r_a.get('rating')} vs {r_b.get('rating')}）与估值博弈"
+
+            pairs.append({
+                "pair_id": f"dyn_{len(pairs)+1}_{re.sub(r'[^a-zA-Z0-9]', '', entity)[:10]}",
+                "target": entity,
+                "theme": theme_txt,
+                "report_a": {
+                    "filename": r_a.get("filename"),
+                    "broker": r_a.get("broker"),
+                    "topic": r_a.get("topic"),
+                    "date": r_a.get("date"),
+                    "company_name": r_a.get("company_name"),
+                    "rating": r_a.get("rating"),
+                },
+                "report_b": {
+                    "filename": r_b.get("filename"),
+                    "broker": r_b.get("broker"),
+                    "topic": r_b.get("topic"),
+                    "date": r_b.get("date"),
+                    "company_name": r_b.get("company_name"),
+                    "rating": r_b.get("rating"),
+                },
+            })
+
+    return pairs
+
+
+def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12, query: str | None = None) -> list[dict[str, Any]]:
     """
     从研报库中提取针对同一核心标的（如英伟达、苹果、微软、特斯拉、美联储等）的两家不同顶级投行研报对，
-    专供多篇宏观对比精读模式（Comparative Reading）使用。
+    专供多篇宏观对比精读模式（Comparative Reading）使用。若指定 query，则动态挖掘。
     """
+    if query and query.strip():
+        return find_comparative_pairs_for_query(reports, query_str=query.strip(), limit=limit)
+
     target_configs = [
         {"name": "英伟达 (NVIDIA)", "keys": ["英伟达", "NVDA", "Nvidia"], "theme": "AI 算力与终端生态预期差"},
         {"name": "苹果 (Apple)", "keys": ["苹果", "AAPL", "Apple"], "theme": "端侧智能与生态变现预期差"},
