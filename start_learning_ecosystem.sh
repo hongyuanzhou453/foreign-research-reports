@@ -6,7 +6,7 @@
 
 set -e
 
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPORT_DIR="/Volumes/NAMEZY/外资研报"
 ENGLISH_DIR="/Users/zhouhongyuan/Desktop/English/reading-card-studio"
 
 echo "=================================================================="
@@ -21,9 +21,19 @@ elif command -v python3 >/dev/null 2>&1; then
     PYTHON_CMD="python3"
 fi
 
-# 2. 检查 Node.js
+# 2. 检查 Node.js 与核心目录
 if ! command -v node >/dev/null 2>&1; then
     echo "❌ 错误: 未检测到 Node.js，精读工坊需要 Node >= 18"
+    exit 1
+fi
+
+if [ ! -d "$REPORT_DIR" ]; then
+    echo "❌ 错误: 未检测到外资研报目录 ($REPORT_DIR)"
+    exit 1
+fi
+
+if [ ! -d "$ENGLISH_DIR" ]; then
+    echo "❌ 错误: 未检测到英语精读工坊目录 ($ENGLISH_DIR)"
     exit 1
 fi
 
@@ -41,7 +51,7 @@ echo "⏳ 正在启动服务..."
 
 # 启动 1：外资研报智能浏览器 (8765)
 (
-    cd "$DIR"
+    cd "$REPORT_DIR"
     "$PYTHON_CMD" launch_report_browser.py --port 8765 --no-open
 ) &
 PID_BROWSER=$!

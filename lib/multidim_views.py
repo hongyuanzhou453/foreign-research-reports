@@ -63,16 +63,97 @@ def canonicalize_company(name: str, ticker: str = "") -> str:
     return clean or norm_suffix
 
 
+HOT_COMPANY_DIVERGENCE_MAP: dict[str, str] = {
+    "泡泡玛特": "popmart",
+    "Pop Mart": "popmart",
+    "9992": "popmart",
+    "拼多多": "pdd",
+    "PDD": "pdd",
+    "特斯拉": "tesla",
+    "Tesla": "tesla",
+    "TSLA": "tesla",
+    "宁德时代": "catl",
+    "CATL": "catl",
+    "300750": "catl",
+    "苹果": "apple",
+    "Apple": "apple",
+    "AAPL": "apple",
+    "华虹半导体": "huahong",
+    "华虹": "huahong",
+    "1347": "huahong",
+    "理想汽车": "li_auto",
+    "Li Auto": "li_auto",
+    "2015": "li_auto",
+    "LI": "li_auto",
+    "药明康德": "wuxi",
+    "WuXi AppTec": "wuxi",
+    "2359": "wuxi",
+    "603259": "wuxi",
+    "美团": "meituan",
+    "Meituan": "meituan",
+    "3690": "meituan",
+    "ASML": "asml",
+    "阿斯麦": "asml",
+    "英伟达": "nvda",
+    "NVIDIA": "nvda",
+    "NVDA": "nvda",
+    "小米集团": "xiaomi",
+    "小米": "xiaomi",
+    "Xiaomi": "xiaomi",
+    "1810": "xiaomi",
+}
+
+
+def resolve_divergence_report_id(company_name: str, stock_code: str = "") -> str:
+    """若公司属于 12 大核心多空分歧专报标的，返回对应专报 ID（如 nvda, popmart），否则返回空字符串。"""
+    cname = (company_name or "").strip()
+    if cname in HOT_COMPANY_DIVERGENCE_MAP:
+        return HOT_COMPANY_DIVERGENCE_MAP[cname]
+    canon = canonicalize_company(cname, stock_code)
+    if canon in HOT_COMPANY_DIVERGENCE_MAP:
+        return HOT_COMPANY_DIVERGENCE_MAP[canon]
+    bare_ticker = (stock_code or "").split(".")[0].strip().upper()
+    if bare_ticker and bare_ticker in HOT_COMPANY_DIVERGENCE_MAP:
+        return HOT_COMPANY_DIVERGENCE_MAP[bare_ticker]
+    return ""
+
+
+def normalize_report_stem(filename: str) -> str:
+    """去除文件名尾部的 8~12 位十六进制哈希后缀与 .pdf 扩展名，用于识别同源重复副本。"""
+    stem = (filename or "").strip()
+    if stem.lower().endswith(".pdf"):
+        stem = stem[:-4]
+    stem = re.sub(r"-[0-9a-f]{8,12}$", "", stem, flags=re.IGNORECASE)
+    stem = re.sub(r"\s*\(\d+\)$", "", stem)
+    return stem.strip()
+
+
+def clean_report_topic(topic: str, filename: str = "") -> str:
+    """清理标题尾部残留的 -YYMMDD-hex 或 -YYYYMM 噪声后缀。"""
+    t = (topic or "").strip()
+    if not t and filename:
+        t = normalize_report_stem(filename)
+    t = re.sub(r"-[0-9a-f]{8,12}$", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"[-_]?(?:20\d{2}|2\d)(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])$", "", t)
+    t = re.sub(r"[-_]?20\d{2}(?:0000|0[1-9]|1[0-2])$", "", t)
+    return t.strip(" -_：:") or (topic or "")
+
+
 def aggregate_by_company(reports: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
-    按规范公司进行聚合，计算各券商覆盖数、投资评级分布、观点共识与最新研报
+    按规范公司进行聚合，计算各券商覆盖数、投资评级分布、观点共识与最新研报（自动按同源归一化文件名去重）。
     """
     grouped = defaultdict(list)
+    seen_per_company: dict[str, set[str]] = defaultdict(set)
     for r in reports:
         comp = r.get("company_name", "")
         ticker = r.get("stock_code", "")
         canon = canonicalize_company(comp, ticker)
         if canon:
+            dedup_key = f"{r.get('broker', '')}::{normalize_report_stem(r.get('filename', ''))}"
+            if dedup_key in seen_per_company[canon]:
+                continue
+            seen_per_company[canon].add(dedup_key)
             grouped[canon].append(r)
 
     results = []
@@ -111,6 +192,7 @@ def aggregate_by_company(reports: list[dict[str, Any]]) -> list[dict[str, Any]]:
         # 按日期降序排列报告
         sorted_reports = sorted(r_list, key=lambda x: (x.get("date") or "0000", x.get("broker", "")), reverse=True)
         latest_date = sorted_reports[0].get("date", "") if sorted_reports else ""
+        div_id = resolve_divergence_report_id(canon, primary_ticker)
 
         results.append({
             "company_name": canon,
@@ -127,6 +209,8 @@ def aggregate_by_company(reports: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "bearish_count": bearish_cnt,
             "consensus": consensus_label,
             "latest_date": latest_date,
+            "divergence_id": div_id,
+            "divergence_url": f"/views/reports/{div_id}_divergence.html" if div_id else "",
             "reports": sorted_reports,
         })
 

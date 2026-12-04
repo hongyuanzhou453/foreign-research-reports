@@ -29,6 +29,7 @@ from typing import Any
 
 from config import INDUSTRY_ORDER
 from lib.multidim_views import (
+    HOT_COMPANY_DIVERGENCE_MAP,
     MARKET_REGION_ORDER,
     REPORT_TYPE_ORDER,
     THEME_ORDER,
@@ -38,9 +39,12 @@ from lib.multidim_views import (
     aggregate_by_sector,
     aggregate_by_stance,
     aggregate_by_theme,
+    clean_report_topic,
     classify_investment_themes,
     classify_market_region,
     classify_report_type,
+    normalize_report_stem,
+    resolve_divergence_report_id,
 )
 from lib.english_study_extractor import (
     extract_study_text_from_pdf,
@@ -72,7 +76,7 @@ BASELINE_META_FILES = [
 
 
 class ReportDataManager:
-    """研报数据中枢：管理元数据、多维视图索引与全库摘要字节偏移量索引。"""
+    """研报数据中枢：管理元数据、多维视图索引、全库结构化观点常驻内存与字节偏移量检索。"""
 
     def __init__(self) -> None:
         self.reports: list[dict[str, Any]] = []
@@ -81,6 +85,8 @@ class ReportDataManager:
 
         self.summary_index: dict[str, tuple[Path, int]] = {}
         self.summary_index_stem: dict[str, tuple[Path, int]] = {}
+        self.core_thesis_cache: dict[str, str] = {}
+        self.core_thesis_stem_cache: dict[str, str] = {}
 
         self.stats: dict[str, Any] = {}
         self.sectors_tree: list[dict[str, Any]] = []
@@ -122,17 +128,23 @@ class ReportDataManager:
         # 默认按日期倒序
         self.reports.sort(key=lambda x: (x.get("date") or "0000", x.get("filename", "")), reverse=True)
 
-        # 2. 构建全库双轨摘要字节偏移量索引 (burn_t5 + quick_summaries_supplement)
+        # 2. 构建全库双轨摘要字节偏移量索引与全量一句话观点常驻内存
         summary_sources = [DEFAULT_T5_PATH, SUPPLEMENT_T5_PATH]
         if not DEFAULT_T5_PATH.is_file() and FALLBACK_T5_PATH.is_file():
             summary_sources = [FALLBACK_T5_PATH, SUPPLEMENT_T5_PATH]
 
         self.summary_index.clear()
         self.summary_index_stem.clear()
+        self.core_thesis_cache.clear()
+        self.core_thesis_stem_cache.clear()
+
+        t5_indexed_count = 0
+        supp_indexed_count = 0
 
         for s_path in summary_sources:
             if not s_path.is_file():
                 continue
+            is_t5_source = "burn_t5" in s_path.name
             offset = 0
             with open(s_path, "rb") as f:
                 for line in f:
@@ -145,11 +157,67 @@ class ReportDataManager:
                             stem = Path(fn).stem
                             if stem not in self.summary_index_stem:
                                 self.summary_index_stem[stem] = (s_path, offset)
+
+                            # 直接提取核心观点常驻内存，消除所有列表页翻页磁盘随机 I/O
+                            summary_text = obj.get("summary", "")
+                            m_th = re.search(r"##\s*核心观点\s*\n(.*?)(?=\n##|\Z)", summary_text, re.DOTALL)
+                            if m_th:
+                                thesis_str = m_th.group(1).strip().replace("\n", " ")
+                                self.core_thesis_cache[fn] = thesis_str
+                                if stem not in self.core_thesis_stem_cache:
+                                    self.core_thesis_stem_cache[stem] = thesis_str
+
+                            if is_t5_source:
+                                t5_indexed_count += 1
+                            else:
+                                supp_indexed_count += 1
                     except Exception:
                         pass
                     offset += line_len
 
-        # 3. 聚合预计算多维视图数据
+        # 3. 预计算每条研报的多维特征、观点清洗与去重标记（显著加速后续 /api/reports 检索）
+        seen_stems: set[tuple[str, str]] = set()
+        unique_count = 0
+
+        for r in self.reports:
+            fn_val = r.get("filename", "")
+            raw_topic = r.get("topic", "")
+            clean_top = clean_report_topic(raw_topic, fn_val)
+            r["topic"] = clean_top
+
+            # 若日期为空或曾回退到文件夹，尝试从文件名精准提取 -YYMMDD
+            cur_date = r.get("date", "")
+            if not cur_date or len(cur_date) < 8:
+                m_dt = re.search(r"[-_](2\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:-[0-9a-f]{8,12})?\.pdf$", fn_val, re.I)
+                if m_dt:
+                    r["date"] = f"20{m_dt.group(1)}-{m_dt.group(2)}-{m_dt.group(3)}"
+
+            stem_val = Path(fn_val).stem
+            src_tuple = self.summary_index.get(fn_val) or self.summary_index_stem.get(stem_val)
+            r["_has_t5"] = bool(src_tuple is not None and "burn_t5" in src_tuple[0].name)
+            r["_core_thesis"] = self.get_report_core_thesis(fn_val)
+            r["_report_type"] = classify_report_type(r)
+            r["_market_region"] = classify_market_region(r)
+            r["_themes"] = classify_investment_themes(r)
+            r["_norm_stem"] = normalize_report_stem(fn_val)
+
+            div_id = resolve_divergence_report_id(r.get("company_name", ""), r.get("stock_code", ""))
+            r["_divergence_id"] = div_id
+            r["_divergence_url"] = f"/views/reports/{div_id}_divergence.html" if div_id else ""
+
+            # 标记同源副本（同券商 + 同归一化主题stem）
+            dedup_pair = (r.get("broker", ""), r["_norm_stem"])
+            if dedup_pair in seen_stems:
+                r["_is_dup"] = True
+            else:
+                seen_stems.add(dedup_pair)
+                r["_is_dup"] = False
+                unique_count += 1
+
+            # 预热全文检索 blob（包含核心观点正文搜索支持）
+            r["_search_blob"] = f"{fn_val} {clean_top} {r.get('company_name', '')} {r.get('stock_code', '')} {r.get('broker', '')} {r.get('industry_l1', '')} {r.get('industry_l2', '')} {r['_core_thesis']}".lower()
+
+        # 4. 聚合预计算多维视图数据
         raw_sectors = aggregate_by_sector(self.reports)
         ordered_l1 = [l1 for l1 in INDUSTRY_ORDER if l1 in raw_sectors]
         for l1 in sorted(raw_sectors.keys()):
@@ -209,8 +277,13 @@ class ReportDataManager:
 
         self.stats = {
             "total_reports": len(self.reports),
+            "unique_reports": unique_count,
             "total_companies": len(all_companies),
             "total_rated": rated_count,
+            "t5_summary_count": t5_indexed_count,
+            "supplement_summary_count": supp_indexed_count,
+            "stances_counts": {k: len(v) for k, v in self.stances_data.items()},
+            "hot_companies": list(HOT_COMPANY_DIVERGENCE_MAP.keys()),
             "sectors": [{"name": s["name"], "count": s["count"]} for s in self.sectors_tree],
             "report_types": [{"name": k, "count": len(raw_types.get(k, []))} for k in REPORT_TYPE_ORDER if k in raw_types],
             "markets": [{"name": k, "count": len(raw_markets.get(k, []))} for k in MARKET_REGION_ORDER if k in raw_markets],
@@ -218,36 +291,25 @@ class ReportDataManager:
             "top_brokers": top_brokers,
         }
 
-        # 4. 预计算英语精读推荐流与机构对比研报对
+        # 5. 预计算英语精读推荐流与机构对比研报对
         self.curated_study = get_curated_study_reports(self.reports, limit_per_cat=25)
         self.curated_pairs = get_curated_comparative_pairs(self.reports, limit=16)
 
         t1 = time.time()
-        print(f"✅ 数据中枢就绪: 加载 {len(self.reports):,} 篇研报，索引 {len(self.summary_index):,} 条结构化摘要（全库 100% 覆盖），耗时 {t1-t0:.2f} 秒", flush=True)
+        print(f"✅ 数据中枢就绪: 加载 {len(self.reports):,} 篇研报（去重后 {unique_count:,} 篇），索引 {len(self.summary_index):,} 条结构化摘要（全库 100% 覆盖），耗时 {t1-t0:.2f} 秒", flush=True)
 
     def get_report_core_thesis(self, filename: str) -> str:
-        """极速（<0.05ms）获取单篇报告的一句话核心观点，用于列表速览流展示。"""
-        src = self.summary_index.get(filename)
-        if not src:
-            stem = Path(filename).stem
-            src = self.summary_index_stem.get(stem)
+        """极速（<0.01ms）从全量常驻内存中获取单篇报告的一句话核心观点，用于列表速览与全文检索。"""
+        if filename in self.core_thesis_cache:
+            return self.core_thesis_cache[filename]
+        stem = Path(filename).stem
+        if stem in self.core_thesis_stem_cache:
+            return self.core_thesis_stem_cache[stem]
 
-        if src:
-            s_path, offset = src
-            try:
-                with open(s_path, "rb") as f:
-                    f.seek(offset)
-                    line = f.readline().decode("utf-8", errors="replace")
-                    obj = json.loads(line)
-                    txt = obj.get("summary", "")
-                    m = re.search(r"##\s*核心观点\s*\n(.*?)(?=\n##|\Z)", txt, re.DOTALL)
-                    if m:
-                        return m.group(1).strip().replace("\n", " ")
-            except Exception:
-                pass
-
+        # 兜底生成
         rec = self.reports_by_filename.get(filename, {})
         c, _, _ = synthesize_summary(rec, filename)
+        self.core_thesis_cache[filename] = c
         return c
 
     def get_report_detail(self, filename: str) -> dict[str, Any]:
@@ -259,6 +321,16 @@ class ReportDataManager:
 
         detail = dict(record)
         detail.setdefault("filename", filename)
+        detail["report_type"] = record.get("_report_type") or classify_report_type(detail)
+        detail["market_region"] = record.get("_market_region") or classify_market_region(detail)
+        detail["themes"] = record.get("_themes") or classify_investment_themes(detail)
+        detail["divergence_id"] = record.get("_divergence_id") or resolve_divergence_report_id(detail.get("company_name", ""), detail.get("stock_code", ""))
+        detail["divergence_url"] = record.get("_divergence_url") or (f"/views/reports/{detail['divergence_id']}_divergence.html" if detail["divergence_id"] else "")
+        detail["is_dup"] = record.get("_is_dup", False)
+        # 移除内部下划线字段
+        for k in list(detail.keys()):
+            if k.startswith("_"):
+                del detail[k]
         return enhance_detail_with_summary(detail, filename, self)
 
     def extract_study_text(self, filename: str, max_pages: int = 3) -> dict[str, Any]:
@@ -567,6 +639,7 @@ class ReportBrowserHandler(BaseHTTPRequestHandler):
             rtype = query.get("report_type", ["all"])[0]
             market = query.get("market", ["all"])[0]
             theme = query.get("theme", ["all"])[0]
+            dedup = query.get("dedup", ["0"])[0] in ("1", "true")
             is_export = query.get("export", [""])[0] == "csv"
 
             try:
@@ -576,14 +649,13 @@ class ReportBrowserHandler(BaseHTTPRequestHandler):
                 page = 1
                 page_size = 30
 
-            # 内存秒级组合条件过滤
+            # 内存秒级组合条件过滤（基于预计算字段实现 0-disk-I/O 毫秒级检索）
             filtered: list[dict[str, Any]] = []
             for r in DATA_MGR.reports:
-                fn_r = r.get("filename", "")
-                stem_r = Path(fn_r).stem
-                src_tuple = DATA_MGR.summary_index.get(fn_r) or DATA_MGR.summary_index_stem.get(stem_r)
-                is_t5 = src_tuple is not None and "burn_t5" in src_tuple[0].name
+                if dedup and r.get("_is_dup", False):
+                    continue
 
+                is_t5 = r.get("_has_t5", False)
                 if summary_filter == "t5_only" and not is_t5:
                     continue
                 elif summary_filter == "synthesized" and is_t5:
@@ -601,13 +673,13 @@ class ReportBrowserHandler(BaseHTTPRequestHandler):
                 if sub and r.get("industry_l2") != sub:
                     continue
 
-                if rtype != "all" and classify_report_type(r) != rtype:
+                if rtype != "all" and r.get("_report_type") != rtype:
                     continue
 
-                if market != "all" and classify_market_region(r) != market:
+                if market != "all" and r.get("_market_region") != market:
                     continue
 
-                if theme != "all" and theme not in classify_investment_themes(r):
+                if theme != "all" and theme not in r.get("_themes", []):
                     continue
 
                 if broker != "all" and r.get("broker") != broker:
@@ -629,16 +701,8 @@ class ReportBrowserHandler(BaseHTTPRequestHandler):
                         if r_rate != rating and r_act != rating:
                             continue
 
-                if q:
-                    fn_match = q in r.get("filename", "").lower()
-                    top_match = q in r.get("topic", "").lower()
-                    comp_match = q in r.get("company_name", "").lower()
-                    code_match = q in r.get("stock_code", "").lower()
-                    brk_match = q in r.get("broker", "").lower()
-                    l1_match = q in r.get("industry_l1", "").lower()
-                    l2_match = q in r.get("industry_l2", "").lower()
-                    if not (fn_match or top_match or comp_match or code_match or brk_match or l1_match or l2_match):
-                        continue
+                if q and q not in r.get("_search_blob", ""):
+                    continue
 
                 filtered.append(r)
 
@@ -681,15 +745,19 @@ class ReportBrowserHandler(BaseHTTPRequestHandler):
             for it in raw_items:
                 it_copy = dict(it)
                 fn_it = it_copy.get("filename", "")
-                stem_it = Path(fn_it).stem
-                src_tuple = DATA_MGR.summary_index.get(fn_it) or DATA_MGR.summary_index_stem.get(stem_it)
-                is_t5 = src_tuple is not None and "burn_t5" in src_tuple[0].name
-                it_copy["has_t5_summary"] = is_t5
+                it_copy["has_t5_summary"] = it.get("_has_t5", False)
                 it_copy["has_summary"] = True
-                it_copy["core_thesis"] = DATA_MGR.get_report_core_thesis(fn_it)
-                it_copy["report_type"] = classify_report_type(it)
-                it_copy["market_region"] = classify_market_region(it)
-                it_copy["themes"] = classify_investment_themes(it)
+                it_copy["core_thesis"] = it.get("_core_thesis") or DATA_MGR.get_report_core_thesis(fn_it)
+                it_copy["report_type"] = it.get("_report_type", "深度专题")
+                it_copy["market_region"] = it.get("_market_region", "大中华区")
+                it_copy["themes"] = it.get("_themes", ["宏观配置与周期"])
+                it_copy["divergence_id"] = it.get("_divergence_id")
+                it_copy["divergence_url"] = it.get("_divergence_url")
+                it_copy["is_dup"] = it.get("_is_dup", False)
+                # 移除内部下划线字段
+                for k in list(it_copy.keys()):
+                    if k.startswith("_"):
+                        del it_copy[k]
                 items.append(it_copy)
 
             self._send_json({

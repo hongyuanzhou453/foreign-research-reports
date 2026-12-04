@@ -209,6 +209,17 @@ def extract_study_text_from_pdf(pdf_path: str | Path, max_pages: int = 4) -> dic
     }
 
 
+def _norm_study_stem(filename: str) -> str:
+    return re.sub(r"-[0-9a-f]{8,12}\.pdf$", ".pdf", filename or "", flags=re.I)
+
+
+def _clean_study_topic(topic: str) -> str:
+    t = (topic or "").strip()
+    t = re.sub(r"[-_]?(?:20\d{2}|2\d)\d{4}(?:-[0-9a-f]{8,12})?$", "", t, flags=re.I)
+    t = re.sub(r"[-_]?20\d{2}(?:0000|0[1-9]|1[0-2])$", "", t)
+    return t.strip(" -_：:") or topic
+
+
 def get_curated_study_reports(reports: list[dict[str, Any]], limit_per_cat: int = 15) -> dict[str, list[dict[str, Any]]]:
     """
     从研报库全量元数据中，自动提炼最适合英语精读的高价值分类推荐流：
@@ -224,59 +235,88 @@ def get_curated_study_reports(reports: list[dict[str, Any]], limit_per_cat: int 
         "consumer_global": [],
     }
 
-    tier1_brokers = {"高盛", "摩根士丹利", "摩根大通", "瑞银", "花旗", "伯恩斯坦", "汇丰", "野村"}
+    tier1_brokers = {"高盛", "摩根士丹利", "摩根大通", "瑞银", "花旗", "伯恩斯坦", "汇丰", "野村", "美银", "巴克莱"}
 
     mega_caps = {
-        "NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "TSM", "BABA", "Tencent",
-        "英伟达", "苹果", "微软", "谷歌", "亚马逊", "特斯拉", "台积电", "腾讯", "阿里巴巴", "拼多多", "网易",
+        "NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "TSM", "BABA", "Tencent", "ASML",
+        "英伟达", "苹果", "微软", "谷歌", "亚马逊", "特斯拉", "台积电", "腾讯", "阿里巴巴", "拼多多", "网易", "阿斯麦",
     }
 
-    seen_files = set()
+    seen_files: set[str] = set()
 
     for r in reports:
         fn = r.get("filename", "")
-        if fn in seen_files:
+        norm_fn = _norm_study_stem(fn)
+        if not fn or norm_fn in seen_files:
             continue
 
         broker = r.get("broker", "")
         l1 = r.get("industry_l1", "")
-        topic = r.get("topic", "")
+        topic = _clean_study_topic(r.get("topic", ""))
         comp = r.get("company_name", "")
         code = r.get("stock_code", "")
 
         is_tier1 = broker in tier1_brokers
-        if not is_tier1 and broker not in ("TD Cowen", "Jefferies", "Cantor Fitzgerald"):
+        if not is_tier1 and broker not in ("TD Cowen", "Jefferies", "Cantor Fitzgerald", "杰富瑞"):
             continue
 
-        # 1. 宏观策略
+        item = dict(r)
+        item["topic"] = topic
+
+        # 1. 宏观与策略
         if len(categories["macro"]) < limit_per_cat:
-            if l1 == "宏观策略" or any(w in topic for w in ("Macro", "Strategy", "Outlook", "Top of Mind", "Global", "Rates", "Inflation", "宏观")):
-                categories["macro"].append(r)
-                seen_files.add(fn)
+            if l1 in ("宏观与策略", "宏观策略") or any(w in topic for w in ("Macro", "Strategy", "Outlook", "Top of Mind", "Global", "Rates", "Inflation", "宏观", "策略", "美联储", "利率")):
+                categories["macro"].append(item)
+                seen_files.add(norm_fn)
                 continue
 
         # 2. 跨国巨头深度覆盖
         if len(categories["mega_cap"]) < limit_per_cat:
             if any(m.lower() in (comp + " " + code + " " + topic).lower() for m in mega_caps):
-                categories["mega_cap"].append(r)
-                seen_files.add(fn)
+                categories["mega_cap"].append(item)
+                seen_files.add(norm_fn)
                 continue
 
         # 3. 前沿科技与半导体
         if len(categories["tech"]) < limit_per_cat:
-            if l1 in ("半导体", "科技与互联网") or any(w in topic for w in ("AI", "Semiconductor", "GPU", "Cloud", "Software", "算力", "芯片")):
-                categories["tech"].append(r)
-                seen_files.add(fn)
+            if l1 in ("人工智能与数字经济", "科技与互联网", "半导体") or any(w in topic for w in ("AI", "Semiconductor", "GPU", "Cloud", "Software", "算力", "芯片", "大模型", "半导体")):
+                categories["tech"].append(item)
+                seen_files.add(norm_fn)
                 continue
 
         # 4. 消费与全球化出海
         if len(categories["consumer_global"]) < limit_per_cat:
-            if l1 in ("消费与零售", "汽车与出行", "医药生物") or any(w in topic for w in ("Export", "Global", "Consumer", "EV", "出海", "全球")):
-                categories["consumer_global"].append(r)
-                seen_files.add(fn)
+            if l1 in ("消费", "汽车与出行", "医疗健康", "消费与零售", "医药生物") or any(w in topic for w in ("Export", "Global", "Consumer", "EV", "出海", "全球")):
+                categories["consumer_global"].append(item)
+                seen_files.add(norm_fn)
                 continue
 
     return categories
+
+
+def _pick_best_broker_pair(by_broker: dict[str, dict[str, Any]], tier1_brokers: list[str]) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """优先挑选存在评级分歧（如买入 vs 卖出/中性）的两家顶级投行研报配对。"""
+    if len(by_broker) < 2:
+        return None
+    sorted_brokers = sorted(
+        by_broker.keys(),
+        key=lambda brk: (
+            0 if any(tb in brk for tb in tier1_brokers) else 1,
+            0 if by_broker[brk].get("rating") else 1,
+        ),
+    )
+    first_b = sorted_brokers[0]
+    r_a = by_broker[first_b]
+    rate_a = r_a.get("rating", "")
+
+    # 优先寻找评级不同的另一家投行以凸显观点碰撞
+    for cand_b in sorted_brokers[1:]:
+        r_cand = by_broker[cand_b]
+        rate_b = r_cand.get("rating", "")
+        if rate_a and rate_b and rate_a != rate_b:
+            return r_a, r_cand
+
+    return r_a, by_broker[sorted_brokers[1]]
 
 
 def find_comparative_pairs_for_query(reports: list[dict[str, Any]], query_str: str, limit: int = 12) -> list[dict[str, Any]]:
@@ -299,39 +339,31 @@ def find_comparative_pairs_for_query(reports: list[dict[str, Any]], query_str: s
         l2 = (r.get("industry_l2", "") or "").lower()
 
         if q in comp or q in code or q in topic or q in l1 or q in l2:
-            entity_key = r.get("company_name") or r.get("stock_code") or r.get("topic") or "精选专题"
+            entity_key = r.get("company_name") or r.get("stock_code") or r.get("industry_l2") or r.get("industry_l1") or "精选专题"
             matched_by_entity.setdefault(entity_key, []).append(r)
 
     pairs: list[dict[str, Any]] = []
 
     # 2. 遍历每个实体分组，寻找两家不同投行的研报配对
-    for entity, rep_list in matched_by_entity.items():
+    for entity, rep_list in sorted(matched_by_entity.items(), key=lambda x: -len(x[1])):
         if len(pairs) >= limit:
             break
 
-        # 优先按第一梯队投行去重
         by_broker: dict[str, dict[str, Any]] = {}
         for r in rep_list:
             b = r.get("broker", "其他机构")
+            if not b or b == "未知券商":
+                continue
             if b not in by_broker:
                 by_broker[b] = r
             else:
-                # 优先保留有明确评级或日期的报告
                 prev = by_broker[b]
                 if not prev.get("rating") and r.get("rating"):
                     by_broker[b] = r
 
-        # 排序：优先选择第一梯队投行
-        sorted_brokers = sorted(
-            by_broker.keys(),
-            key=lambda brk: 0 if any(tb in brk for tb in tier1_brokers) else 1
-        )
-
-        if len(sorted_brokers) >= 2:
-            r_a = by_broker[sorted_brokers[0]]
-            r_b = by_broker[sorted_brokers[1]]
-
-            # 智能推断分歧主题
+        picked = _pick_best_broker_pair(by_broker, tier1_brokers)
+        if picked:
+            r_a, r_b = picked
             theme_txt = f"{entity} 机构预期差与投资逻辑分歧"
             if r_a.get("rating") and r_b.get("rating") and r_a.get("rating") != r_b.get("rating"):
                 theme_txt = f"{entity} 评级分歧（{r_a.get('rating')} vs {r_b.get('rating')}）与估值博弈"
@@ -343,7 +375,7 @@ def find_comparative_pairs_for_query(reports: list[dict[str, Any]], query_str: s
                 "report_a": {
                     "filename": r_a.get("filename"),
                     "broker": r_a.get("broker"),
-                    "topic": r_a.get("topic"),
+                    "topic": _clean_study_topic(r_a.get("topic", "")),
                     "date": r_a.get("date"),
                     "company_name": r_a.get("company_name"),
                     "rating": r_a.get("rating"),
@@ -351,7 +383,7 @@ def find_comparative_pairs_for_query(reports: list[dict[str, Any]], query_str: s
                 "report_b": {
                     "filename": r_b.get("filename"),
                     "broker": r_b.get("broker"),
-                    "topic": r_b.get("topic"),
+                    "topic": _clean_study_topic(r_b.get("topic", "")),
                     "date": r_b.get("date"),
                     "company_name": r_b.get("company_name"),
                     "rating": r_b.get("rating"),
@@ -361,28 +393,34 @@ def find_comparative_pairs_for_query(reports: list[dict[str, Any]], query_str: s
     return pairs
 
 
-def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12, query: str | None = None) -> list[dict[str, Any]]:
+def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 16, query: str | None = None) -> list[dict[str, Any]]:
     """
-    从研报库中提取针对同一核心标的（如英伟达、苹果、微软、特斯拉、美联储等）的两家不同顶级投行研报对，
+    从研报库中提取针对同一核心标的（如英伟达、苹果、微软、特斯拉、泡泡玛特、拼多多、美联储等）的两家不同顶级投行研报对，
     专供多篇宏观对比精读模式（Comparative Reading）使用。若指定 query，则动态挖掘。
     """
     if query and query.strip():
         return find_comparative_pairs_for_query(reports, query_str=query.strip(), limit=limit)
 
     target_configs = [
-        {"name": "英伟达 (NVIDIA)", "keys": ["英伟达", "NVDA", "Nvidia"], "theme": "AI 算力与终端生态预期差"},
-        {"name": "苹果 (Apple)", "keys": ["苹果", "AAPL", "Apple"], "theme": "端侧智能与生态变现预期差"},
-        {"name": "微软 (Microsoft)", "keys": ["微软", "MSFT", "Microsoft"], "theme": "云资本开支与算力产能瓶颈"},
-        {"name": "特斯拉 (Tesla)", "keys": ["特斯拉", "TSLA", "Tesla"], "theme": "交付预期与自动驾驶商业化"},
-        {"name": "台积电 (TSMC)", "keys": ["台积电", "TSM", "TSMC"], "theme": "先进制程稼动率与产能扩张"},
-        {"name": "谷歌 (Alphabet/Google)", "keys": ["谷歌", "GOOGL", "GOOG", "Alphabet"], "theme": "搜索护城河与大模型变现"},
-        {"name": "亚马逊 (Amazon)", "keys": ["亚马逊", "AMZN", "Amazon"], "theme": "AWS 增速与零售利润率复苏"},
-        {"name": "美联储与宏观降息", "keys": ["美联储", "降息", "Fed", "Rates", "FOMC", "Inflation"], "theme": "宏观利率路径与中性利率分歧"},
-        {"name": "腾讯控股 (Tencent)", "keys": ["腾讯", "00700", "Tencent"], "theme": "游戏复苏与海外出海动能"},
-        {"name": "阿里巴巴 (Alibaba)", "keys": ["阿里巴巴", "BABA", "Alibaba"], "theme": "淘天市场份额与云业务重估"},
+        {"name": "英伟达 (NVIDIA)", "keys": ["英伟达", "NVDA", "Nvidia"], "theme": "AI 算力资本开支可持续性与 Blackwell 放量节奏"},
+        {"name": "泡泡玛特 (Pop Mart)", "keys": ["泡泡玛特", "9992", "Pop Mart"], "theme": "海外开店指数级爆发 vs 国内客单价与费用率抬升分歧"},
+        {"name": "拼多多 (PDD Holdings)", "keys": ["拼多多", "PDD", "Temu"], "theme": "主动牺牲短期利润扶持生态 vs 跨境关税合规博弈"},
+        {"name": "特斯拉 (Tesla)", "keys": ["特斯拉", "TSLA", "Tesla"], "theme": "物理世界 AI / Robotaxi 估值溢价 vs 汽车毛利率承压"},
+        {"name": "苹果 (Apple)", "keys": ["苹果", "AAPL", "Apple"], "theme": "端侧 Apple Intelligence 换机弹性与服务变现预期差"},
+        {"name": "台积电 (TSMC)", "keys": ["台积电", "TSM", "TSMC"], "theme": "CoWoS 先进封装扩产与 N2 制程定价权"},
+        {"name": "微软 (Microsoft)", "keys": ["微软", "MSFT", "Microsoft"], "theme": "Azure 云资本开支 ROI 与 Copilot 商业化兑现"},
+        {"name": "宁德时代 (CATL)", "keys": ["宁德时代", "300750", "CATL"], "theme": "全球储能大爆发与动力电池单位盈利底线博弈"},
+        {"name": "阿斯麦 (ASML)", "keys": ["ASML", "阿斯麦"], "theme": "中国区设备拉货正常化 vs 2026 年 EUV 订单能见度"},
+        {"name": "美团 (Meituan)", "keys": ["美团", "3690", "Meituan"], "theme": "到店竞争格局企稳修复与海外 Keeta 扩张投入"},
+        {"name": "小米集团 (Xiaomi)", "keys": ["小米", "1810", "Xiaomi"], "theme": "智能电动车 SU7 毛利率爬坡与手机存储涨价对冲"},
+        {"name": "理想汽车 (Li Auto)", "keys": ["理想汽车", "2015", "LI.US", "Li Auto"], "theme": "增程红利竞争加剧向纯电/端到端智驾转型阵痛"},
+        {"name": "药明康德 (WuXi AppTec)", "keys": ["药明康德", "2359", "603259", "WuXi"], "theme": "全球多肽 GLP-1 产能高景气 vs 地缘法案扰动折价"},
+        {"name": "华虹半导体 (Hua Hong)", "keys": ["华虹", "1347", "Hua Hong"], "theme": "特色工艺晶圆代工稼动率满载与 12 英寸折旧爬坡矛盾"},
+        {"name": "谷歌 (Alphabet/Google)", "keys": ["谷歌", "GOOGL", "GOOG", "Alphabet"], "theme": "AI 搜索护城河防御与云利润率扩张"},
+        {"name": "美联储与全球利率路径", "keys": ["美联储", "降息", "Fed", "Rates", "FOMC", "Inflation"], "theme": "美国通胀粘性、关税冲击与中性利率终点分歧"},
     ]
 
-    tier1_brokers = ["高盛", "摩根士丹利", "摩根大通", "瑞银", "花旗", "伯恩斯坦", "汇丰", "野村"]
+    tier1_brokers = ["高盛", "摩根士丹利", "摩根大通", "瑞银", "花旗", "伯恩斯坦", "汇丰", "野村", "美银", "巴克莱"]
 
     pairs: list[dict[str, Any]] = []
 
@@ -405,11 +443,12 @@ def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12
             b = m.get("broker", "")
             if b not in by_broker:
                 by_broker[b] = m
+            elif not by_broker[b].get("rating") and m.get("rating"):
+                by_broker[b] = m
 
-        if len(by_broker) >= 2:
-            brokers = list(by_broker.keys())
-            r_a = by_broker[brokers[0]]
-            r_b = by_broker[brokers[1]]
+        picked = _pick_best_broker_pair(by_broker, tier1_brokers)
+        if picked:
+            r_a, r_b = picked
             pairs.append({
                 "pair_id": f"pair_{len(pairs)+1}",
                 "target": cfg["name"],
@@ -417,7 +456,7 @@ def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12
                 "report_a": {
                     "filename": r_a.get("filename"),
                     "broker": r_a.get("broker"),
-                    "topic": r_a.get("topic"),
+                    "topic": _clean_study_topic(r_a.get("topic", "")),
                     "date": r_a.get("date"),
                     "company_name": r_a.get("company_name"),
                     "rating": r_a.get("rating"),
@@ -425,7 +464,7 @@ def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12
                 "report_b": {
                     "filename": r_b.get("filename"),
                     "broker": r_b.get("broker"),
-                    "topic": r_b.get("topic"),
+                    "topic": _clean_study_topic(r_b.get("topic", "")),
                     "date": r_b.get("date"),
                     "company_name": r_b.get("company_name"),
                     "rating": r_b.get("rating"),
@@ -433,3 +472,4 @@ def get_curated_comparative_pairs(reports: list[dict[str, Any]], limit: int = 12
             })
 
     return pairs
+

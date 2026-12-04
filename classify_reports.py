@@ -75,14 +75,14 @@ def scan_pdf_files(root_dir: str) -> list[str]:
 
 def extract_date_from_filename(stem: str) -> str:
     """从文件名中提取日期，返回 YYYY-MM-DD 格式或空字符串"""
-    # 模式1: 尾部 YYMMDD（YY 窗口 20-29，2030 年前有效）
-    m = re.search(r'[-_](2\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$', stem)
+    # 模式1: 尾部 YYMMDD（YY 窗口 20-29，支持可选哈希后缀，如 -260531-77e6a7f35e76）
+    m = re.search(r'[-_](2\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:-[0-9a-f]{8,16})?$', stem, re.IGNORECASE)
     if m:
         yy, mm, dd = m.group(1), m.group(2), m.group(3)
         return f"20{yy}-{mm}-{dd}"
 
     # 模式2: 尾部 YYYYMMDD
-    m = re.search(r'[-_](20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$', stem)
+    m = re.search(r'[-_](20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:-[0-9a-f]{8,16})?$', stem, re.IGNORECASE)
     if m:
         return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
 
@@ -557,6 +557,9 @@ def parse_filename(filepath: str) -> ReportMeta:
     stem = re.sub(r'【\d+页?】(_[A-Za-z0-9]{2,6})?$', '', stem)
     # 也处理【XX页】在中间的情况（后面还有内容）
     stem = re.sub(r'【\d+页?】', '', stem)
+    # 去除尾部哈希后缀（如 -260531-77e6a7f35e76）；只认紧跟 6 位以上日期数字的哈希，
+    # 否则会把「-20260301」这类 8 位日期当成哈希删掉（2026-11-03 修正，影响 152 行旧记录）
+    stem = re.sub(r'(?<=\d{6})-[0-9a-f]{8,16}$', '', stem, flags=re.I)
 
     # 提取日期
     date = extract_date_from_filename(stem)
@@ -612,14 +615,17 @@ def parse_filename(filepath: str) -> ReportMeta:
     if date:
         # 去掉主题中的日期后缀
         date_patterns = [
-            r'[-_]?20\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$',
-            r'(?<!\d)[-_]?2\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$',
+            r'[-_]?20\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:-[0-9a-f]{8,16})?$',
+            r'(?<!\d)[-_]?2\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?:-[0-9a-f]{8,16})?$',
         ]
         for pat in date_patterns:
-            m = re.search(pat, topic)
+            m = re.search(pat, topic, re.IGNORECASE)
             if m:
                 topic = topic[:m.start()].strip()
                 break
+
+    # 兜底清理任何残留的尾部哈希后缀
+    topic = re.sub(r'(?<=\d{6})-[0-9a-f]{8,16}$', '', topic, flags=re.IGNORECASE).strip(" -_：:")
 
     # 去掉头部日期（YYYYMMDD- 格式）
     m = re.match(r'^\d{8}[-_\s]', topic)

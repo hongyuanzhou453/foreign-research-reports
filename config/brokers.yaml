@@ -121,7 +121,17 @@
     "Bloomberg": "彭博",
     "外媒外刊": "外媒外刊",
     "毕马威": "毕马威",
-    "KPMG": "毕马威",
-    "tmtbreakout": "TMTBreakout"
+    "tmtbreakout": "TMTBreakout",
+    "星展": "星展银行",
+    "星展银行": "星展银行",
+    "DBS": "星展银行",
+    "韦德布什": "Wedbush",
+    "Wedbush": "Wedbush",
+    "莱坊": "莱坊",
+    "Knight Frank": "莱坊",
+    "贝莱德": "贝莱德",
+    "BlackRock": "贝莱德",
+    "东北证券": "东北证券",
+    "富瑞": "富瑞"
   }
 }

@@ -10,6 +10,9 @@ rag_data/
 整理后/
 整理后_修订版/
 
+# 个人与课题组专项调研（不公开）
+research/
+
 # macOS / 运行时垃圾
 ._*
 .DS_Store

@@ -586,10 +586,38 @@
     .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     /* Loading Spinner */
-    .loading-state {
-      text-align: center;
-      padding: 48px;
-      color: var(--text-muted);
+    /* Study View Styles */
+    .study-pair-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      transition: border-color 0.15s;
+    }
+    .study-pair-card:hover {
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+    .study-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .study-report-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .study-curated-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 16px;
     }
   </style>
 </head>
@@ -608,7 +636,7 @@
       <button class="nav-tab" onclick="switchView('companies')">🏢 公司与共识</button>
       <button class="nav-tab" onclick="switchView('stances')">🎯 观点与立场</button>
       <button class="nav-tab" onclick="switchView('workspace')">📑 研报工作台</button>
-      <button class="nav-tab" style="color: #60a5fa; font-weight: 600;" onclick="quickFilterStudy()">🎓 英语精读推荐</button>
+      <button class="nav-tab" id="navTabStudy" style="color: #60a5fa; font-weight: 600;" onclick="switchView('study')">🎓 英语精读推荐</button>
       <a href="/views/hot_companies_divergence_report.html" target="_blank" class="nav-tab" style="color: #f43f5e; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 600;">🔥 热点多空专报 ↗</a>
     </div>
 
@@ -693,13 +721,13 @@
         </div>
         <div class="card" style="cursor: default;">
           <div class="card-count">全库结构化速览覆盖</div>
-          <div class="card-title" style="font-size: 1.8rem; margin-top: 6px; color: #10b981;" id="statTotalSummaries">28,565 篇 (100%)</div>
-          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">25,752 篇深度精读 + 2,813 篇增量速览</div>
+          <div class="card-title" style="font-size: 1.8rem; margin-top: 6px; color: #10b981;" id="statTotalSummaries">34,229 篇 (100%)</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;" id="statSummaryBreakdown">25,753 篇深度精读 + 8,489 篇增量速览</div>
         </div>
         <div class="card" style="cursor: default;">
           <div class="card-count">外资机构多空观点库</div>
           <div class="card-title" style="font-size: 1.8rem; margin-top: 6px; color: #3b82f6;" id="statTotalStances">-</div>
-          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">买入 10k+ 篇 | 谨慎看空 568 篇</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;" id="statStancesBreakdown">买入 14,977 篇 | 谨慎看空 568 篇</div>
         </div>
       </div>
 
@@ -798,6 +826,32 @@
       </div>
     </section>
 
+    <!-- VIEW 6: English Deep Reading & Comparative Reading -->
+    <section id="view-study" class="view-section">
+      <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="font-size: 1.3rem; margin-bottom: 6px;">🎓 英语精读推荐与机构多空对比 (Comparative Reading)</h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            联动 Reading Card Studio (4870) 精读工坊，精选顶级投行两两对决观点，支持 1~3 页纯净正文快速提取与 AI 启发式精读。
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="subtab-btn active" id="tabStudyPairs" onclick="switchStudySubtab('pairs')">⚔️ 机构对比研报对 (16标的)</button>
+          <button class="subtab-btn" id="tabStudyCurated" onclick="switchStudySubtab('curated')">📚 四大分类推荐流 (100篇)</button>
+        </div>
+      </div>
+
+      <!-- Search in pairs -->
+      <div id="studyPairsSearchWrapper" style="margin-bottom: 16px; display: flex; gap: 10px;">
+        <input type="text" id="studyPairSearchInput" class="search-input" style="max-width: 480px;" placeholder="动态对比搜索: 输入公司名、代码或主题 (如 英伟达, 泡泡玛特, 拼多多, 美联储)...">
+        <button class="btn-reset" onclick="searchStudyPairs()">🔍 挖掘对比研报</button>
+      </div>
+
+      <div id="studyContentContainer">
+        <div class="loading-state">载入精读对比数据中...</div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Slide-out Reading Drawer -->
@@ -821,6 +875,7 @@
     let state = {
       currentView: 'overview',
       currentStanceTab: 'bearish',
+      currentStudySubtab: 'pairs',
       page: 1,
       pageSize: 30,
       totalPages: 1,
@@ -838,6 +893,8 @@
       sectorsData: null,
       companiesData: null,
       stancesData: null,
+      studyPairsData: null,
+      studyCuratedData: null,
       feedMode: false,
     };
 
@@ -917,28 +974,45 @@
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
 
-      const tabIdx = ['overview', 'sectors', 'companies', 'stances', 'workspace'].indexOf(viewName);
+      const tabIdx = ['overview', 'sectors', 'companies', 'stances', 'workspace', 'study'].indexOf(viewName);
       if (tabIdx >= 0) {
         document.querySelectorAll('.nav-tab')[tabIdx].classList.add('active');
       }
-      document.getElementById(`view-${viewName}`).classList.add('active');
+      const targetSec = document.getElementById(`view-${viewName}`);
+      if (targetSec) targetSec.classList.add('active');
 
       if (viewName === 'sectors' && !state.sectorsData) loadSectorsView();
       if (viewName === 'companies' && !state.companiesData) loadCompaniesView();
       if (viewName === 'stances' && !state.stancesData) loadStancesView();
       if (viewName === 'workspace') loadWorkspaceReports();
+      if (viewName === 'study') loadStudyView();
     }
 
     async function loadMetadataFilters() {
       try {
         const res = await fetch('/api/stats');
         const data = await res.json();
-        document.getElementById('headerStatPill').innerText = `${data.total_reports?.toLocaleString() || '34,229'} 篇研报 · ${data.total_companies?.toLocaleString() || '6,276'} 标的 · 100% 结构化速览`;
-        document.getElementById('statTotalReports').innerText = `${data.total_reports?.toLocaleString() || '34,229'} 篇`;
-        document.getElementById('statTotalCompanies').innerText = `${data.total_companies?.toLocaleString() || '6,276'} 家`;
+        const repCountStr = data.total_reports ? data.total_reports.toLocaleString() : '34,229';
+        const uniqCountStr = data.unique_reports ? data.unique_reports.toLocaleString() : '32,710';
+        const compCountStr = data.total_companies ? data.total_companies.toLocaleString() : '6,276';
+        const t5Str = data.t5_summary_count ? data.t5_summary_count.toLocaleString() : '25,753';
+        const suppStr = data.supplement_summary_count ? data.supplement_summary_count.toLocaleString() : '8,489';
+
+        document.getElementById('headerStatPill').innerText = `${repCountStr} 篇研报 · ${compCountStr} 标的 · 100% 结构化速览`;
+        document.getElementById('statTotalReports').innerText = `${repCountStr} 篇`;
+        document.getElementById('statTotalCompanies').innerText = `${compCountStr} 家`;
         const sumEl = document.getElementById('statTotalSummaries');
-        if (sumEl) sumEl.innerText = `${data.total_reports?.toLocaleString() || '34,229'} 篇 (100%)`;
-        document.getElementById('statTotalStances').innerText = `${data.total_rated?.toLocaleString() || '15,545'} 篇`;
+        if (sumEl) sumEl.innerText = `${repCountStr} 篇 (100%)`;
+        const sumBreakEl = document.getElementById('statSummaryBreakdown');
+        if (sumBreakEl) sumBreakEl.innerText = `${t5Str} 篇深度精读 + ${suppStr} 篇增量速览`;
+
+        const ratedStr = data.total_rated ? data.total_rated.toLocaleString() : '15,545';
+        document.getElementById('statTotalStances').innerText = `${ratedStr} 篇`;
+        const stBrkEl = document.getElementById('statStancesBreakdown');
+        if (stBrkEl) {
+          const bearCnt = data.stances_counts?.bearish || 568;
+          stBrkEl.innerText = `评级上调 ${data.stances_counts?.upgrades || 597} 篇 | 谨慎看空 ${bearCnt} 篇`;
+        }
 
         // Fill Sector dropdown
         const sectorSelect = document.getElementById('filterSector');
@@ -1113,8 +1187,12 @@
           const neutralPct = (c.neutral_count / totalRated * 100).toFixed(0);
           const sellPct = (c.bearish_count / totalRated * 100).toFixed(0);
 
+          const divBadge = c.divergence_url ? `
+            <a href="${c.divergence_url}" target="_blank" onclick="event.stopPropagation();" class="badge" style="background: rgba(244, 63, 94, 0.15); color: #fb7185; text-decoration: none; border: 1px solid rgba(244, 63, 94, 0.35); margin-left: 6px; font-weight: 600;" title="打开多投行分歧深度研报">🔥 多空专报 ↗</a>
+          ` : '';
+
           tr.innerHTML = `
-            <td><strong>${c.company_name}</strong></td>
+            <td><strong>${c.company_name}</strong>${divBadge}</td>
             <td><code>${c.stock_code || '-'}</code></td>
             <td><span class="badge badge-sector">${c.industry_l1}</span></td>
             <td><strong>${c.report_count}</strong> 篇</td>
@@ -1381,8 +1459,11 @@
         badgesEl.innerHTML = `
           <span class="badge badge-broker">${data.broker}</span>
           <span class="badge badge-sector">${data.industry_l1}</span>
+          ${data.report_type ? `<span class="badge badge-broker">${data.report_type}</span>` : ''}
+          ${data.market_region ? `<span class="badge badge-broker">${data.market_region}</span>` : ''}
           ${data.rating ? `<span class="badge badge-buy">${data.rating}</span>` : ''}
           ${data.rating_action ? `<span class="badge badge-upgrade">${data.rating_action}</span>` : ''}
+          ${data.divergence_url ? `<a href="${data.divergence_url}" target="_blank" class="badge" style="background: rgba(244, 63, 94, 0.2); color: #fb7185; text-decoration: none; border: 1px solid rgba(244, 63, 94, 0.4); font-weight: 600;">🔥 多空专报 ↗</a>` : ''}
           ${summaryBadge}
         `;
 
@@ -1434,6 +1515,21 @@
             <div class="box-section">
               <div class="box-section-title">⚠️ 风险提示 (Risk Factors)</div>
               <div class="box-risk">${data.risk_factors}</div>
+            </div>
+          `;
+        }
+
+        // Divergence Report Box if available
+        if (data.divergence_url) {
+          summaryHtml += `
+            <div style="margin-top: 20px; padding: 14px 16px; border-radius: var(--radius-md); background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.3); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <span style="color: #fb7185; font-weight: 700; font-size: 0.9rem;">🔥 核心标的多空观点碰撞专报</span>
+                <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px;">该标的已收录于外资重点公司分歧图谱，支持多投行评级与核心逻辑对比。</p>
+              </div>
+              <a href="${data.divergence_url}" target="_blank" class="btn-study-preview" style="color: #fb7185; border-color: rgba(244, 63, 94, 0.4); text-decoration: none; font-weight: 600;">
+                查看专报 ↗
+              </a>
             </div>
           `;
         }
@@ -1613,22 +1709,187 @@
     }
 
     function quickFilterStudy() {
-      switchView('workspace');
-      const sectorSelect = document.getElementById('filterSector');
-      if (sectorSelect) {
-        for (let i = 0; i < sectorSelect.options.length; i++) {
-          if (sectorSelect.options[i].value === '宏观策略') {
-            sectorSelect.selectedIndex = i;
-            break;
+      switchView('study');
+    }
+
+    async function loadStudyView() {
+      const container = document.getElementById('studyContentContainer');
+      container.innerHTML = '<div class="loading-state">载入精读对比数据中...</div>';
+      if (state.currentStudySubtab === 'pairs') {
+        if (!state.studyPairsData) {
+          try {
+            const res = await fetch('/api/study-pairs');
+            const data = await res.json();
+            state.studyPairsData = data.pairs || [];
+          } catch (e) {
+            container.innerHTML = `<div class="loading-state">加载对比研报失败: ${e}</div>`;
+            return;
           }
         }
-        state.filterSector = '宏观策略';
+        renderStudyPairs(state.studyPairsData);
+      } else {
+        if (!state.studyCuratedData) {
+          try {
+            const res = await fetch('/api/study-curated');
+            const data = await res.json();
+            state.studyCuratedData = data;
+          } catch (e) {
+            container.innerHTML = `<div class="loading-state">加载精选推荐失败: ${e}</div>`;
+            return;
+          }
+        }
+        renderStudyCurated(state.studyCuratedData);
       }
-      const searchInput = document.getElementById('globalSearchInput');
-      if (searchInput) searchInput.value = '';
-      state.searchQuery = '';
-      state.currentPage = 1;
-      fetchReports();
+    }
+
+    function switchStudySubtab(mode) {
+      state.currentStudySubtab = mode;
+      document.getElementById('tabStudyPairs').classList.toggle('active', mode === 'pairs');
+      document.getElementById('tabStudyCurated').classList.toggle('active', mode === 'curated');
+      document.getElementById('studyPairsSearchWrapper').style.display = mode === 'pairs' ? 'flex' : 'none';
+      loadStudyView();
+    }
+
+    async function searchStudyPairs() {
+      const q = document.getElementById('studyPairSearchInput').value.trim();
+      const container = document.getElementById('studyContentContainer');
+      container.innerHTML = '<div class="loading-state">正在深度挖掘多投行观点对决...</div>';
+      try {
+        const res = await fetch(`/api/study-pairs?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        renderStudyPairs(data.pairs || []);
+      } catch (e) {
+        container.innerHTML = `<div class="loading-state">查询对比研报失败: ${e}</div>`;
+      }
+    }
+
+    function renderStudyPairs(pairs) {
+      const container = document.getElementById('studyContentContainer');
+      if (!pairs || pairs.length === 0) {
+        container.innerHTML = '<div class="loading-state">未找到匹配的两家外资投行对比研报对，请尝试更换关键词。</div>';
+        return;
+      }
+
+      let html = '';
+      pairs.forEach(p => {
+        const rA = p.report_a || {};
+        const rB = p.report_b || {};
+        const divUrl = p.divergence_url ? `<a href="${p.divergence_url}" target="_blank" class="badge" style="background: rgba(244, 63, 94, 0.2); color: #fb7185; text-decoration: none; border: 1px solid rgba(244, 63, 94, 0.4); font-weight: 600;">🔥 多空分歧专报 ↗</a>` : '';
+
+        html += `
+          <div class="study-pair-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <span style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary);">${p.target}</span>
+                <span style="font-size: 0.8rem; color: #93c5fd; margin-left: 8px;">【核心博弈点】${p.theme || '机构多空逻辑碰撞'}</span>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                ${divUrl}
+                <span class="badge badge-sector">两家顶级外资投行观点对决</span>
+              </div>
+            </div>
+
+            <div class="study-pair-grid">
+              <!-- Report A -->
+              <div class="study-report-box">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span class="badge badge-broker" style="font-weight: 700;">${rA.broker || '投行A'}</span>
+                    ${rA.rating ? `<span class="badge badge-buy">${rA.rating}</span>` : '<span class="badge badge-neutral">观点研判</span>'}
+                  </div>
+                  <div style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem; line-height: 1.4; margin-bottom: 8px; cursor: pointer;" onclick="openReportDetail('${(rA.filename || '').replace(/'/g, "\\'")}')">
+                    ${rA.topic || rA.filename}
+                  </div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">发布日期: ${rA.date || '近期'} · ${rA.company_name || p.target}</div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="btn-study-train" style="padding: 6px 10px; font-size: 0.78rem;" onclick="launchEnglishStudy('${(rA.filename || '').replace(/'/g, "\\'")}', 'train')">
+                    🚀 启动 AI 精读教练
+                  </button>
+                  <button class="btn-study-preview" style="padding: 6px 10px; font-size: 0.78rem;" onclick="openReportDetail('${(rA.filename || '').replace(/'/g, "\\'")}')">
+                    💡 投资观点速览
+                  </button>
+                </div>
+              </div>
+
+              <!-- Report B -->
+              <div class="study-report-box">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span class="badge badge-broker" style="font-weight: 700;">${rB.broker || '投行B'}</span>
+                    ${rB.rating ? `<span class="badge badge-neutral">${rB.rating}</span>` : '<span class="badge badge-neutral">观点研判</span>'}
+                  </div>
+                  <div style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem; line-height: 1.4; margin-bottom: 8px; cursor: pointer;" onclick="openReportDetail('${(rB.filename || '').replace(/'/g, "\\'")}')">
+                    ${rB.topic || rB.filename}
+                  </div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">发布日期: ${rB.date || '近期'} · ${rB.company_name || p.target}</div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="btn-study-train" style="padding: 6px 10px; font-size: 0.78rem;" onclick="launchEnglishStudy('${(rB.filename || '').replace(/'/g, "\\'")}', 'train')">
+                    🚀 启动 AI 精读教练
+                  </button>
+                  <button class="btn-study-preview" style="padding: 6px 10px; font-size: 0.78rem;" onclick="openReportDetail('${(rB.filename || '').replace(/'/g, "\\'")}')">
+                    💡 投资观点速览
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderStudyCurated(curated) {
+      const container = document.getElementById('studyContentContainer');
+      const catMeta = [
+        { key: 'macro', name: '🌐 宏观大势与全球资产配置', desc: '高盛/大摩/瑞银顶级宏观策略，句法严密，认识论审慎语气最丰富' },
+        { key: 'tech', name: '🤖 前沿科技与AI算力芯片', desc: '聚焦英伟达、台积电、超大规模云厂商资本开支与大模型技术推演' },
+        { key: 'mega_cap', name: '🏢 跨国商业巨头深度研判', desc: '苹果、微软、亚马逊、谷歌、特斯拉全球化商业模式深度剖析' },
+        { key: 'consumer_global', name: '🛍️ 消费品牌与全球化出海', desc: '出海四小龙、泡泡玛特、电动车出海与全球供应链格局重构' }
+      ];
+
+      let html = '<div class="study-curated-grid">';
+      catMeta.forEach(cm => {
+        const list = (curated && curated[cm.key]) || [];
+        html += `
+          <div class="card" style="padding: 16px;">
+            <div style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; margin-bottom: 12px;">
+              <h3 style="font-size: 1.05rem; color: #60a5fa;">${cm.name}</h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">${cm.desc} · 共收录 ${list.length} 篇精选报告</p>
+            </div>
+            <div style="max-height: 520px; overflow-y: auto; padding-right: 4px;">
+        `;
+        list.forEach(r => {
+          html += `
+            <div style="padding: 10px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.02); margin-bottom: 8px; border: 1px solid rgba(255, 255, 255, 0.05);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span class="badge badge-broker">${r.broker}</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">${r.date || ''}</span>
+              </div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary); line-height: 1.4; margin-bottom: 8px; cursor: pointer;" onclick="openReportDetail('${(r.filename || '').replace(/'/g, "\\'")}')">
+                ${r.topic || r.filename}
+              </div>
+              <div style="display: flex; gap: 6px; justify-content: flex-end;">
+                <button class="btn-study-preview" style="padding: 4px 8px; font-size: 0.75rem;" onclick="openReportDetail('${(r.filename || '').replace(/'/g, "\\'")}')">
+                  详情
+                </button>
+                <button class="btn-study-train" style="padding: 4px 10px; font-size: 0.75rem;" onclick="launchEnglishStudy('${(r.filename || '').replace(/'/g, "\\'")}', 'train')">
+                  精读教练 ↗
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        html += `
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+
+      container.innerHTML = html;
     }
 
     function exportCurrentCSV() {
